@@ -1,0 +1,480 @@
+"use client";
+
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { topics, warmup } from "@/data";
+import {
+  afterLesson,
+  afterWarmup,
+  lessonMoments,
+  nextFormat,
+  openedDoor,
+  planLesson,
+  type CheckAnswer,
+  type LessonPlan,
+} from "@/lib/engine/learn";
+import { noteFormat } from "@/lib/engine/recommend";
+import type { Check, Lesson, Topic } from "@/lib/engine/types";
+import { FORMAT_LABEL, isFormat, isLesson, isLevel } from "@/lib/lesson";
+import { type CachedLesson, type LearnState, lessonKey, useLearn } from "@/lib/store/learn";
+import { useSettings } from "@/lib/store/settings";
+import { normalize, parseCommand } from "@/lib/voice/commands";
+import { cancelSpeech, speak } from "@/lib/voice/speak";
+import { useCanListen, useVoiceLoop } from "@/lib/voice/use-voice";
+import { Pebble } from "./pebble";
+import { Stone, stoneShape } from "./stone";
+import { VoiceButton } from "./voice-button";
+
+type Run = { plan: LessonPlan; lesson: Lesson; index: number; simpler: boolean; answers: CheckAnswer[] };
+type Door = { topic: Topic; from: Topic };
+
+type Stage =
+  | { kind: "warmup"; index: number }
+  | { kind: "intro"; plan: LessonPlan }
+  | { kind: "loading"; plan: LessonPlan }
+  | { kind: "idea"; run: Run }
+  | { kind: "check"; run: Run }
+  | { kind: "reply"; run: Run; fits: boolean }
+  | { kind: "end"; door?: Door }
+  | { kind: "allKnown" };
+
+const topicOf = (id: string) => topics.find((t) => t.id === id)!;
+const lower = (name: string) => name.charAt(0).toLowerCase() + name.slice(1);
+const spokenOptions = (options: string[]) =>
+  options.length === 2 ? `${options[0]}, or ${options[1]}.` : `${options.slice(0, -1).join(", ")}, or ${options.at(-1)}.`;
+
+function firstStage(learn: LearnState): Stage {
+  if (!learn.warmupDone) return { kind: "warmup", index: 0 };
+  const plan = planLesson(topics, learn.mastery, learn.formats, learn.nextTopic);
+  return plan ? { kind: "intro", plan } : { kind: "allKnown" };
+}
+
+/** The one line that describes a stage: shown, announced, and spoken. */
+function lineFor(stage: Stage): string {
+  switch (stage.kind) {
+    case "warmup": {
+      const item = warmup[stage.index];
+      return `${item.question} ${spokenOptions(item.options)}`;
+    }
+    case "intro":
+      return `Today: ${topicOf(stage.plan.topicId).name}. ${FORMAT_LABEL[stage.plan.format]}.`;
+    case "loading":
+      return "Getting your lesson ready.";
+    case "idea": {
+      const idea = stage.run.lesson.ideas[stage.run.index];
+      return stage.run.simpler ? idea.simpler : idea.text;
+    }
+    case "check": {
+      const { check } = stage.run.lesson.ideas[stage.run.index];
+      return `${check.question} ${spokenOptions(check.options)}`;
+    }
+    case "reply":
+      return stage.fits ? "That's it." : `Let's look at it another way. ${stage.run.lesson.ideas[stage.run.index].simpler}`;
+    case "end":
+      return stage.door
+        ? `That's today's lesson. Since you know ${lower(stage.door.from.name)} well, want to see ${lower(stage.door.topic.name)}?`
+        : "That's today's lesson.";
+    case "allKnown":
+      return "Everything here feels familiar now.";
+  }
+}
+
+/** Which option a spoken phrase names, if any ("a fish", "fish", "the second one" is not attempted). */
+function heardOption(alternatives: string[], options: string[]): number | undefined {
+  const names = options.map((o) => normalize(o).replace(/^(a|an|the) /, ""));
+  for (const heard of alternatives) {
+    const text = ` ${normalize(heard)} `;
+    const i = names.findIndex((name) => text.includes(` ${name} `));
+    if (i !== -1) return i;
+  }
+  return undefined;
+}
+
+async function loadLesson(plan: LessonPlan, saved: LearnState, keep: (key: string, got: CachedLesson) => void): Promise<CachedLesson> {
+  const key = lessonKey(plan.topicId, plan.level, plan.format);
+  if (saved.lessons[key]) return saved.lessons[key];
+  try {
+    const query = new URLSearchParams({ topic: plan.topicId, level: String(plan.level), format: plan.format });
+    const res = await fetch(`/api/lesson?${query}`, { signal: AbortSignal.timeout(40_000) });
+    const data: unknown = await res.json();
+    if (res.ok && typeof data === "object" && data !== null) {
+      const { lesson, level, format, source } = data as Record<string, unknown>;
+      if (isLesson(lesson) && isLevel(level) && isFormat(format)) {
+        const got = { lesson, level, format };
+        if (source === "claude") keep(key, got); // hand-written lessons are already in the app
+        return got;
+      }
+    }
+  } catch {
+    // offline or the server is down: the hand-written lesson below still works
+  }
+  const { fallbackLesson } = await import("@/data/lessons");
+  return fallbackLesson(plan.topicId, plan.level, plan.format)!;
+}
+
+export function LearnScreen() {
+  const [learn, update] = useLearn();
+  const [settings] = useSettings();
+  const reduce = useReducedMotion() ?? false;
+  const canTalk = useCanListen();
+  const [chosen, setStage] = useState<Stage | undefined>(undefined);
+  const [spoken, setSpoken] = useState({ text: "", n: 0 });
+  const actionsRef = useRef<HTMLDivElement>(null);
+  const focusPending = useRef(false);
+  const voice = useVoiceLoop({ onHeard, onProblem: (message) => tell(message, true) });
+
+  const stage = chosen ?? (learn ? firstStage(learn) : undefined);
+
+  useEffect(() => () => cancelSpeech(), []);
+
+  // Each new stage puts focus on its first action, so keyboard users never hunt for it.
+  useEffect(() => {
+    if (!focusPending.current) return;
+    focusPending.current = false;
+    actionsRef.current?.querySelector("button")?.focus();
+  });
+
+  function tell(text: string, aloud = settings.speak || voice.listening) {
+    setSpoken((s) => ({ text, n: s.n + 1 }));
+    if (aloud) void speak(text, { rate: settings.rate });
+  }
+
+  function go(next: Stage) {
+    setStage(next);
+    focusPending.current = true;
+    tell(lineFor(next));
+  }
+
+  // ---- getting to know you ----
+  function warmupAnswer(index: number | undefined) {
+    if (stage?.kind !== "warmup" || !learn) return;
+    const item = warmup[stage.index];
+    let mastery = learn.mastery;
+    if (index !== undefined) mastery = afterWarmup(mastery, item.topicId, index === item.answer);
+    const done = index === undefined || stage.index + 1 >= warmup.length;
+    const next = { ...learn, mastery, warmupDone: done };
+    update(() => next);
+    go(done ? firstStage(next) : { kind: "warmup", index: stage.index + 1 });
+  }
+
+  // ---- the lesson ----
+  async function start(plan: LessonPlan) {
+    if (!learn) return;
+    update((s) => ({ ...s, formats: noteFormat(s.formats, plan.format, false) }));
+    go({ kind: "loading", plan });
+    const got = await loadLesson(plan, learn, (key, c) => update((s) => ({ ...s, lessons: { ...s.lessons, [key]: c } })));
+    go({ kind: "idea", run: { plan: { ...plan, level: got.level, format: got.format }, lesson: got.lesson, index: 0, simpler: false, answers: [] } });
+  }
+
+  function advance(run: Run, answer: CheckAnswer) {
+    const answers = [...run.answers, answer];
+    if (run.index + 1 < run.lesson.ideas.length) {
+      go({ kind: "idea", run: { ...run, index: run.index + 1, simpler: false, answers } });
+      return;
+    }
+    if (!learn) return;
+    const { topicId, format } = run.plan;
+    const mastery = afterLesson(learn.mastery, topicId, lessonMoments(answers));
+    const door = openedDoor(topics, learn.mastery, mastery, topicId);
+    update((s) => ({ ...s, mastery, formats: noteFormat(s.formats, format, true), nextTopic: undefined }));
+    go({ kind: "end", door });
+  }
+
+  function answerCheck(run: Run, index: number) {
+    const fits = index === run.lesson.ideas[run.index].check.answer;
+    go({ kind: "reply", run, fits });
+  }
+
+  function nextLesson(topicId?: string) {
+    if (!learn) return;
+    if (topicId) update((s) => ({ ...s, nextTopic: topicId }));
+    const plan = planLesson(topics, learn.mastery, learn.formats, topicId);
+    go(plan ? { kind: "intro", plan } : { kind: "allKnown" });
+  }
+
+  // ---- voice: the same actions as the buttons ----
+  function onHeard(alternatives: string[]) {
+    if (!stage) return;
+    const command = parseCommand(alternatives);
+    if (command === "stop") {
+      voice.stop();
+      cancelSpeech();
+      return tell("Stopped listening.", false);
+    }
+    if (command === "readIt") return tell(lineFor(stage), true);
+
+    const options: Check["options"] | undefined =
+      stage.kind === "warmup" ? warmup[stage.index].options : stage.kind === "check" ? stage.run.lesson.ideas[stage.run.index].check.options : undefined;
+    const picked = options && heardOption(alternatives, options);
+    if (picked !== undefined) return stage.kind === "warmup" ? warmupAnswer(picked) : stage.kind === "check" && answerCheck(stage.run, picked);
+
+    const forward = command === "done";
+    const easier = command === "again" || command === "smaller";
+    const skip = command === "notNow";
+    if (stage.kind === "warmup" && skip) return warmupAnswer(undefined);
+    if (stage.kind === "intro" && forward) return void start(stage.plan);
+    if (stage.kind === "intro" && (easier || skip)) return go({ kind: "intro", plan: { ...stage.plan, format: nextFormat(topicOf(stage.plan.topicId), stage.plan.format) } });
+    if (stage.kind === "idea" && forward) return go({ kind: "check", run: stage.run });
+    if (stage.kind === "idea" && easier) return go({ kind: "idea", run: { ...stage.run, simpler: true } });
+    if (stage.kind === "idea" && skip) return advance(stage.run, "skipped");
+    if (stage.kind === "check" && skip) return advance(stage.run, "skipped");
+    if (stage.kind === "reply" && (forward || skip)) return advance(stage.run, stage.fits ? "fits" : "other");
+    if (stage.kind === "end" && forward) return nextLesson(stage.door?.topic.id);
+    if (easier) return tell(lineFor(stage), true);
+    tell("Try saying next, another way, or read it.", true);
+  }
+
+  function toggleTalk() {
+    if (voice.listening) {
+      voice.stop();
+      cancelSpeech();
+      return tell("Stopped listening.", false);
+    }
+    if (stage) tell(lineFor(stage), true);
+    void voice.start();
+  }
+
+  if (!stage) return <Frame spoken={spoken} />;
+
+  return (
+    <Frame spoken={spoken}>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={stageKey(stage)}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: reduce ? 0.15 : 0.2 }}
+        >
+          <StageView stage={stage} />
+        </motion.div>
+      </AnimatePresence>
+
+      <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
+        <div ref={actionsRef} className="flex flex-col items-start gap-4">
+          <Actions
+            stage={stage}
+            onWarmup={warmupAnswer}
+            onStart={(plan) => void start(plan)}
+            onOtherFormat={(plan) => go({ kind: "intro", plan: { ...plan, format: nextFormat(topicOf(plan.topicId), plan.format) } })}
+            onTryOne={(run) => go({ kind: "check", run })}
+            onReadIt={() => tell(lineFor(stage), true)}
+            onAnotherWay={(run) => go({ kind: "idea", run: { ...run, simpler: true } })}
+            onSkip={(run) => advance(run, "skipped")}
+            onAnswer={answerCheck}
+            onNext={(run, fits) => advance(run, fits ? "fits" : "other")}
+            onNextLesson={nextLesson}
+          />
+        </div>
+        {canTalk && <VoiceButton className="ml-auto" listening={voice.listening} onClick={toggleTalk} />}
+      </div>
+    </Frame>
+  );
+}
+
+function stageKey(stage: Stage): string {
+  if ("run" in stage) return `${stage.kind}/${stage.run.index}/${stage.run.simpler}`;
+  if (stage.kind === "warmup") return `warmup/${stage.index}`;
+  return stage.kind;
+}
+
+function Frame({ spoken, children }: { spoken: { text: string; n: number }; children?: React.ReactNode }) {
+  return (
+    <div className="mx-auto w-full max-w-page px-6 pt-2 pb-12 sm:px-12">
+      <h1 className="text-small text-ink-soft">Learn</h1>
+      {/* A no-break space on every other message makes a repeated line count as new. */}
+      <p aria-live="polite" className="sr-only">
+        {spoken.text}
+        {spoken.n % 2 ? " " : ""}
+      </p>
+      {children}
+    </div>
+  );
+}
+
+/** One stone, one thing: the question, the idea, or the quiet reply. */
+function StageView({ stage }: { stage: Stage }) {
+  const words = (text: string, quiet = false) => (
+    <span className={quiet ? "text-heading" : "block text-left text-heading font-normal leading-snug"}>{text}</span>
+  );
+  switch (stage.kind) {
+    case "warmup":
+      return (
+        <>
+          <p className="mt-4 text-ink-soft">Getting to know you. Any answer is fine.</p>
+          <Stone shape={stoneShape(stage.index)} className="mt-2">
+            {words(warmup[stage.index].question)}
+          </Stone>
+        </>
+      );
+    case "intro":
+      return (
+        <>
+          <p className="mt-4 text-ink-soft">{FORMAT_LABEL[stage.plan.format]}</p>
+          <Stone shape={2} className="mt-2">
+            {topicOf(stage.plan.topicId).name}
+          </Stone>
+        </>
+      );
+    case "loading":
+      return (
+        <Stone shape={3} state="next" className="mt-10">
+          {words("Getting your lesson ready.", true)}
+        </Stone>
+      );
+    case "idea":
+    case "check":
+    case "reply": {
+      const { run } = stage;
+      const idea = run.lesson.ideas[run.index];
+      const text =
+        stage.kind === "idea" ? (run.simpler ? idea.simpler : idea.text) : stage.kind === "check" ? idea.check.question : stage.fits ? "That's it." : idea.simpler;
+      return (
+        <>
+          <Dots index={run.index} total={run.lesson.ideas.length} />
+          {stage.kind === "reply" && !stage.fits && <p className="mt-2 text-ink-soft">Let&apos;s look at it another way.</p>}
+          {stage.kind === "check" && <p className="mt-2 text-ink-soft">Want to try one?</p>}
+          <Stone shape={stoneShape(run.index * 3 + (stage.kind === "idea" ? 0 : stage.kind === "check" ? 1 : 2))} className="mt-2">
+            {words(text)}
+          </Stone>
+        </>
+      );
+    }
+    case "end":
+      return (
+        <>
+          <Stone shape={4} className="mt-10">
+            {words("That's today's lesson.", true)}
+          </Stone>
+          {stage.door && (
+            <p className="mt-6 max-w-prose">
+              Since you know {lower(stage.door.from.name)} well, want to see {lower(stage.door.topic.name)}?
+            </p>
+          )}
+        </>
+      );
+    case "allKnown":
+      return (
+        <Stone shape={5} className="mt-10">
+          {words("Everything here feels familiar now.", true)}
+        </Stone>
+      );
+  }
+}
+
+/** Quiet progress: filled for where you've been, outlined for what's next. Not a score. */
+function Dots({ index, total }: { index: number; total: number }) {
+  return (
+    <div className="mt-4">
+      <p className="sr-only">
+        Idea {index + 1} of {total}
+      </p>
+      <div aria-hidden className="flex gap-2">
+        {Array.from({ length: total }, (_, i) => (
+          <span key={i} className={`size-3 rounded-full border-2 border-ink-soft ${i <= index ? "bg-ink-soft" : ""}`} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+type ActionProps = {
+  stage: Stage;
+  onWarmup: (index: number | undefined) => void;
+  onStart: (plan: LessonPlan) => void;
+  onOtherFormat: (plan: LessonPlan) => void;
+  onTryOne: (run: Run) => void;
+  onReadIt: () => void;
+  onAnotherWay: (run: Run) => void;
+  onSkip: (run: Run) => void;
+  onAnswer: (run: Run, index: number) => void;
+  onNext: (run: Run, fits: boolean) => void;
+  onNextLesson: (topicId?: string) => void;
+};
+
+/** Exactly one primary action per stage. Options are equal, quiet choices: none is marked. */
+function Actions(p: ActionProps) {
+  const { stage } = p;
+  switch (stage.kind) {
+    case "warmup":
+      return (
+        <>
+          {warmup[stage.index].options.map((option, i) => (
+            <Pebble key={option} onClick={() => p.onWarmup(i)}>
+              {option}
+            </Pebble>
+          ))}
+          <Pebble variant="quiet" className="-ml-5" onClick={() => p.onWarmup(undefined)}>
+            Skip these
+          </Pebble>
+        </>
+      );
+    case "intro":
+      return (
+        <>
+          <Pebble variant="primary" onClick={() => p.onStart(stage.plan)}>
+            Start
+          </Pebble>
+          <Pebble variant="quiet" className="-ml-5" onClick={() => p.onOtherFormat(stage.plan)}>
+            A different way to learn
+          </Pebble>
+        </>
+      );
+    case "idea":
+      return (
+        <>
+          <Pebble variant="primary" onClick={() => p.onTryOne(stage.run)}>
+            Want to try one?
+          </Pebble>
+          <Pebble onClick={p.onReadIt}>Read it to me</Pebble>
+          <div className="-ml-5 flex flex-wrap gap-x-2">
+            {!stage.run.simpler && (
+              <Pebble variant="quiet" onClick={() => p.onAnotherWay(stage.run)}>
+                Another way
+              </Pebble>
+            )}
+            <Pebble variant="quiet" onClick={() => p.onSkip(stage.run)}>
+              Next idea
+            </Pebble>
+          </div>
+        </>
+      );
+    case "check":
+      return (
+        <>
+          {stage.run.lesson.ideas[stage.run.index].check.options.map((option, i) => (
+            <Pebble key={option} onClick={() => p.onAnswer(stage.run, i)}>
+              {option}
+            </Pebble>
+          ))}
+          <Pebble variant="quiet" className="-ml-5" onClick={() => p.onSkip(stage.run)}>
+            Skip this one
+          </Pebble>
+        </>
+      );
+    case "reply":
+      return (
+        <Pebble variant="primary" onClick={() => p.onNext(stage.run, stage.fits)}>
+          {stage.run.index + 1 < stage.run.lesson.ideas.length ? "Next idea" : "Finish"}
+        </Pebble>
+      );
+    case "end":
+      return stage.door ? (
+        <>
+          <Pebble variant="primary" onClick={() => p.onNextLesson(stage.door!.topic.id)}>
+            Yes, show me
+          </Pebble>
+          <Pebble variant="quiet" className="-ml-5" onClick={() => p.onNextLesson()}>
+            Something else
+          </Pebble>
+        </>
+      ) : (
+        <Pebble variant="primary" onClick={() => p.onNextLesson()}>
+          Another lesson
+        </Pebble>
+      );
+    case "loading":
+    case "allKnown":
+      return null;
+  }
+}

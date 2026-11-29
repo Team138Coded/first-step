@@ -5,6 +5,7 @@ import { chime } from "@/lib/voice/chime";
 import { MAX_RATE, MIN_RATE, speak } from "@/lib/voice/speak";
 import { useCanSpeak } from "@/lib/voice/use-voice";
 import { Pebble } from "./pebble";
+import { ThemeToggle } from "./theme-toggle";
 
 /** Words, not numbers, for the voice speed. */
 function speedWords(rate: number): string {
@@ -68,6 +69,16 @@ export function SettingsScreen() {
             if (chimeOn) chime();
           }}
         />
+      </section>
+
+      <section aria-labelledby="look-heading" className="mt-12 grid gap-4">
+        <h2 id="look-heading" className="text-body font-bold">
+          Colours
+        </h2>
+        <p className="text-ink-soft">Auto follows your device. Light and dark stay as you set them.</p>
+        <div>
+          <ThemeToggle />
+        </div>
       </section>
     </div>
   );

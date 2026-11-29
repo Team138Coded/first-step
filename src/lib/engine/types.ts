@@ -40,3 +40,22 @@ export type Topic = {
   difficulty: 1 | 2 | 3;
   formats: Format[];
 };
+
+/** A light check after an idea. It feels like play: there is no wrong sound or colour. */
+export type Check = {
+  question: string;
+  options: string[]; // 2 or 3 short options
+  answer: number; // index of the option that fits; never shown as right or wrong
+};
+
+/** One idea of a lesson, shown on its own stone. */
+export type Idea = {
+  text: string;
+  simpler: string; // "Another way": the same idea said more simply
+  check: Check;
+};
+
+/** A lesson is always four short ideas, one at a time. */
+export type Lesson = { ideas: Idea[] };
+
+export type Level = 1 | 2 | 3;
