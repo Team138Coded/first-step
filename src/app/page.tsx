@@ -1,6 +1,14 @@
-import { redirect } from "next/navigation";
+"use client";
 
-// Today is the app. Onboarding will sit in front of it for first visits.
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+import { currentSettings } from "@/lib/store/settings";
+
+// First visit goes to onboarding; after that, straight to Today.
 export default function Home() {
-  redirect("/today");
+  const router = useRouter();
+  useEffect(() => {
+    router.replace(currentSettings().onboarded ? "/today" : "/onboarding");
+  }, [router]);
+  return null;
 }

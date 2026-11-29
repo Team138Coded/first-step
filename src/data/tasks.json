@@ -2,6 +2,7 @@
   {
     "id": "breakfast",
     "name": "Make breakfast",
+    "activity": "making breakfast",
     "doneLine": "That's breakfast done.",
     "steps": [
       {
@@ -73,6 +74,7 @@
   {
     "id": "teeth",
     "name": "Brush teeth",
+    "activity": "brushing teeth",
     "doneLine": "That's your teeth done.",
     "steps": [
       {
@@ -130,6 +132,7 @@
   {
     "id": "dressed",
     "name": "Get dressed",
+    "activity": "getting dressed",
     "doneLine": "That's you dressed.",
     "steps": [
       {

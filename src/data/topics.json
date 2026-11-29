@@ -5,8 +5,8 @@
   { "id": "habitats", "name": "Habitats", "subject": "animals", "needs": ["where-animals-live"], "related": ["seasons"], "difficulty": 2, "formats": ["story", "listen", "picture"] },
   { "id": "food-chains", "name": "Food chains", "subject": "animals", "needs": ["what-animals-eat", "habitats"], "related": ["water-cycle"], "difficulty": 3, "formats": ["story", "listen", "picture"] },
 
-  { "id": "counting-to-10", "name": "Counting to 10", "subject": "numbers", "needs": [], "related": [], "difficulty": 1, "formats": ["story", "listen", "picture", "game"] },
-  { "id": "counting-to-100", "name": "Counting to 100", "subject": "numbers", "needs": ["counting-to-10"], "related": [], "difficulty": 2, "formats": ["story", "listen", "picture"] },
+  { "id": "counting-to-10", "name": "Counting to ten", "subject": "numbers", "needs": [], "related": [], "difficulty": 1, "formats": ["story", "listen", "picture", "game"] },
+  { "id": "counting-to-100", "name": "Counting to a hundred", "subject": "numbers", "needs": ["counting-to-10"], "related": [], "difficulty": 2, "formats": ["story", "listen", "picture"] },
   { "id": "adding-small-numbers", "name": "Adding small numbers", "subject": "numbers", "needs": ["counting-to-10"], "related": [], "difficulty": 2, "formats": ["story", "listen", "picture", "game"] },
   { "id": "telling-time", "name": "Telling time", "subject": "numbers", "needs": ["counting-to-100"], "related": ["seasons"], "difficulty": 3, "formats": ["story", "listen", "picture"] },
   { "id": "money-basics", "name": "Money basics", "subject": "numbers", "needs": ["counting-to-100", "adding-small-numbers"], "related": [], "difficulty": 3, "formats": ["story", "listen", "picture", "game"] },

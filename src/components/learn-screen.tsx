@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { topics, warmup } from "@/data";
 import {
@@ -14,10 +14,10 @@ import {
   type LessonPlan,
 } from "@/lib/engine/learn";
 import { noteFormat } from "@/lib/engine/recommend";
-import type { Check, Lesson, Topic } from "@/lib/engine/types";
+import type { Check, Format, Lesson, Topic } from "@/lib/engine/types";
 import { FORMAT_LABEL, isFormat, isLesson, isLevel } from "@/lib/lesson";
 import { type CachedLesson, type LearnState, lessonKey, useLearn } from "@/lib/store/learn";
-import { useSettings } from "@/lib/store/settings";
+import { useLessMotion, useSettings } from "@/lib/store/settings";
 import { normalize, parseCommand } from "@/lib/voice/commands";
 import { cancelSpeech, speak } from "@/lib/voice/speak";
 import { useCanListen, useVoiceLoop } from "@/lib/voice/use-voice";
@@ -43,9 +43,9 @@ const lower = (name: string) => name.charAt(0).toLowerCase() + name.slice(1);
 const spokenOptions = (options: string[]) =>
   options.length === 2 ? `${options[0]}, or ${options[1]}.` : `${options.slice(0, -1).join(", ")}, or ${options.at(-1)}.`;
 
-function firstStage(learn: LearnState): Stage {
+function firstStage(learn: LearnState, preferFormat?: Format): Stage {
   if (!learn.warmupDone) return { kind: "warmup", index: 0 };
-  const plan = planLesson(topics, learn.mastery, learn.formats, learn.nextTopic);
+  const plan = planLesson(topics, learn.mastery, learn.formats, learn.nextTopic, preferFormat);
   return plan ? { kind: "intro", plan } : { kind: "allKnown" };
 }
 
@@ -115,7 +115,8 @@ async function loadLesson(plan: LessonPlan, saved: LearnState, keep: (key: strin
 export function LearnScreen() {
   const [learn, update] = useLearn();
   const [settings] = useSettings();
-  const reduce = useReducedMotion() ?? false;
+  const reduce = useLessMotion();
+  const favourite = settings.format === "notice" ? undefined : settings.format;
   const canTalk = useCanListen();
   const [chosen, setStage] = useState<Stage | undefined>(undefined);
   const [spoken, setSpoken] = useState({ text: "", n: 0 });
@@ -123,7 +124,7 @@ export function LearnScreen() {
   const focusPending = useRef(false);
   const voice = useVoiceLoop({ onHeard, onProblem: (message) => tell(message, true) });
 
-  const stage = chosen ?? (learn ? firstStage(learn) : undefined);
+  const stage = chosen ?? (learn ? firstStage(learn, favourite) : undefined);
 
   useEffect(() => () => cancelSpeech(), []);
 
@@ -154,7 +155,7 @@ export function LearnScreen() {
     const done = index === undefined || stage.index + 1 >= warmup.length;
     const next = { ...learn, mastery, warmupDone: done };
     update(() => next);
-    go(done ? firstStage(next) : { kind: "warmup", index: stage.index + 1 });
+    go(done ? firstStage(next, favourite) : { kind: "warmup", index: stage.index + 1 });
   }
 
   // ---- the lesson ----
@@ -188,7 +189,7 @@ export function LearnScreen() {
   function nextLesson(topicId?: string) {
     if (!learn) return;
     if (topicId) update((s) => ({ ...s, nextTopic: topicId }));
-    const plan = planLesson(topics, learn.mastery, learn.formats, topicId);
+    const plan = planLesson(topics, learn.mastery, learn.formats, topicId, favourite);
     go(plan ? { kind: "intro", plan } : { kind: "allKnown" });
   }
 

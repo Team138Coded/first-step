@@ -25,6 +25,7 @@ export type Step = SubStep & {
 export type Task = {
   id: string;
   name: string;
+  activity: string; // the task as an -ing phrase, for plain sentences: "making breakfast"
   doneLine: string; // the quiet line when the whole task is done
   steps: Step[]; // listed so every step comes after the steps it needs
 };

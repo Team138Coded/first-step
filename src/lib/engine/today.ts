@@ -1,8 +1,9 @@
 import { findReady } from "./graph";
+import { EVEN_WEIGHTS } from "./ease";
 import { pickNext, type Candidate } from "./picker";
 import { makeSmaller, shouldGoSmaller } from "./smaller";
 import { FRESH_START, afterDone, afterGap, afterSmaller, missedDays, startingDone, type Steady } from "./steady";
-import type { Step, SubStep, Task } from "./types";
+import type { EaseWeights, Step, SubStep, Task } from "./types";
 
 /*
  * The Today flow as one pure reducer: what the person is looking at, and what each
@@ -23,7 +24,11 @@ export type TodayState = {
   steady: Record<string, Steady>; // per task, kept across days
   skips: Record<string, number>; // per step, "not now" count, kept across days
   lastStarted: Record<string, string>; // per task, last day a step was done
+  history?: Record<string, string[]>; // per task, the recent days a step was done (for the caregiver view)
 };
+
+/** How many recent active days to keep per task: enough for "most days this week". */
+export const HISTORY_DAYS = 14;
 
 export type TodayAction = "done" | "smaller" | "again" | "notNow" | "start";
 
@@ -39,28 +44,39 @@ export function freshDay(day: string): TodayState {
  * starting points, skips and recent starts carry over). A step that no longer
  * exists in the data is dropped. Then, if nothing is on screen, pick a first step.
  */
-export function openToday(saved: TodayState | undefined, tasks: readonly Task[], today: string): TodayState {
+export function openToday(
+  saved: TodayState | undefined,
+  tasks: readonly Task[],
+  today: string,
+  weights: EaseWeights = EVEN_WEIGHTS,
+): TodayState {
   let s = saved ?? freshDay(today);
   if (s.day !== today) {
     s = { ...s, day: today, current: undefined, finished: undefined, done: {}, finishedToday: [] };
   }
   if (s.current && !findStep(tasks, s.current)) s = { ...s, current: undefined };
-  return s.current || s.finished ? s : start(s, tasks, today);
+  return s.current || s.finished ? s : start(s, tasks, today, weights);
 }
 
-export function act(s: TodayState, action: TodayAction, tasks: readonly Task[], today: string): TodayState {
+export function act(
+  s: TodayState,
+  action: TodayAction,
+  tasks: readonly Task[],
+  today: string,
+  weights: EaseWeights = EVEN_WEIGHTS,
+): TodayState {
   switch (action) {
     case "start":
-      return start({ ...s, finished: undefined }, tasks, today);
+      return start({ ...s, finished: undefined }, tasks, today, weights);
     case "done":
-      return done(s, tasks, today);
+      return done(s, tasks, today, weights);
     case "smaller":
       return smaller(s, tasks, today);
     case "again":
       // Say it again, in the simpler wording.
       return s.current ? { ...s, current: { ...s.current, reworded: true } } : s;
     case "notNow":
-      return notNow(s, tasks, today);
+      return notNow(s, tasks, today, weights);
   }
 }
 
@@ -95,16 +111,18 @@ export function view(s: TodayState, tasks: readonly Task[]): TodayView {
 // ---- the rules, in order ----
 
 /** Done: the next finer sub-step, or the step is done and the task moves on. */
-function done(s: TodayState, tasks: readonly Task[], today: string): TodayState {
+function done(s: TodayState, tasks: readonly Task[], today: string, weights: EaseWeights): TodayState {
   const found = s.current && findStep(tasks, s.current);
   if (!s.current || !found) return s;
   const { task, step } = found;
   const lastStarted = { ...s.lastStarted, [task.id]: today };
+  const days = s.history?.[task.id] ?? [];
+  const history = { ...s.history, [task.id]: days.at(-1) === today ? days : [...days, today].slice(-HISTORY_DAYS) };
 
   // Inside a finer version: move to the next sub-step until they're all done.
   const nextFiner = (s.current.finerIndex ?? -1) + 1;
   if (s.current.finerIndex !== undefined && nextFiner < (step.finer?.length ?? 0)) {
-    return { ...s, lastStarted, current: { ...s.current, finerIndex: nextFiner, reworded: false } };
+    return { ...s, lastStarted, history, current: { ...s.current, finerIndex: nextFiner, reworded: false } };
   }
 
   const doneSteps = [...(s.done[task.id] ?? []), step.id];
@@ -113,6 +131,7 @@ function done(s: TodayState, tasks: readonly Task[], today: string): TodayState 
   const next: TodayState = {
     ...s,
     lastStarted,
+    history,
     skips,
     done: { ...s.done, [task.id]: doneSteps },
     steady: { ...s.steady, [task.id]: afterDone(steadyOf(s, task.id), task, today) },
@@ -120,7 +139,7 @@ function done(s: TodayState, tasks: readonly Task[], today: string): TodayState 
 
   // Mid-task, only this task's ready steps are offered, so the flow doesn't jump around.
   const ready = findReady(task.steps, new Set(doneSteps)).map((st) => ({ taskId: task.id, step: st }));
-  const pick = pickNext(ready, { recentlyStarted: recent(next, today) });
+  const pick = pickNext(ready, { weights, recentlyStarted: recent(next, today) });
   if (!pick) {
     return { ...next, current: undefined, finished: task.id, finishedToday: [...next.finishedToday, task.id] };
   }
@@ -140,19 +159,19 @@ function smaller(s: TodayState, tasks: readonly Task[], today: string): TodaySta
 }
 
 /** Not now: no comment. Count the skip and offer a different task. */
-function notNow(s: TodayState, tasks: readonly Task[], today: string): TodayState {
+function notNow(s: TodayState, tasks: readonly Task[], today: string, weights: EaseWeights): TodayState {
   if (!s.current) return s;
   const { taskId, stepId } = s.current;
   const skipped = { ...s, skips: { ...s.skips, [stepId]: (s.skips[stepId] ?? 0) + 1 } };
-  return start(skipped, tasks, today, taskId);
+  return start(skipped, tasks, today, weights, taskId);
 }
 
 /** Choose a step across all unfinished tasks, starting each new task at its own level. */
-function start(s: TodayState, tasks: readonly Task[], today: string, notNowTask?: string): TodayState {
+function start(s: TodayState, tasks: readonly Task[], today: string, weights: EaseWeights, notNowTask?: string): TodayState {
   const candidates: Candidate[] = tasks
     .filter((t) => !s.finishedToday.includes(t.id))
     .flatMap((t) => findReady(t.steps, new Set(doneFor(s, t, today))).map((step) => ({ taskId: t.id, step })));
-  const pick = pickNext(candidates, { recentlyStarted: recent(s, today), notNowTask });
+  const pick = pickNext(candidates, { weights, recentlyStarted: recent(s, today), notNowTask });
   if (!pick) return { ...s, current: undefined };
 
   const task = tasks.find((t) => t.id === pick.taskId)!;

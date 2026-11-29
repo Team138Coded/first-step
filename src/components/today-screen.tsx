@@ -1,10 +1,10 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion/react";
+import { AnimatePresence, motion, type Variants } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { tasks } from "@/data";
 import { view, type TodayAction, type TodayView } from "@/lib/engine/today";
-import { useSettings } from "@/lib/store/settings";
+import { useLessMotion, useSettings } from "@/lib/store/settings";
 import { localDay, useToday } from "@/lib/store/today";
 import { chime } from "@/lib/voice/chime";
 import { parseCommand } from "@/lib/voice/commands";
@@ -82,7 +82,7 @@ function greeting(hour: number): string {
 
 export function TodayScreen() {
   const [state, dispatch] = useToday();
-  const reduce = useReducedMotion() ?? false;
+  const reduce = useLessMotion();
   const [move, setMove] = useState<Move>("swap");
   const [ripple, setRipple] = useState({ n: 0, shape: 0 });
   const [spoken, setSpoken] = useState({ text: "", n: 0 });
@@ -160,7 +160,7 @@ export function TodayScreen() {
 
   return (
     <div className="mx-auto w-full max-w-page px-6 pt-2 pb-12 sm:px-12">
-      <h1 className="text-small text-ink-soft">{v ? greeting(new Date().getHours()) : "Today"}</h1>
+      <h1 className="text-small text-ink-soft">{v ? greeting(new Date().getHours()) + (settings.name ? `, ${settings.name}` : "") : "Today"}</h1>
       {/* A no-break space on every other message makes a repeated line count as new. */}
       <p aria-live="polite" className="sr-only">
         {spoken.text}

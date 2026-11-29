@@ -158,3 +158,29 @@ describe("choosing a task", () => {
     expect(view(s, breakfast)).toEqual({ kind: "allDone" });
   });
 });
+
+describe("ease weights and history", () => {
+  it("uses the person's ease weights to choose a first step", () => {
+    // Even weights: "Take off your nightclothes" (physical 2, sensory 1) is easiest.
+    expect(text(openToday(undefined, tasks, DAY), tasks)).toBe("Take off your nightclothes");
+    // If moving about counts a lot, the less physical "Pick out today's clothes" wins.
+    const weights = { vague: 0.5, physical: 3, novel: 1, sensory: 1 };
+    expect(text(openToday(undefined, tasks, DAY, weights), tasks)).toBe("Pick out today's clothes");
+  });
+
+  it("records each day a task was started, once per day", () => {
+    let s = run(openToday(undefined, breakfast, "2026-11-28"), ["done", "done"], breakfast, "2026-11-28");
+    s = run(openToday(s, breakfast, DAY), ["done"]);
+    expect(s.history?.breakfast).toEqual(["2026-11-28", DAY]);
+  });
+
+  it("keeps only the recent days", () => {
+    let s = openToday(undefined, breakfast, "2026-11-01");
+    for (let d = 1; d <= 20; d++) {
+      const day = `2026-11-${String(d).padStart(2, "0")}`;
+      s = run(openToday(s, breakfast, day), ["done"], breakfast, day);
+    }
+    expect(s.history?.breakfast).toHaveLength(14);
+    expect(s.history?.breakfast.at(-1)).toBe("2026-11-20");
+  });
+});

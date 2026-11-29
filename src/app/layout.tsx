@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Atkinson_Hyperlegible_Next } from "next/font/google";
 import Script from "next/script";
 import { Shell } from "@/components/shell";
-import { themeScript } from "@/components/theme-toggle";
+import { bootScript } from "@/lib/boot-script";
+import { SettingsEffects } from "@/lib/store/settings";
 import "./globals.css";
 
 const atkinson = Atkinson_Hyperlegible_Next({
@@ -21,8 +22,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${atkinson.variable} h-full antialiased`} suppressHydrationWarning>
       <body className="min-h-full flex flex-col">
         <Script id="theme" strategy="beforeInteractive">
-          {themeScript}
+          {bootScript}
         </Script>
+        <SettingsEffects />
         <Shell>{children}</Shell>
       </body>
     </html>

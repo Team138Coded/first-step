@@ -2,10 +2,10 @@
 
 import { ToggleGroup } from "radix-ui";
 import { useSyncExternalStore } from "react";
+import { THEME_KEY } from "@/lib/boot-script";
 
 type Theme = "auto" | "light" | "dark";
 
-export const THEME_KEY = "first-step-theme";
 const OPTIONS: { value: Theme; label: string }[] = [
   { value: "auto", label: "Auto" },
   { value: "light", label: "Light" },
@@ -68,5 +68,3 @@ export function ThemeToggle() {
   );
 }
 
-/** Runs before paint so a pinned theme never flashes the other one. */
-export const themeScript = `try{var t=localStorage.getItem("${THEME_KEY}");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;

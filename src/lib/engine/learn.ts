@@ -18,19 +18,21 @@ export type LessonPlan = { topicId: string; level: Level; format: Format };
 
 /**
  * Today's lesson: the top recommended topic (or one the person said yes to), at the
- * level its hidden knowing suggests, in the format the person leans toward.
- * Undefined when every topic is comfortable.
+ * level its hidden knowing suggests, in the format the person leans toward (or the
+ * one they chose in settings, when the topic offers it). Undefined when every topic is comfortable.
  */
 export function planLesson(
   topics: readonly Topic[],
   m: Mastery,
   counts: FormatCounts,
   chosenTopic?: string,
+  preferFormat?: Format,
 ): LessonPlan | undefined {
   const options = recommend(topics, m, counts);
   const pick = options.find((o) => o.topic.id === chosenTopic) ?? options[0];
   if (!pick) return undefined;
-  return { topicId: pick.topic.id, level: lessonLevel(m[pick.topic.id] ?? 0), format: pick.format };
+  const format = preferFormat && pick.topic.formats.includes(preferFormat) ? preferFormat : pick.format;
+  return { topicId: pick.topic.id, level: lessonLevel(m[pick.topic.id] ?? 0), format };
 }
 
 /** "A different way to learn": the topic's next format after this one, round in a circle. */

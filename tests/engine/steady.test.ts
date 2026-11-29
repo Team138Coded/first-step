@@ -6,6 +6,7 @@ const ease = { vague: 0, physical: 0, novel: 0, sensory: 0 };
 const task: Task = {
   id: "meal",
   name: "Make a meal",
+  activity: "making a meal",
   doneLine: "That's the meal done.",
   steps: [
     { id: "open-fridge", label: "Open the fridge", alt: "", ease, needs: [] },

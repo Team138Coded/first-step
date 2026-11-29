@@ -50,6 +50,15 @@
   --ring: var(--lagoon);
 }
 
+/* More contrast: secondary text becomes full ink, lagoon becomes its deepest shade.
+   Unlayered, like the tokens it overrides. */
+:root[data-contrast="more"],
+:root[data-contrast="more"] .scheme-light,
+:root[data-contrast="more"] .scheme-dark {
+  --ink-soft: var(--ink);
+  --lagoon: var(--lagoon-deep);
+}
+
 :root[data-theme="light"] {
   color-scheme: light;
 }
@@ -125,6 +134,21 @@
   ::selection {
     background: var(--stone);
     color: var(--ink);
+  }
+
+  /* Settings: text size scales the root, so every rem follows. */
+  :root[data-text-size="large"] {
+    font-size: 112.5%;
+  }
+  :root[data-text-size="larger"] {
+    font-size: 125%;
+  }
+
+  /* Less motion: CSS transitions stop; Motion components use their 150ms crossfade. */
+  :root[data-motion="less"] *,
+  :root[data-motion="less"] *::before,
+  :root[data-motion="less"] *::after {
+    transition-duration: 0.01ms !important;
   }
 
   /* Accessibility floor: visible focus on every interactive element. */
