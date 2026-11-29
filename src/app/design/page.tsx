@@ -61,7 +61,7 @@ function Pool({ scheme, name, className }: (typeof MODES)[number]) {
         {name}
       </h2>
 
-      <Part id={id("today")} title="The current stone">
+      <Part id={id("today")} pool={id("mode")} title="The current stone">
         <Stone state="now" shape={1}>
           Open the fridge
         </Stone>
@@ -74,7 +74,7 @@ function Pool({ scheme, name, className }: (typeof MODES)[number]) {
         </div>
       </Part>
 
-      <Part id={id("controls")} title="Focus and listening">
+      <Part id={id("controls")} pool={id("mode")} title="Focus and listening">
         <dl className="grid grid-cols-1 gap-8">
           <Specimen term="Focus ring: 3px lagoon, 3px away">
             <Pebble tabIndex={-1} className="outline-[3px] outline-offset-[3px] outline-lagoon">
@@ -90,7 +90,7 @@ function Pool({ scheme, name, className }: (typeof MODES)[number]) {
         </dl>
       </Part>
 
-      <Part id={id("shapes")} title="Five stone outlines">
+      <Part id={id("shapes")} pool={id("mode")} title="Five stone outlines">
         <ul className="flex flex-col gap-4">
           {/* Three stones, then two set off to the side: a crossing, not a gallery row. */}
           {[DRIFT.slice(0, 3), DRIFT.slice(3)].map((row, r) => (
@@ -112,7 +112,7 @@ function Pool({ scheme, name, className }: (typeof MODES)[number]) {
         </ul>
       </Part>
 
-      <Part id={id("path")} title="Stones on the path">
+      <Part id={id("path")} pool={id("mode")} title="Stones on the path">
         <ol className="grid grid-cols-1 gap-6">
           {PATH.map((stone, i) => (
             <li key={stone.name} className={cn("flex flex-wrap items-center gap-x-6 gap-y-2", i === 1 && "sm:ml-16")}>
@@ -125,7 +125,7 @@ function Pool({ scheme, name, className }: (typeof MODES)[number]) {
         </ol>
       </Part>
 
-      <Part id={id("type")} title="Type">
+      <Part id={id("type")} pool={id("mode")} title="Type">
         <div className="grid grid-cols-1 gap-5">
           <p className="text-step font-bold">Pick up your toothbrush</p>
           <p className="text-heading font-bold">Your path</p>
@@ -136,26 +136,27 @@ function Pool({ scheme, name, className }: (typeof MODES)[number]) {
         </div>
       </Part>
 
-      <Part id={id("colour")} title="Colour">
-        <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <Part id={id("colour")} pool={id("mode")} title="Colour">
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {COLOURS.map((colour, i) => (
-            <div key={colour.token} className="flex items-center gap-4">
+            <li key={colour.token} className="flex items-center gap-4">
               <span aria-hidden className={cn("size-12 shrink-0", STONE_RADIUS[stoneShape(i)], colour.swatch)} />
-              <div className="min-w-0">
-                <dt className="font-bold">{colour.token}</dt>
-                <dd className="text-small text-ink-soft">{colour.use}</dd>
-              </div>
-            </div>
+              <span className="min-w-0">
+                <span className="block font-bold">{colour.token}</span>
+                <span className="block text-small text-ink-soft">{colour.use}</span>
+              </span>
+            </li>
           ))}
-        </dl>
+        </ul>
       </Part>
     </section>
   );
 }
 
-function Part({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+function Part({ id, pool, title, children }: { id: string; pool: string; title: string; children: ReactNode }) {
   return (
-    <section aria-labelledby={id} className="mt-14">
+    // Named with its pool ("Morning, The current stone") so the two pools' regions stay distinct.
+    <section aria-labelledby={`${pool} ${id}`} className="mt-14">
       <h3 id={id} className="mb-6 text-body font-bold">
         {title}
       </h3>

@@ -23,7 +23,12 @@ function who(name?: string): Who {
 
 const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 const upper = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-const join = (items: string[]) => (items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`);
+/** "a, b and c". When a name has its own "and" (Sun and rain), a comma keeps the list readable. */
+function join(items: string[]): string {
+  if (items.length < 2) return items.join("");
+  const last = items.some((i) => i.includes(" and ")) ? ", and " : " and ";
+  return `${items.slice(0, -1).join(", ")}${last}${items.at(-1)}`;
+}
 
 const FORMAT_WORDS: Record<Format, string> = {
   story: "stories",

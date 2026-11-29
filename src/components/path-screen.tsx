@@ -96,7 +96,7 @@ function Frame({ children }: { children?: React.ReactNode }) {
     <div className="w-full px-6 pt-2 pb-16 sm:px-12">
       <h1 className="text-small text-ink-soft">Your path</h1>
       <p className="mt-3 max-w-prose text-ink-soft">
-        Filled stones feel familiar. Outlined ones are growing. Dashed ones are next. Tap a stone to hear what&apos;s in it.
+        Filled stones feel familiar. Outlined ones are growing. Dashed ones are next.
       </p>
       {children}
     </div>

@@ -13,6 +13,8 @@ const LINKS = [
 /** The current page is marked with aria-current and a solid underline, not by colour alone. */
 export function NavLinks() {
   const path = usePathname();
+  // Onboarding is one thing at a time: no navigation until it's done.
+  if (path === "/onboarding") return null;
   return (
     <nav aria-label="Main">
       <ul className="flex flex-wrap gap-x-1">

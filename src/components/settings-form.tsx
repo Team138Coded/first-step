@@ -71,7 +71,7 @@ export function SettingsForm({ idPrefix = "settings" }: { idPrefix?: string }) {
       <Section id={id("you")} title="You">
         <label htmlFor={id("name")} className="grid max-w-md gap-2">
           <span className="font-bold">Name</span>
-          <span className="text-small text-ink-soft">Used in the greeting. It stays on this device.</span>
+          <span className="text-small text-ink-soft">Used in the greeting.</span>
           <input
             id={id("name")}
             type="text"
@@ -133,7 +133,7 @@ export function SettingsForm({ idPrefix = "settings" }: { idPrefix?: string }) {
         </Row>
       </Section>
 
-      <Section id={id("learn")} title="Learning">
+      <Section id={id("learn")} title="Lessons">
         <Row label="Start lessons with">
           <ChoiceGroup label="Start lessons with" value={settings.format} options={FORMATS} onChange={(v) => update({ format: v })} />
         </Row>

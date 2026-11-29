@@ -74,7 +74,7 @@ describe("learnSentences", () => {
   it("names what feels familiar, what's growing, and what's next", () => {
     const lines = learnSentences(topics, { "animal-names": 0.8, "sun-and-rain": 0.75, clouds: 0.3 }, {}, "Sam");
     expect(lines).toEqual([
-      "Sam knows animal names and sun and rain well.",
+      "Sam knows animal names, and sun and rain well.",
       "Sam is getting to know clouds.",
       "Next up is where animals live.",
     ]);

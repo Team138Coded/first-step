@@ -36,15 +36,8 @@ export function DemoScreen() {
         A week with First Step, sped up. Step through it at your own pace. Nothing here changes anyone&apos;s saved steps.
       </p>
 
-      <div className="mt-8" aria-hidden>
-        <div className="flex gap-2">
-          {FRAMES.map((_, i) => (
-            <span key={i} className={`size-3 rounded-full border-2 border-ink-soft ${i <= index ? "bg-ink-soft" : ""}`} />
-          ))}
-        </div>
-      </div>
 
-      <p className="mt-6 text-small font-bold text-ink-soft">{frame.day}: what Sam sees</p>
+      <p className="mt-8 text-small font-bold text-ink-soft">{frame.day}: what Sam sees</p>
       <div className="relative">
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.div

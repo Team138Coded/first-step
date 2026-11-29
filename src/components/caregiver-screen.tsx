@@ -96,7 +96,7 @@ function PinField({ id, label }: { id: string; label: string }) {
         autoComplete="off"
         maxLength={8}
         required
-        className="min-h-14 w-full min-w-0 rounded-2xl border-2 border-ink-soft bg-pool px-4 text-body tracking-widest text-ink"
+        className="min-h-14 w-full min-w-0 rounded-2xl border-2 border-ink-soft bg-pool px-4 text-body text-ink"
       />
     </label>
   );

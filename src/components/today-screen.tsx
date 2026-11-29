@@ -48,7 +48,6 @@ function stoneVariants(reduce: boolean): Variants {
           ? {
               scale: [1, 0.97, 1],
               opacity: [1, 1, 0],
-              x: [0, 0, -48],
               // One ease per segment: a single ease would stretch across all keyframes and fade the stone mid-settle.
               transition: { duration: 0.42, times: [0, 0.43, 1], ease: [EASE_OUT, EASE_OUT] },
             }
@@ -86,7 +85,7 @@ export function TodayScreen() {
   const [move, setMove] = useState<Move>("swap");
   const [ripple, setRipple] = useState({ n: 0, shape: 0 });
   const [spoken, setSpoken] = useState({ text: "", n: 0 });
-  const lastAnswerAt = useRef(0);
+  const lastAnswerAt = useRef(-Infinity); // so a first tap right after load always counts
   const focusPending = useRef(false);
   const primaryRef = useRef<HTMLButtonElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -103,6 +102,13 @@ export function TodayScreen() {
     focusPending.current = false;
     (primaryRef.current ?? stageRef.current)?.focus();
   });
+
+// Clear the announcement once it has been read, so browsing the page doesn't meet it twice.
+  useEffect(() => {
+    if (!spoken.text) return;
+    const timer = setTimeout(() => setSpoken((s) => ({ ...s, text: "" })), 5000);
+    return () => clearTimeout(timer);
+  }, [spoken.n, spoken.text]);
 
   // Leaving Today stops the voice mid-sentence rather than talking over the next page.
   useEffect(() => () => cancelSpeech(), []);

@@ -128,6 +128,14 @@ export function LearnScreen() {
 
   useEffect(() => () => cancelSpeech(), []);
 
+  // Clear the announcement once it has been read, so browsing the page doesn't meet it twice.
+  useEffect(() => {
+    if (!spoken.text) return;
+    const timer = setTimeout(() => setSpoken((s) => ({ ...s, text: "" })), 5000);
+    return () => clearTimeout(timer);
+  }, [spoken.n, spoken.text]);
+
+
   // Each new stage puts focus on its first action, so keyboard users never hunt for it.
   useEffect(() => {
     if (!focusPending.current) return;
@@ -334,7 +342,6 @@ function StageView({ stage }: { stage: Stage }) {
         <>
           <Dots index={run.index} total={run.lesson.ideas.length} />
           {stage.kind === "reply" && !stage.fits && <p className="mt-2 text-ink-soft">Let&apos;s look at it another way.</p>}
-          {stage.kind === "check" && <p className="mt-2 text-ink-soft">Want to try one?</p>}
           <Stone shape={stoneShape(run.index * 3 + (stage.kind === "idea" ? 0 : stage.kind === "check" ? 1 : 2))} className="mt-2">
             {words(text)}
           </Stone>

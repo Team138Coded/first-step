@@ -46,7 +46,7 @@ test("the path grows as lessons are completed", async ({ page }) => {
 
   await page.goto("/learn");
   await doLesson(page);
-  await expect(page.getByText("Since you know animal names well, want to see where animals live?")).toBeVisible();
+  await expect(page.getByText("Since you know animal names well, want to see where animals live?", { exact: true })).toBeVisible();
 
   // Two lessons in: it's comfortable, and the doors it opened are on the path.
   await page.goto("/path");

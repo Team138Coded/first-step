@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
-import { Atkinson_Hyperlegible_Next } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import { Shell } from "@/components/shell";
 import { bootScript } from "@/lib/boot-script";
 import { SettingsEffects } from "@/lib/store/settings";
 import "./globals.css";
 
-const atkinson = Atkinson_Hyperlegible_Next({
+// Self-hosted from @fontsource-variable so builds need no network and Next can size the fallback font.
+const atkinson = localFont({
+  src: [
+    { path: "../../node_modules/@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2", weight: "200 800", style: "normal" },
+    { path: "../../node_modules/@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2", weight: "200 800", style: "normal" },
+  ],
   variable: "--font-atkinson",
-  subsets: ["latin", "latin-ext"],
   display: "swap",
 });
 
