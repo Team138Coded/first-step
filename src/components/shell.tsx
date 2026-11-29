@@ -16,7 +16,12 @@ export function Shell({ children }: { children: ReactNode }) {
         <Link href="/" className="inline-flex min-h-12 items-center text-small font-bold text-ink-soft">
           First Step
         </Link>
-        <ThemeToggle />
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <Link href="/settings" className="inline-flex min-h-12 items-center px-2 text-small font-bold text-lagoon-deep underline decoration-2 underline-offset-4">
+            Settings
+          </Link>
+          <ThemeToggle />
+        </div>
       </header>
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         {children}

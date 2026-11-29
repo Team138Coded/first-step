@@ -1,0 +1,33 @@
+/*
+ * The optional "step done" chime: two soft rising sine notes (G4 then C5), about half
+ * a second in all, made with Web Audio so there is no sound file to load. There is no
+ * other sound in the app: no buzzers, no failure sounds.
+ */
+
+let context: AudioContext | undefined;
+
+export function chime(): void {
+  try {
+    context ??= new AudioContext();
+    void context.resume();
+  } catch {
+    return; // no Web Audio: the chime is optional, so stay silent
+  }
+  const now = context.currentTime;
+  note(context, 392, now, 0.22);
+  note(context, 523.25, now + 0.16, 0.36);
+}
+
+function note(ctx: AudioContext, frequency: number, start: number, length: number) {
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = "sine";
+  osc.frequency.value = frequency;
+  // A gentle 15ms swell, then a long fade: soft enough not to startle.
+  gain.gain.setValueAtTime(0, start);
+  gain.gain.linearRampToValueAtTime(0.12, start + 0.015);
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + length);
+  osc.connect(gain).connect(ctx.destination);
+  osc.start(start);
+  osc.stop(start + length + 0.02);
+}

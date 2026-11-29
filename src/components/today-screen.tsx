@@ -4,9 +4,15 @@ import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion
 import { useEffect, useRef, useState } from "react";
 import { tasks } from "@/data";
 import { view, type TodayAction, type TodayView } from "@/lib/engine/today";
+import { useSettings } from "@/lib/store/settings";
 import { localDay, useToday } from "@/lib/store/today";
+import { chime } from "@/lib/voice/chime";
+import { parseCommand } from "@/lib/voice/commands";
+import { cancelSpeech, speak } from "@/lib/voice/speak";
+import { useCanListen, useVoiceLoop } from "@/lib/voice/use-voice";
 import { Pebble } from "./pebble";
 import { STONE_RADIUS, Stone, stoneShape } from "./stone";
+import { VoiceButton } from "./voice-button";
 
 type Move = "done" | "smaller" | "swap";
 
@@ -84,6 +90,9 @@ export function TodayScreen() {
   const focusPending = useRef(false);
   const primaryRef = useRef<HTMLButtonElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const [settings] = useSettings();
+  const canTalk = useCanListen();
+  const voice = useVoiceLoop({ onHeard, onProblem: (message) => tell(message, true) });
 
   // Saved state from an earlier day waits for openToday to roll it over.
   const v = state && state.day === localDay() ? view(state, tasks) : undefined;
@@ -94,6 +103,15 @@ export function TodayScreen() {
     focusPending.current = false;
     (primaryRef.current ?? stageRef.current)?.focus();
   });
+
+  // Leaving Today stops the voice mid-sentence rather than talking over the next page.
+  useEffect(() => () => cancelSpeech(), []);
+
+  /** Announce a line to screen readers, and say it aloud when voice is on or the person is talking. */
+  function tell(text: string, aloud = settings.speak || voice.listening) {
+    setSpoken((s) => ({ text, n: s.n + 1 }));
+    if (aloud) void speak(text, { rate: settings.rate });
+  }
 
   function answer(action: TodayAction) {
     // One tap, one answer: a double tap or a key bounce shouldn't skip a step.
@@ -106,8 +124,38 @@ export function TodayScreen() {
     const next = dispatch(action);
     if (!next) return;
     const nextView = view(next, tasks);
-    setSpoken((s) => ({ text: announce(action, nextView), n: s.n + 1 }));
+    if (action === "done" && v?.kind === "step" && settings.chime) chime();
+    tell(announce(action, nextView));
     if (nextView.kind !== v?.kind) focusPending.current = true;
+  }
+
+  /** A spoken phrase: the same four answers as the buttons, plus "read it" and "stop". */
+  function onHeard(alternatives: string[]) {
+    const command = parseCommand(alternatives);
+    if (!v) return;
+    if (!command) return tell("Try saying done, smaller, again, or not now.", true);
+    if (command === "stop") {
+      voice.stop();
+      cancelSpeech();
+      return tell("Stopped listening.", false);
+    }
+    if (command === "readIt") return tell(announce("start", v), true);
+    if (v.kind === "step") return answer(command);
+    // After a task: "done", "next" or "not now" all mean find the next step.
+    if (v.kind !== "allDone" && command !== "again") return answer("start");
+    tell(announce("start", v), true);
+  }
+
+  function toggleTalk() {
+    if (voice.listening) {
+      voice.stop();
+      cancelSpeech();
+      tell("Stopped listening.", false);
+      return;
+    }
+    // Say where things are first; listening starts once that line has been spoken.
+    if (v) tell(announce("start", v), true);
+    void voice.start();
   }
 
   return (
@@ -147,7 +195,8 @@ export function TodayScreen() {
             </AnimatePresence>
           </div>
 
-          <div className="mt-6 flex flex-col items-start gap-4">
+          <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
+          <div className="flex flex-col items-start gap-4">
             {v.kind === "step" && (
               <>
                 <Pebble ref={primaryRef} variant="primary" onClick={() => answer("done")}>
@@ -169,6 +218,8 @@ export function TodayScreen() {
                 Find a next step
               </Pebble>
             )}
+          </div>
+          {canTalk && <VoiceButton className="ml-auto" listening={voice.listening} onClick={toggleTalk} />}
           </div>
         </>
       )}

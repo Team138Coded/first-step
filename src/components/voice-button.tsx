@@ -7,7 +7,7 @@ type VoiceButtonProps = Omit<ComponentProps<"button">, "children"> & {
 
 /**
  * The talk button. Listening is shown four ways, not by colour alone: the fill,
- * the two rings, the visible word "Listening", and aria-pressed. The accessible
+ * the two rings, the visible word ("Talk" or "Listening"), and aria-pressed. The accessible
  * name stays "Talk" so voice control and screen readers always find it.
  */
 export function VoiceButton({ listening = false, className, ...props }: VoiceButtonProps) {
@@ -34,11 +34,10 @@ export function VoiceButton({ listening = false, className, ...props }: VoiceBut
           <MicIcon />
         </button>
       </span>
-      {listening && (
-        <span aria-hidden className="text-small font-bold text-ink">
-          Listening
-        </span>
-      )}
+      {/* A visible word for the state, so it never relies on colour or the icon alone. */}
+      <span aria-hidden className="text-small font-bold text-ink">
+        {listening ? "Listening" : "Talk"}
+      </span>
     </div>
   );
 }

@@ -1,0 +1,95 @@
+/*
+ * Speaking, with our own queue on top of speechSynthesis so that cancelling is clean:
+ * every pending line resolves, nothing half-spoken resumes later, and listeners know
+ * when speech starts (so the microphone can stop and never hear the app itself).
+ */
+
+export const DEFAULT_RATE = 0.9;
+export const MIN_RATE = 0.6;
+export const MAX_RATE = 1.4;
+
+type Item = { text: string; rate: number; done: () => void };
+
+const queue: Item[] = [];
+const idleWaiters: (() => void)[] = [];
+const startListeners = new Set<() => void>();
+let speaking = false;
+let active: { stop: () => void } | undefined;
+let pendingStart: ReturnType<typeof setTimeout> | undefined;
+
+export function canSpeak(): boolean {
+  return typeof window !== "undefined" && "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+}
+
+export function clampRate(rate: number): number {
+  return Number.isFinite(rate) ? Math.min(MAX_RATE, Math.max(MIN_RATE, rate)) : DEFAULT_RATE;
+}
+
+/**
+ * Say a line. By default it replaces anything being said; with `interrupt: false`
+ * it waits its turn. Resolves when it has been said or cancelled.
+ */
+export function speak(text: string, { rate = DEFAULT_RATE, interrupt = true } = {}): Promise<void> {
+  if (!canSpeak() || !text.trim()) return Promise.resolve();
+  const wasBusy = speaking;
+  if (interrupt) cancelSpeech();
+  return new Promise((done) => {
+    queue.push({ text, rate: clampRate(rate), done });
+    if (speaking) return;
+    speaking = true;
+    startListeners.forEach((notify) => notify());
+    // Chrome can drop an utterance queued in the same tick as cancel(); give it a beat.
+    if (wasBusy && interrupt) pendingStart = setTimeout(next, 50);
+    else next();
+  });
+}
+
+/** Stop talking now and drop everything queued. */
+export function cancelSpeech(): void {
+  clearTimeout(pendingStart);
+  queue.splice(0).forEach((item) => item.done());
+  active?.stop();
+  if (canSpeak()) window.speechSynthesis.cancel();
+  setIdle();
+}
+
+/** Resolves once nothing is being said. */
+export function speechIdle(): Promise<void> {
+  return speaking ? new Promise((resolve) => idleWaiters.push(resolve)) : Promise.resolve();
+}
+
+/** Called whenever the app starts speaking. Returns an unsubscribe. */
+export function onSpeechStart(notify: () => void): () => void {
+  startListeners.add(notify);
+  return () => startListeners.delete(notify);
+}
+
+function next() {
+  const item = queue.shift();
+  if (!item) return setIdle();
+
+  const utterance = new SpeechSynthesisUtterance(item.text);
+  utterance.rate = item.rate;
+  utterance.lang = "en";
+
+  let settled = false;
+  const settle = (advance: boolean) => {
+    if (settled) return;
+    settled = true;
+    clearTimeout(timer);
+    active = undefined;
+    item.done();
+    if (advance) next();
+  };
+  // Some browsers never fire `end` (no voices installed, a stuck engine). Never wait forever.
+  const timer = setTimeout(() => settle(true), 2000 + (item.text.length * 90) / item.rate);
+  utterance.onend = () => settle(true);
+  utterance.onerror = () => settle(true);
+  active = { stop: () => settle(false) };
+  window.speechSynthesis.speak(utterance);
+}
+
+function setIdle() {
+  speaking = false;
+  idleWaiters.splice(0).forEach((resolve) => resolve());
+}
