@@ -45,7 +45,7 @@ export function Stone({ children, shape = 1, state = "known", size = "large", cl
       {state === "now" && <Rings radius={radius} size={size} />}
       <div
         className={cn(
-          "flex items-center justify-center text-center font-bold text-balance hyphens-auto",
+          "flex items-center justify-center text-center font-bold text-balance [overflow-wrap:anywhere]",
           radius,
           size === "large"
             ? "min-h-56 w-full px-6 py-12 text-step sm:px-10"
