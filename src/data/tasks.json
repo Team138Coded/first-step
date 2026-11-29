@@ -1,0 +1,176 @@
+[
+  {
+    "id": "breakfast",
+    "name": "Make breakfast",
+    "doneLine": "That's breakfast done.",
+    "steps": [
+      {
+        "id": "walk-to-kitchen",
+        "label": "Walk to the kitchen",
+        "alt": "Go to the kitchen",
+        "ease": { "vague": 1, "physical": 2, "novel": 0, "sensory": 1 },
+        "needs": [],
+        "finer": [
+          { "id": "breakfast-stand-up", "label": "Stand up", "alt": "Get up from where you are", "ease": { "vague": 0, "physical": 1, "novel": 0, "sensory": 0 } },
+          { "id": "breakfast-one-step", "label": "Take one step toward the door", "alt": "Take one step", "ease": { "vague": 0, "physical": 1, "novel": 0, "sensory": 0 } }
+        ]
+      },
+      {
+        "id": "open-fridge",
+        "label": "Open the fridge",
+        "alt": "Pull the fridge door open",
+        "ease": { "vague": 0, "physical": 1, "novel": 0, "sensory": 1 },
+        "needs": ["walk-to-kitchen"]
+      },
+      {
+        "id": "take-out-milk",
+        "label": "Take out the milk",
+        "alt": "Pick up the milk",
+        "ease": { "vague": 1, "physical": 1, "novel": 0, "sensory": 1 },
+        "needs": ["open-fridge"]
+      },
+      {
+        "id": "get-bowl",
+        "label": "Get a bowl",
+        "alt": "Find one bowl",
+        "ease": { "vague": 1, "physical": 1, "novel": 0, "sensory": 0 },
+        "needs": ["walk-to-kitchen"]
+      },
+      {
+        "id": "pour-cereal",
+        "label": "Pour cereal into the bowl",
+        "alt": "Shake some cereal into the bowl",
+        "ease": { "vague": 1, "physical": 2, "novel": 0, "sensory": 1 },
+        "needs": ["get-bowl"],
+        "finer": [
+          { "id": "open-cereal", "label": "Open the cereal box", "alt": "Lift the lid of the box", "ease": { "vague": 0, "physical": 1, "novel": 0, "sensory": 0 } },
+          { "id": "tip-cereal", "label": "Tip a little into the bowl", "alt": "Pour a small amount", "ease": { "vague": 1, "physical": 1, "novel": 0, "sensory": 1 } }
+        ]
+      },
+      {
+        "id": "pour-milk",
+        "label": "Pour in the milk",
+        "alt": "Add milk to the bowl",
+        "ease": { "vague": 1, "physical": 2, "novel": 0, "sensory": 1 },
+        "needs": ["take-out-milk", "pour-cereal"]
+      },
+      {
+        "id": "sit-and-eat",
+        "label": "Sit down and eat",
+        "alt": "Sit and eat your cereal",
+        "ease": { "vague": 0, "physical": 1, "novel": 0, "sensory": 1 },
+        "needs": ["pour-milk"]
+      },
+      {
+        "id": "bowl-in-sink",
+        "label": "Put the bowl in the sink",
+        "alt": "Take the bowl to the sink",
+        "ease": { "vague": 0, "physical": 1, "novel": 0, "sensory": 0 },
+        "needs": ["sit-and-eat"]
+      }
+    ]
+  },
+  {
+    "id": "teeth",
+    "name": "Brush teeth",
+    "doneLine": "That's your teeth done.",
+    "steps": [
+      {
+        "id": "go-to-bathroom",
+        "label": "Go to the bathroom",
+        "alt": "Walk to the bathroom",
+        "ease": { "vague": 1, "physical": 2, "novel": 0, "sensory": 1 },
+        "needs": [],
+        "finer": [
+          { "id": "teeth-stand-up", "label": "Stand up", "alt": "Get up from where you are", "ease": { "vague": 0, "physical": 1, "novel": 0, "sensory": 0 } },
+          { "id": "teeth-walk-to-door", "label": "Walk to the door", "alt": "Go to the door", "ease": { "vague": 0, "physical": 1, "novel": 0, "sensory": 0 } }
+        ]
+      },
+      {
+        "id": "pick-up-toothbrush",
+        "label": "Pick up your toothbrush",
+        "alt": "Hold your toothbrush",
+        "ease": { "vague": 0, "physical": 1, "novel": 0, "sensory": 0 },
+        "needs": ["go-to-bathroom"]
+      },
+      {
+        "id": "add-toothpaste",
+        "label": "Put a small dab of toothpaste on it",
+        "alt": "Add a little toothpaste",
+        "ease": { "vague": 1, "physical": 2, "novel": 0, "sensory": 2 },
+        "needs": ["pick-up-toothbrush"],
+        "finer": [
+          { "id": "open-toothpaste", "label": "Open the toothpaste", "alt": "Take the cap off", "ease": { "vague": 0, "physical": 1, "novel": 0, "sensory": 1 } },
+          { "id": "squeeze-toothpaste", "label": "Squeeze a tiny bit onto the brush", "alt": "Press out a little", "ease": { "vague": 1, "physical": 1, "novel": 0, "sensory": 1 } }
+        ]
+      },
+      {
+        "id": "brush",
+        "label": "Brush for the length of one song",
+        "alt": "Brush your teeth while one song plays",
+        "ease": { "vague": 1, "physical": 2, "novel": 0, "sensory": 3 },
+        "needs": ["add-toothpaste"]
+      },
+      {
+        "id": "rinse",
+        "label": "Rinse your mouth",
+        "alt": "Swish some water and spit",
+        "ease": { "vague": 0, "physical": 1, "novel": 0, "sensory": 2 },
+        "needs": ["brush"]
+      },
+      {
+        "id": "toothbrush-back",
+        "label": "Put the toothbrush back",
+        "alt": "Put your toothbrush away",
+        "ease": { "vague": 0, "physical": 1, "novel": 0, "sensory": 0 },
+        "needs": ["rinse"]
+      }
+    ]
+  },
+  {
+    "id": "dressed",
+    "name": "Get dressed",
+    "doneLine": "That's you dressed.",
+    "steps": [
+      {
+        "id": "pick-clothes",
+        "label": "Pick out today's clothes",
+        "alt": "Choose a top and trousers",
+        "ease": { "vague": 3, "physical": 1, "novel": 0, "sensory": 1 },
+        "needs": [],
+        "finer": [
+          { "id": "pick-top", "label": "Pick one top", "alt": "Choose a top", "ease": { "vague": 1, "physical": 1, "novel": 0, "sensory": 0 } },
+          { "id": "pick-trousers", "label": "Pick one pair of trousers", "alt": "Choose some trousers", "ease": { "vague": 1, "physical": 1, "novel": 0, "sensory": 0 } }
+        ]
+      },
+      {
+        "id": "nightclothes-off",
+        "label": "Take off your nightclothes",
+        "alt": "Get out of your pyjamas",
+        "ease": { "vague": 0, "physical": 2, "novel": 0, "sensory": 1 },
+        "needs": []
+      },
+      {
+        "id": "top-on",
+        "label": "Put on your top",
+        "alt": "Pull your top over your head",
+        "ease": { "vague": 0, "physical": 2, "novel": 0, "sensory": 2 },
+        "needs": ["pick-clothes", "nightclothes-off"]
+      },
+      {
+        "id": "trousers-on",
+        "label": "Put on your trousers",
+        "alt": "Step into your trousers",
+        "ease": { "vague": 0, "physical": 3, "novel": 0, "sensory": 1 },
+        "needs": ["pick-clothes", "nightclothes-off"]
+      },
+      {
+        "id": "socks-on",
+        "label": "Put on your socks",
+        "alt": "Pull on one sock, then the other",
+        "ease": { "vague": 0, "physical": 3, "novel": 0, "sensory": 2 },
+        "needs": ["trousers-on"]
+      }
+    ]
+  }
+]
