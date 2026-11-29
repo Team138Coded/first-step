@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens from DESIGN.md.
+ * Each color is light-dark(Morning, Night tide). The theme follows the system;
+ * setting data-theme="light" or "dark" on <html> pins it. Because the tokens
+ * themselves flip, components never need `dark:` classes.
+ */
+:root {
+  color-scheme: light dark;
+
+  --water: light-dark(#e8f0f1, #0b1f25);
+  --ink: light-dark(#0f2e35, #e6f1f2);
+  --ink-soft: light-dark(#3f5a61, #a9c3c8);
+  --stone: light-dark(#cfcbe3, #2a3b4a);
+  --stone-now: light-dark(#f4b942, #f4c25b); /* only ever the current stone */
+  --on-stone-now: #0f2e35; /* text on gold stays dark in both modes; light ink on gold is 1.4:1 */
+  --lagoon: light-dark(#1b6b73, #7cc5cb);
+  --lagoon-deep: light-dark(#134f56, #a8dde1);
+  --pool: light-dark(#f6fafa, #12323a);
+
+  /* Irregular pebble outlines; rotate so no two consecutive stones match. */
+  --stone-shape-1: 58% 42% 52% 48% / 46% 54% 46% 54%;
+  --stone-shape-2: 47% 53% 44% 56% / 55% 45% 57% 43%;
+  --stone-shape-3: 54% 46% 59% 41% / 42% 58% 48% 52%;
+  --stone-shape-4: 43% 57% 49% 51% / 52% 48% 41% 59%;
+  --stone-shape-5: 51% 49% 42% 58% / 59% 41% 53% 47%;
+
+  /* shadcn/ui names mapped onto our tokens, so added components match DESIGN.md. */
+  --background: var(--water);
+  --foreground: var(--ink);
+  --primary: var(--lagoon);
+  --primary-foreground: var(--water);
+  --muted-foreground: var(--ink-soft);
+  --card: var(--pool);
+  --card-foreground: var(--ink);
+  --popover: var(--pool);
+  --popover-foreground: var(--ink);
+  --border: var(--ink-soft);
+  --input: var(--ink-soft);
+  --ring: var(--lagoon);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-water: var(--water);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-stone: var(--stone);
+  --color-stone-now: var(--stone-now);
+  --color-on-stone-now: var(--on-stone-now);
+  --color-lagoon: var(--lagoon);
+  --color-lagoon-deep: var(--lagoon-deep);
+  --color-pool: var(--pool);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-atkinson), system-ui, sans-serif;
+
+  /* Type scale. All in rem so the text-size setting can scale the root. */
+  --text-step: clamp(2.25rem, 7vw, 3.5rem);
+  --text-step--line-height: 1.1;
+  --text-step--letter-spacing: -0.02em;
+  --text-heading: 1.75rem;
+  --text-heading--line-height: 1.25;
+  --text-body: 1.25rem;
+  --text-body--line-height: 1.55;
+  --text-small: 1rem; /* never smaller than 16px */
+  --text-small--line-height: 1.5;
+
+  --radius-stone-1: var(--stone-shape-1);
+  --radius-stone-2: var(--stone-shape-2);
+  --radius-stone-3: var(--stone-shape-3);
+  --radius-stone-4: var(--stone-shape-4);
+  --radius-stone-5: var(--stone-shape-5);
+
+  --container-page: 720px;
+  --container-prose: 60ch;
+}
+
+@layer base {
+  body {
+    background: var(--water);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.55;
+  }
+
+  /* Accessibility floor: visible focus on every interactive element. */
+  :focus-visible {
+    outline: 3px solid var(--lagoon);
+    outline-offset: 3px;
+  }
+}
