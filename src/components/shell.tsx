@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { DemoEntry } from "./demo-entry";
 import { NavLinks } from "./nav-links";
 
 /** Every page: a skip link, a quiet header, and one main landmark. */
@@ -18,6 +19,7 @@ export function Shell({ children }: { children: ReactNode }) {
         </Link>
         <NavLinks />
       </header>
+      <DemoEntry />
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         {children}
       </main>

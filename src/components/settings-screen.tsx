@@ -8,6 +8,14 @@ export function SettingsScreen() {
     <div className="mx-auto w-full max-w-page px-6 pt-2 pb-16 sm:px-12">
       <h1 className="text-heading font-bold">Settings</h1>
       <p className="mt-3 max-w-prose text-ink-soft">Everything here stays on this device.</p>
+      <p className="mt-6">
+        <Link
+          href="/demo"
+          className="inline-flex min-h-14 items-center rounded-full border-2 border-lagoon px-8 text-body font-bold text-lagoon-deep hover:bg-lagoon/10"
+        >
+          See a demo
+        </Link>
+      </p>
       <div className="mt-10">
         <SettingsForm />
       </div>

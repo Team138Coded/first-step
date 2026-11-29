@@ -4,11 +4,12 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { currentSettings } from "@/lib/store/settings";
 
-// First visit goes to onboarding; after that, straight to Today.
+// ?demo=1 opens the demo. Otherwise a first visit goes to onboarding, and later ones to Today.
 export default function Home() {
   const router = useRouter();
   useEffect(() => {
-    router.replace(currentSettings().onboarded ? "/today" : "/onboarding");
+    if (new URLSearchParams(window.location.search).get("demo") === "1") router.replace("/demo");
+    else router.replace(currentSettings().onboarded ? "/today" : "/onboarding");
   }, [router]);
   return null;
 }
