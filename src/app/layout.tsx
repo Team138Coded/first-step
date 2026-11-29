@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Atkinson_Hyperlegible_Next } from "next/font/google";
+import Script from "next/script";
+import { Shell } from "@/components/shell";
+import { themeScript } from "@/components/theme-toggle";
 import "./globals.css";
 
 const atkinson = Atkinson_Hyperlegible_Next({
@@ -15,8 +18,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${atkinson.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={`${atkinson.variable} h-full antialiased`} suppressHydrationWarning>
+      <body className="min-h-full flex flex-col">
+        <Script id="theme" strategy="beforeInteractive">
+          {themeScript}
+        </Script>
+        <Shell>{children}</Shell>
+      </body>
     </html>
   );
 }

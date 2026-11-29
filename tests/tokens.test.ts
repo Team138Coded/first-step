@@ -29,10 +29,11 @@ const pairs: [string, string, number][] = [
   ["ink", "pool", 7],
   ["ink", "stone", 7],
   ["on-stone-now", "stone-now", 7],
-  ["ink-soft", "water", 4.5],
+  ["ink-soft", "water", 7],
   ["ink-soft", "pool", 7],
   ["lagoon-deep", "water", 7],
-  ["water", "lagoon", 4.5], // primary button text
+  ["water", "lagoon", 4.5], // primary pebble text: bold 20px is large text, so 4.5 is AAA
+  ["water", "lagoon-deep", 7], // primary pebble hover, selected theme option (bold 16px)
   ["lagoon", "water", 3], // focus ring and outlines (non-text)
 ];
 

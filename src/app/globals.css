@@ -8,10 +8,19 @@
  */
 :root {
   color-scheme: light dark;
+}
 
+/*
+ * Tailwind compiles light-dark() into a fallback that resolves where the token is
+ * declared, so the tokens are declared again on scheme-light / scheme-dark regions
+ * (the /design pools) to resolve there instead of inheriting from :root.
+ */
+:root,
+.scheme-light,
+.scheme-dark {
   --water: light-dark(#e8f0f1, #0b1f25);
   --ink: light-dark(#0f2e35, #e6f1f2);
-  --ink-soft: light-dark(#3f5a61, #a9c3c8);
+  --ink-soft: light-dark(#35505a, #a9c3c8); /* light raised from #3f5a61 (6.38:1) to reach 7:1 */
   --stone: light-dark(#cfcbe3, #2a3b4a);
   --stone-now: light-dark(#f4b942, #f4c25b); /* only ever the current stone */
   --on-stone-now: #0f2e35; /* text on gold stays dark in both modes; light ink on gold is 1.4:1 */
@@ -103,6 +112,19 @@
     font-family: var(--font-sans);
     font-size: var(--text-body);
     line-height: 1.55;
+    overflow-wrap: break-word; /* only breaks a word that can't fit, e.g. at 200% text on a phone */
+  }
+
+  /* Browser surfaces carry the palette too. */
+  :root {
+    accent-color: var(--lagoon);
+    caret-color: var(--lagoon);
+    scrollbar-color: var(--ink-soft) var(--water);
+  }
+
+  ::selection {
+    background: var(--stone);
+    color: var(--ink);
   }
 
   /* Accessibility floor: visible focus on every interactive element. */
