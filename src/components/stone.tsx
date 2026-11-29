@@ -20,9 +20,14 @@ export const STONE_RADIUS: Record<StoneShape, string> = {
 type StoneProps = {
   children: ReactNode;
   shape?: StoneShape;
-  /** now: the one current stone (gold, ringed). known: a comfortable stone. next: not yet, outlined. */
-  state?: "now" | "known" | "next";
+  /**
+   * now: the one current stone (gold, ringed). known: a comfortable stone (filled).
+   * growing: started, not yet comfortable (solid outline). next: not yet (dashed outline).
+   */
+  state?: "now" | "known" | "growing" | "next";
   size?: "large" | "small";
+  /** Render as spans, so a stone can sit inside a button. */
+  inline?: boolean;
   className?: string;
 };
 
@@ -30,20 +35,22 @@ type StoneProps = {
  * A stepping stone. State is carried by fill, outline, and rings as well as colour,
  * so it reads without colour too.
  */
-export function Stone({ children, shape = 1, state = "known", size = "large", className }: StoneProps) {
+export function Stone({ children, shape = 1, state = "known", size = "large", inline = false, className }: StoneProps) {
   const radius = STONE_RADIUS[shape];
+  const Box = inline ? "span" : "div";
   return (
     // The wrapper is exactly the stone's size, so the rings stay concentric at any width.
-    <div
+    <Box
       className={cn(
         "relative isolate",
+        inline && "inline-block",
         size === "large" && "max-w-md",
         state === "now" && (size === "large" ? "m-[24px]" : "m-[16px]"),
         className,
       )}
     >
       {state === "now" && <Rings radius={radius} size={size} />}
-      <div
+      <Box
         className={cn(
           "flex items-center justify-center text-center font-bold text-balance [overflow-wrap:anywhere]",
           radius,
@@ -52,12 +59,13 @@ export function Stone({ children, shape = 1, state = "known", size = "large", cl
             : "min-h-24 min-w-24 px-6 py-5 text-body leading-tight",
           state === "now" && "bg-stone-now text-on-stone-now",
           state === "known" && "bg-stone text-ink",
+          state === "growing" && "border-2 border-lagoon bg-pool text-ink",
           state === "next" && "border-2 border-dashed border-ink-soft text-ink",
         )}
       >
         {children}
-      </div>
-    </div>
+      </Box>
+    </Box>
   );
 }
 

@@ -35,6 +35,7 @@ const pairs: [string, string, number][] = [
   ["water", "lagoon", 4.5], // primary pebble text: bold 20px is large text, so 4.5 is AAA
   ["water", "lagoon-deep", 7], // primary pebble hover, selected theme option (bold 16px)
   ["lagoon", "water", 3], // focus ring and outlines (non-text)
+  ["lagoon", "pool", 3], // the outline of a growing stone
 ];
 
 describe.each(["light", "dark"] as const)("%s tokens", (mode) => {
