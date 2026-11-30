@@ -23,19 +23,19 @@ function contrast(a: string, b: string): number {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-// [text, background, minimum ratio]. 4.5 is the hard floor; 7 where we already reach AAA.
+// [text, background, minimum ratio]. 4.5 is the hard floor; 7 where we reach AAA.
 const pairs: [string, string, number][] = [
-  ["ink", "water", 7],
-  ["ink", "pool", 7],
-  ["ink", "stone", 7],
-  ["on-stone-now", "stone-now", 7],
-  ["ink-soft", "water", 7],
-  ["ink-soft", "pool", 7],
-  ["lagoon-deep", "water", 7],
-  ["water", "lagoon", 4.5], // primary pebble text: bold 20px is large text, so 4.5 is AAA
-  ["water", "lagoon-deep", 7], // primary pebble hover, selected theme option (bold 16px)
-  ["lagoon", "water", 3], // focus ring and outlines (non-text)
-  ["lagoon", "pool", 3], // the outline of a growing stone
+  ["ink", "board", 7], // body text straight on kraft
+  ["ink", "sheet", 7],
+  ["on-paper", "paper", 7], // the current step's words
+  ["ink-soft", "sheet", 7],
+  ["ink-soft", "board", 4.5], // secondary text on kraft: AA
+  ["on-fold", "fold", 7], // the crank's label
+  ["on-fold", "fold-deep", 7], // crank hover, chosen option
+  ["fold-deep", "sheet", 7], // links on paper
+  ["fold-deep", "board", 4.5], // links on kraft (bold)
+  ["fold", "board", 3], // focus ring and outlines (non-text)
+  ["fold", "sheet", 3],
 ];
 
 describe.each(["light", "dark"] as const)("%s tokens", (mode) => {

@@ -79,7 +79,7 @@ export function SettingsForm({ idPrefix = "settings" }: { idPrefix?: string }) {
             maxLength={40}
             value={settings.name}
             onChange={(e) => update({ name: e.target.value })}
-            className="min-h-12 w-full min-w-0 rounded-2xl border-2 border-ink-soft bg-pool px-4 text-body text-ink"
+            className="min-h-12 w-full min-w-0 rounded-2xl border-2 border-ink-soft bg-sheet px-4 text-body text-ink"
           />
         </label>
       </Section>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Pebble } from "@/components/pebble";
-import { STONE_RADIUS, Stone, stoneShape } from "@/components/stone";
+import { PIECE_TILT, Piece, pieceShape } from "@/components/piece";
 import { VoiceButton } from "@/components/voice-button";
 import { cn } from "@/lib/utils";
 
@@ -22,14 +22,14 @@ const PATH = [
 ] as const;
 
 const COLOURS = [
-  { token: "water", use: "Page background", swatch: "bg-water border-2 border-ink-soft/40" },
+  { token: "water", use: "Page background", swatch: "bg-board border-2 border-ink-soft/40" },
   { token: "ink", use: "Body and headline text", swatch: "bg-ink" },
   { token: "ink-soft", use: "Secondary text", swatch: "bg-ink-soft" },
-  { token: "stone", use: "Stones and surfaces", swatch: "bg-stone" },
-  { token: "stone-now", use: "The one current stone, nothing else", swatch: "bg-stone-now" },
-  { token: "lagoon", use: "Buttons, links, focus", swatch: "bg-lagoon" },
-  { token: "lagoon-deep", use: "Links on water, pressed states", swatch: "bg-lagoon-deep" },
-  { token: "pool", use: "Raised surfaces", swatch: "bg-pool border-2 border-ink-soft/40" },
+  { token: "stone", use: "Stones and surfaces", swatch: "bg-sheet" },
+  { token: "stone-now", use: "The one current stone, nothing else", swatch: "bg-paper" },
+  { token: "lagoon", use: "Buttons, links, focus", swatch: "bg-fold" },
+  { token: "lagoon-deep", use: "Links on water, pressed states", swatch: "bg-fold-deep" },
+  { token: "pool", use: "Raised surfaces", swatch: "bg-sheet border-2 border-ink-soft/40" },
 ];
 
 // Stepping-stone offsets so the five outlines sit like stones across water, not a grid.
@@ -56,15 +56,15 @@ export default function DesignPage() {
 function Pool({ scheme, name, className }: (typeof MODES)[number]) {
   const id = (part: string) => `${scheme}-${part}`;
   return (
-    <section aria-labelledby={id("mode")} className={cn(className, "overflow-x-clip bg-water px-6 py-12 text-ink sm:px-12")}>
+    <section aria-labelledby={id("mode")} className={cn(className, "overflow-x-clip bg-board px-6 py-12 text-ink sm:px-12")}>
       <h2 id={id("mode")} className="text-heading font-bold">
         {name}
       </h2>
 
       <Part id={id("today")} pool={id("mode")} title="The current stone">
-        <Stone state="now" shape={1}>
+        <Piece state="now" shape={1}>
           Open the fridge
-        </Stone>
+        </Piece>
         <div className="mt-8 flex flex-wrap items-end justify-between gap-6">
           <div className="flex flex-col items-start gap-4">
             <Pebble variant="primary">I did it</Pebble>
@@ -77,7 +77,7 @@ function Pool({ scheme, name, className }: (typeof MODES)[number]) {
       <Part id={id("controls")} pool={id("mode")} title="Focus and listening">
         <dl className="grid grid-cols-1 gap-8">
           <Specimen term="Focus ring: 3px lagoon, 3px away">
-            <Pebble tabIndex={-1} className="outline-[3px] outline-offset-[3px] outline-lagoon">
+            <Pebble tabIndex={-1} className="outline-[3px] outline-offset-[3px] outline-fold">
               Not now
             </Pebble>
           </Specimen>
@@ -100,9 +100,9 @@ function Pool({ scheme, name, className }: (typeof MODES)[number]) {
                   const i = r * 3 + j;
                   return (
                     <li key={drift} className={drift}>
-                      <Stone size="small" shape={stoneShape(i)}>
+                      <Piece size="small" shape={pieceShape(i)}>
                         Shape {i + 1}
-                      </Stone>
+                      </Piece>
                     </li>
                   );
                 })}
@@ -116,9 +116,9 @@ function Pool({ scheme, name, className }: (typeof MODES)[number]) {
         <ol className="grid grid-cols-1 gap-6">
           {PATH.map((stone, i) => (
             <li key={stone.name} className={cn("flex flex-wrap items-center gap-x-6 gap-y-2", i === 1 && "sm:ml-16")}>
-              <Stone size="small" state={stone.state} shape={stoneShape(i + 2)}>
+              <Piece size="small" state={stone.state} shape={pieceShape(i + 2)}>
                 {stone.name}
-              </Stone>
+              </Piece>
               <span className="text-small text-ink-soft">{stone.note}</span>
             </li>
           ))}
@@ -140,7 +140,7 @@ function Pool({ scheme, name, className }: (typeof MODES)[number]) {
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {COLOURS.map((colour, i) => (
             <li key={colour.token} className="flex items-center gap-4">
-              <span aria-hidden className={cn("size-12 shrink-0", STONE_RADIUS[stoneShape(i)], colour.swatch)} />
+              <span aria-hidden className={cn("size-12 shrink-0", PIECE_TILT[pieceShape(i)], colour.swatch)} />
               <span className="min-w-0">
                 <span className="block font-bold">{colour.token}</span>
                 <span className="block text-small text-ink-soft">{colour.use}</span>

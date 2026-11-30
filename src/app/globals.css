@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 /*
- * Design tokens from DESIGN.md.
- * Each color is light-dark(Morning, Night tide). The theme follows the system;
- * setting data-theme="light" or "dark" on <html> pins it. Because the tokens
- * themselves flip, components never need `dark:` classes.
+ * The paper procession: kraft board, pulp-white paper, charcoal shadow ink, and one
+ * deep indigo fold for the crank and the figure in motion. Each colour is
+ * light-dark(workshop by day, workshop at night). The theme follows the system;
+ * data-theme="light" or "dark" on <html> pins it, so components never need dark: classes.
  */
 :root {
   color-scheme: light dark;
@@ -13,50 +13,57 @@
 /*
  * Tailwind compiles light-dark() into a fallback that resolves where the token is
  * declared, so the tokens are declared again on scheme-light / scheme-dark regions
- * (the /design pools) to resolve there instead of inheriting from :root.
+ * (the /design specimen) to resolve there instead of inheriting from :root.
  */
 :root,
 .scheme-light,
 .scheme-dark {
-  --water: light-dark(#e8f0f1, #0b1f25);
-  --ink: light-dark(#0f2e35, #e6f1f2);
-  --ink-soft: light-dark(#35505a, #a9c3c8); /* light raised from #3f5a61 (6.38:1) to reach 7:1 */
-  --stone: light-dark(#cfcbe3, #2a3b4a);
-  --stone-now: light-dark(#f4b942, #f4c25b); /* only ever the current stone */
-  --on-stone-now: #0f2e35; /* text on gold stays dark in both modes; light ink on gold is 1.4:1 */
-  --lagoon: light-dark(#1b6b73, #7cc5cb);
-  --lagoon-deep: light-dark(#134f56, #a8dde1);
-  --pool: light-dark(#f6fafa, #12323a);
+  --board: light-dark(#cfac7c, #1d1914); /* kraft board: the ground */
+  --sheet: light-dark(#f5efe3, #2c261f); /* paper pieces: panels, strips, secondary controls */
+  --paper: light-dark(#fcf9f2, #ece3d1); /* pulp white: the current step's strip, always pale */
+  --on-paper: #1b1713; /* text on pulp white stays dark in both modes */
+  --ink: light-dark(#1b1713, #f2e9da);
+  --ink-soft: light-dark(#3d332a, #cdbfa8);
+  --fold: light-dark(#2b3a8c, #a3adf0); /* deep indigo: the crank, links, focus. Never red. */
+  --fold-deep: light-dark(#1d2766, #c4cbf6);
+  --on-fold: light-dark(#f5efe3, #1d1914);
+  --shadow-ink: light-dark(rgb(43 39 36 / 0.45), rgb(0 0 0 / 0.6));
 
-  /* Irregular pebble outlines; rotate so no two consecutive stones match. */
-  --stone-shape-1: 58% 42% 52% 48% / 46% 54% 46% 54%;
-  --stone-shape-2: 47% 53% 44% 56% / 55% 45% 57% 43%;
-  --stone-shape-3: 54% 46% 59% 41% / 42% 58% 48% 52%;
-  --stone-shape-4: 43% 57% 49% 51% / 52% 48% 41% 59%;
-  --stone-shape-5: 51% 49% 42% 58% / 59% 41% 53% 47%;
+  /* Notched paper corners: a tab-and-slot cut, eight points, never more. */
+  --notch: 10px;
+  --notched: polygon(
+    var(--notch) 0,
+    calc(100% - var(--notch)) 0,
+    100% var(--notch),
+    100% calc(100% - var(--notch)),
+    calc(100% - var(--notch)) 100%,
+    var(--notch) 100%,
+    0 calc(100% - var(--notch)),
+    0 var(--notch)
+  );
 
-  /* shadcn/ui names mapped onto our tokens, so added components match DESIGN.md. */
-  --background: var(--water);
+  /* shadcn/ui names mapped onto our tokens, so added components match the world. */
+  --background: var(--board);
   --foreground: var(--ink);
-  --primary: var(--lagoon);
-  --primary-foreground: var(--water);
+  --primary: var(--fold);
+  --primary-foreground: var(--on-fold);
   --muted-foreground: var(--ink-soft);
-  --card: var(--pool);
+  --card: var(--sheet);
   --card-foreground: var(--ink);
-  --popover: var(--pool);
+  --popover: var(--sheet);
   --popover-foreground: var(--ink);
   --border: var(--ink-soft);
   --input: var(--ink-soft);
-  --ring: var(--lagoon);
+  --ring: var(--fold);
 }
 
-/* More contrast: secondary text becomes full ink, lagoon becomes its deepest shade.
+/* More contrast: secondary text becomes full ink, the fold its deepest shade.
    Unlayered, like the tokens it overrides. */
 :root[data-contrast="more"],
 :root[data-contrast="more"] .scheme-light,
 :root[data-contrast="more"] .scheme-dark {
   --ink-soft: var(--ink);
-  --lagoon: var(--lagoon-deep);
+  --fold: var(--fold-deep);
 }
 
 :root[data-theme="light"] {
@@ -68,15 +75,15 @@
 }
 
 @theme inline {
-  --color-water: var(--water);
+  --color-board: var(--board);
+  --color-sheet: var(--sheet);
+  --color-paper: var(--paper);
+  --color-on-paper: var(--on-paper);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
-  --color-stone: var(--stone);
-  --color-stone-now: var(--stone-now);
-  --color-on-stone-now: var(--on-stone-now);
-  --color-lagoon: var(--lagoon);
-  --color-lagoon-deep: var(--lagoon-deep);
-  --color-pool: var(--pool);
+  --color-fold: var(--fold);
+  --color-fold-deep: var(--fold-deep);
+  --color-on-fold: var(--on-fold);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -92,31 +99,40 @@
   --color-ring: var(--ring);
 
   --font-sans: var(--font-atkinson), system-ui, sans-serif;
+  --font-stencil: var(--font-stencil-face), var(--font-atkinson), sans-serif;
 
   /* Type scale. All in rem so the text-size setting can scale the root. */
-  --text-step: clamp(2.25rem, 7vw, 3.5rem);
-  --text-step--line-height: 1.1;
+  --text-step: clamp(2.25rem, 7vw, 3.75rem);
+  --text-step--line-height: 1.08;
   --text-step--letter-spacing: -0.02em;
   --text-heading: 1.75rem;
-  --text-heading--line-height: 1.25;
+  --text-heading--line-height: 1.2;
   --text-body: 1.25rem;
   --text-body--line-height: 1.55;
   --text-small: 1rem; /* never smaller than 16px */
   --text-small--line-height: 1.5;
+  /* Stencil caps for short labels and page names only, never for reading. */
+  --text-label: 1rem;
+  --text-label--line-height: 1.2;
+  --text-label--letter-spacing: 0.08em;
+  --text-display: clamp(2.5rem, 9vw, 5.5rem);
+  --text-display--line-height: 0.92;
+  --text-display--letter-spacing: 0.01em;
 
-  --radius-stone-1: var(--stone-shape-1);
-  --radius-stone-2: var(--stone-shape-2);
-  --radius-stone-3: var(--stone-shape-3);
-  --radius-stone-4: var(--stone-shape-4);
-  --radius-stone-5: var(--stone-shape-5);
-
-  --container-page: 720px;
+  --container-page: 760px;
   --container-prose: 60ch;
 }
 
 @layer base {
   body {
-    background: var(--water);
+    background-color: var(--board);
+    /* Kraft fibre: a faint two-tone grain, drawn in CSS so there is no image to load. */
+    background-image:
+      radial-gradient(circle at 20% 30%, rgb(0 0 0 / 0.035) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 70% 80%, rgb(255 255 255 / 0.05) 0 1px, transparent 1.5px);
+    background-size:
+      7px 7px,
+      11px 11px;
     color: var(--ink);
     font-family: var(--font-sans);
     font-size: var(--text-body);
@@ -126,14 +142,14 @@
 
   /* Browser surfaces carry the palette too. */
   :root {
-    accent-color: var(--lagoon);
-    caret-color: var(--lagoon);
-    scrollbar-color: var(--ink-soft) var(--water);
+    accent-color: var(--fold);
+    caret-color: var(--fold);
+    scrollbar-color: var(--ink-soft) var(--board);
   }
 
   ::selection {
-    background: var(--stone);
-    color: var(--ink);
+    background: var(--fold);
+    color: var(--on-fold);
   }
 
   /* Settings: text size scales the root, so every rem follows. */
@@ -153,7 +169,17 @@
 
   /* Accessibility floor: visible focus on every interactive element. */
   :focus-visible {
-    outline: 3px solid var(--lagoon);
+    outline: 3px solid var(--fold);
     outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  /* A cut paper piece: notched corners and a soft cast shadow (offset and blur, never hard). */
+  .paper-cut {
+    clip-path: var(--notched);
+  }
+  .paper-lift {
+    filter: drop-shadow(0 6px 10px var(--shadow-ink));
   }
 }

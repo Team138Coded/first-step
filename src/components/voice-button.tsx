@@ -6,36 +6,31 @@ type VoiceButtonProps = Omit<ComponentProps<"button">, "children"> & {
 };
 
 /**
- * The talk button. Listening is shown four ways, not by colour alone: the fill,
- * the two rings, the visible word ("Talk" or "Listening"), and aria-pressed. The accessible
- * name stays "Talk" so voice control and screen readers always find it.
+ * The talk button: a square paper piece. Listening shows three ways, not by colour
+ * alone: the indigo fill, the visible word ("Talk" or "Listening"), and aria-pressed.
+ * The accessible name stays "Talk" so voice control and screen readers always find it.
  */
 export function VoiceButton({ listening = false, className, ...props }: VoiceButtonProps) {
   return (
     <div className={cn("inline-flex flex-wrap items-center gap-4", className)}>
-      <span className="relative isolate inline-flex">
-        {listening && (
-          <>
-            <span aria-hidden className="absolute -inset-[8px] -z-10 rounded-stone-3 border-[1.5px] border-lagoon/40" />
-            <span aria-hidden className="absolute -inset-[16px] -z-10 rounded-stone-3 border-[1.5px] border-lagoon/20" />
-          </>
-        )}
-        <button
-          type="button"
-          aria-pressed={listening}
-          aria-label="Talk"
+      <button
+        type="button"
+        aria-pressed={listening}
+        aria-label="Talk"
+        className="group inline-flex size-16 paper-lift"
+        {...props}
+      >
+        <span
           className={cn(
-            "inline-flex size-16 items-center justify-center rounded-stone-3 border-2 border-lagoon",
-            "transition-colors duration-150 ease-out",
-            listening ? "bg-lagoon text-water" : "text-lagoon-deep hover:bg-lagoon/10",
+            "paper-cut flex size-full items-center justify-center border-2 border-ink transition-colors duration-150 ease-out",
+            listening ? "bg-fold text-on-fold" : "bg-sheet text-ink group-hover:bg-paper group-hover:text-on-paper",
           )}
-          {...props}
         >
           <MicIcon />
-        </button>
-      </span>
+        </span>
+      </button>
       {/* A visible word for the state, so it never relies on colour or the icon alone. */}
-      <span aria-hidden className="text-small font-bold text-ink">
+      <span aria-hidden className="font-stencil text-label uppercase">
         {listening ? "Listening" : "Talk"}
       </span>
     </div>

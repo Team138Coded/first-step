@@ -11,7 +11,7 @@ export function SettingsScreen() {
       <p className="mt-6">
         <Link
           href="/demo"
-          className="inline-flex min-h-14 items-center rounded-full border-2 border-lagoon px-8 text-body font-bold text-lagoon-deep hover:bg-lagoon/10"
+          className="inline-flex min-h-14 items-center rounded-full border-2 border-fold px-8 text-body font-bold text-fold-deep hover:bg-fold/10"
         >
           See a demo
         </Link>
@@ -21,7 +21,7 @@ export function SettingsScreen() {
       </div>
       <p className="mt-16 text-small text-ink-soft">
         For a caregiver or support worker:{" "}
-        <Link href="/caregiver" className="inline-flex min-h-12 items-center font-bold text-lagoon-deep underline decoration-2 underline-offset-4">
+        <Link href="/caregiver" className="inline-flex min-h-12 items-center font-bold text-fold-deep underline decoration-2 underline-offset-4">
           caregiver view
         </Link>
       </p>

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { cn } from "@/lib/utils";
 
 const LINKS = [
   { href: "/today", label: "Today" },
@@ -10,14 +11,17 @@ const LINKS = [
   { href: "/settings", label: "Settings" },
 ];
 
-/** The current page is marked with aria-current and a solid underline, not by colour alone. */
+/**
+ * Paper tabs standing on the header's crank line. The current page's tab is filled
+ * pulp white and rises flush with the line, with aria-current: not colour alone.
+ */
 export function NavLinks() {
   const path = usePathname();
   // Onboarding is one thing at a time: no navigation until it's done.
   if (path === "/onboarding") return null;
   return (
     <nav aria-label="Main">
-      <ul className="flex flex-wrap gap-x-1">
+      <ul className="flex flex-wrap items-end gap-x-1">
         {LINKS.map(({ href, label }) => {
           const here = path === href;
           return (
@@ -25,7 +29,12 @@ export function NavLinks() {
               <Link
                 href={href}
                 aria-current={here ? "page" : undefined}
-                className={`inline-flex min-h-12 items-center rounded-full px-3 text-small font-bold text-lagoon-deep underline-offset-4 hover:bg-lagoon/10 ${here ? "underline decoration-[3px]" : "decoration-transparent"}`}
+                className={cn(
+                  "inline-flex min-h-12 items-center border-2 border-b-0 px-4 font-stencil text-label font-bold uppercase transition-[padding] duration-150 ease-out",
+                  here
+                    ? "border-ink bg-paper pb-1 text-on-paper"
+                    : "mb-1 border-transparent text-fold-deep underline decoration-2 underline-offset-4 hover:border-ink-soft",
+                )}
               >
                 {label}
               </Link>

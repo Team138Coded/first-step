@@ -53,13 +53,13 @@ export function ThemeToggle() {
       value={theme}
       onValueChange={(value) => value && setTheme(value as Theme)}
       aria-label="Colours"
-      className="inline-flex flex-wrap rounded-[1.75rem] border-2 border-ink-soft/40 p-1"
+      className="inline-flex flex-wrap gap-1 border-2 border-ink bg-sheet p-1"
     >
       {OPTIONS.map((option) => (
         <ToggleGroup.Item
           key={option.value}
           value={option.value}
-          className="min-h-12 rounded-full px-4 text-small font-bold text-ink transition-colors duration-150 ease-out hover:bg-lagoon/10 data-[state=on]:bg-lagoon-deep data-[state=on]:text-water"
+          className="paper-cut min-h-12 px-4 text-small font-bold text-ink transition-colors duration-150 ease-out [--notch:6px] hover:bg-paper hover:text-on-paper data-[state=on]:bg-fold data-[state=on]:text-on-fold"
         >
           {option.label}
         </ToggleGroup.Item>

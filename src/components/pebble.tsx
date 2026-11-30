@@ -2,28 +2,54 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
 type PebbleProps = ComponentProps<"button"> & {
-  /** One primary pebble per screen. Quiet is for the gentle extras, like "Not now". */
+  /** One primary (the crank) per screen. Quiet is for the gentle extras, like "Not now". */
   variant?: "primary" | "secondary" | "quiet";
 };
 
-const VARIANTS = {
-  primary: "min-h-14 px-8 bg-lagoon text-water hover:bg-lagoon-deep",
-  secondary: "min-h-14 px-8 border-2 border-lagoon text-lagoon-deep hover:bg-lagoon/10",
-  quiet: "min-h-12 px-5 text-lagoon-deep underline decoration-2 underline-offset-4 hover:bg-lagoon/10",
-};
-
-/** A pill button: 56px tall (48px quiet), bold 20px text (large text, so 4.5:1 meets AAA). */
-export function Pebble({ variant = "secondary", className, type = "button", ...props }: PebbleProps) {
+/**
+ * A paper tab button: 56px tall (48px quiet), bold 20px text. The primary one is the
+ * crank: an indigo slip with a pin. The notch and fill sit on an inner span so the
+ * focus ring and the lift shadow aren't cut off by the clip-path.
+ */
+export function Pebble({ variant = "secondary", className, type = "button", children, ...props }: PebbleProps) {
+  if (variant === "quiet") {
+    return (
+      <button
+        type={type}
+        className={cn(
+          "inline-flex min-h-12 min-w-12 items-center px-5 text-body font-bold text-fold-deep underline decoration-2 underline-offset-4 hover:decoration-[3px]",
+          className,
+        )}
+        {...props}
+      >
+        {children}
+      </button>
+    );
+  }
   return (
     <button
       type={type}
       className={cn(
-        "inline-flex min-w-12 items-center justify-center rounded-full text-body font-bold",
-        "transition-[background-color,scale] duration-150 ease-out motion-safe:active:scale-[0.97]",
-        VARIANTS[variant],
+        "group inline-flex min-h-14 min-w-12 text-body font-bold transition-[translate,filter] duration-150 ease-out",
+        "paper-lift motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5",
         className,
       )}
       {...props}
-    />
+    >
+      <span
+        className={cn(
+          "paper-cut flex w-full items-center justify-center gap-3 px-8",
+          variant === "primary"
+            ? "bg-fold text-on-fold group-hover:bg-fold-deep"
+            : "border-2 border-ink bg-sheet text-ink group-hover:bg-paper group-hover:text-on-paper",
+        )}
+      >
+        {children}
+        {variant === "primary" && (
+          // The crank's pin: a small paper rivet, decoration only.
+          <span aria-hidden className="size-3 shrink-0 rounded-full border-2 border-on-fold" />
+        )}
+      </span>
+    </button>
   );
 }

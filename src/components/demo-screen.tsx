@@ -8,7 +8,7 @@ import { demoFrames } from "@/lib/engine/demo";
 import { pathStones, type PathStone } from "@/lib/engine/path";
 import { useLessMotion } from "@/lib/store/settings";
 import { Pebble } from "./pebble";
-import { Stone, stoneShape } from "./stone";
+import { Piece, pieceShape } from "./piece";
 
 // Built once from the real rules. Pure and the same for every visitor.
 const FRAMES = demoFrames(tasks, topics);
@@ -48,9 +48,9 @@ export function DemoScreen() {
             transition={fade}
             className="flex justify-center"
           >
-            <Stone state="now" shape={stoneShape(index)} className="min-w-0 flex-1">
+            <Piece state="now" shape={pieceShape(index)} className="min-w-0 flex-1">
               {frame.step}
-            </Stone>
+            </Piece>
           </motion.div>
         </AnimatePresence>
       </div>
@@ -99,9 +99,9 @@ export function DemoScreen() {
                 transition={fade}
               >
                 {/* The step stone above is the one gold stone; path stones show their state by outline and fill. */}
-                <Stone size="small" shape={stoneShape(i + 1)} state={stone.state === "comfortable" ? "known" : stone.state}>
+                <Piece size="small" shape={pieceShape(i + 1)} state={stone.state === "comfortable" ? "known" : stone.state}>
                   {stone.topic.name}
-                </Stone>
+                </Piece>
                 <span className="sr-only">, {STATE_WORDS[stone.state]}</span>
               </motion.li>
             ))}

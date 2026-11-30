@@ -9,7 +9,7 @@ import { useSettings } from "@/lib/store/settings";
 import { cancelSpeech, speak } from "@/lib/voice/speak";
 import { cn } from "@/lib/utils";
 import { Pebble } from "./pebble";
-import { STONE_RADIUS, Stone, stoneShape } from "./stone";
+import { PIECE_TILT, Piece, pieceShape } from "./piece";
 
 const lower = (name: string) => name.charAt(0).toLowerCase() + name.slice(1);
 const joinNames = (names: string[]) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
@@ -59,7 +59,7 @@ export function PathScreen() {
         {stones.map((stone, i) => {
           const id = `stone-${stone.topic.id}`;
           const isOpen = open === stone.topic.id;
-          const shape = stoneShape(i);
+          const shape = pieceShape(i);
           return (
             <li key={stone.topic.id} style={{ paddingLeft: curve(i) }}>
               <button
@@ -69,11 +69,11 @@ export function PathScreen() {
                 aria-expanded={isOpen}
                 aria-controls={`${id}-detail`}
                 onClick={() => tap(stone)}
-                className={cn("block text-left", STONE_RADIUS[shape])}
+                className={cn("block text-left", PIECE_TILT[shape])}
               >
-                <Stone inline size="small" shape={shape} state={stone.now ? "now" : stone.state === "comfortable" ? "known" : stone.state}>
+                <Piece inline size="small" shape={shape} state={stone.now ? "now" : stone.state === "comfortable" ? "known" : stone.state}>
                   {stone.topic.name}
-                </Stone>
+                </Piece>
               </button>
               <div id={`${id}-detail`} hidden={!isOpen} className="mt-3 max-w-xs">
                 <p>{detailFor(stone)}</p>

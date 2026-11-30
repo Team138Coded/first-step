@@ -96,7 +96,7 @@ function PinField({ id, label }: { id: string; label: string }) {
         autoComplete="off"
         maxLength={8}
         required
-        className="min-h-14 w-full min-w-0 rounded-2xl border-2 border-ink-soft bg-pool px-4 text-body text-ink"
+        className="min-h-14 w-full min-w-0 rounded-2xl border-2 border-ink-soft bg-sheet px-4 text-body text-ink"
       />
     </label>
   );
@@ -158,7 +158,7 @@ function Overview({ onLock }: { onLock: () => void }) {
 /** A calm raised surface for each part of the overview. */
 function Panel({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section aria-labelledby={id} className="rounded-[2rem] bg-pool px-6 py-8 sm:px-8">
+    <section aria-labelledby={id} className="rounded-[2rem] bg-sheet px-6 py-8 sm:px-8">
       <h2 id={id} className="text-body font-bold">
         {title}
       </h2>
@@ -260,7 +260,7 @@ function Select({
           value={value}
           onChange={(e) => onChange(Number(e.target.value))}
           // A select is as wide as its longest option; let it shrink with big text on small screens.
-          className="min-h-12 min-w-0 max-w-full rounded-2xl border-2 border-ink-soft bg-water px-3 text-body text-ink"
+          className="min-h-12 min-w-0 max-w-full rounded-2xl border-2 border-ink-soft bg-board px-3 text-body text-ink"
         >
           {options.map((o) => (
             <option key={o.value} value={o.value}>

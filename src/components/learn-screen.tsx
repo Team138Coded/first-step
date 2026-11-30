@@ -22,7 +22,7 @@ import { normalize, parseCommand } from "@/lib/voice/commands";
 import { cancelSpeech, speak } from "@/lib/voice/speak";
 import { useCanListen, useVoiceLoop } from "@/lib/voice/use-voice";
 import { Pebble } from "./pebble";
-import { Stone, stoneShape } from "./stone";
+import { Piece, pieceShape } from "./piece";
 import { VoiceButton } from "./voice-button";
 
 type Run = { plan: LessonPlan; lesson: Lesson; index: number; simpler: boolean; answers: CheckAnswer[] };
@@ -311,25 +311,25 @@ function StageView({ stage }: { stage: Stage }) {
       return (
         <>
           <p className="mt-4 text-ink-soft">Getting to know you. Any answer is fine.</p>
-          <Stone shape={stoneShape(stage.index)} className="mt-2">
+          <Piece shape={pieceShape(stage.index)} className="mt-2">
             {words(warmup[stage.index].question)}
-          </Stone>
+          </Piece>
         </>
       );
     case "intro":
       return (
         <>
           <p className="mt-4 text-ink-soft">{FORMAT_LABEL[stage.plan.format]}</p>
-          <Stone shape={2} className="mt-2">
+          <Piece shape={2} className="mt-2">
             {topicOf(stage.plan.topicId).name}
-          </Stone>
+          </Piece>
         </>
       );
     case "loading":
       return (
-        <Stone shape={3} state="next" className="mt-10">
+        <Piece shape={3} state="next" className="mt-10">
           {words("Getting your lesson ready.", true)}
-        </Stone>
+        </Piece>
       );
     case "idea":
     case "check":
@@ -342,18 +342,18 @@ function StageView({ stage }: { stage: Stage }) {
         <>
           <Dots index={run.index} total={run.lesson.ideas.length} />
           {stage.kind === "reply" && !stage.fits && <p className="mt-2 text-ink-soft">Let&apos;s look at it another way.</p>}
-          <Stone shape={stoneShape(run.index * 3 + (stage.kind === "idea" ? 0 : stage.kind === "check" ? 1 : 2))} className="mt-2">
+          <Piece shape={pieceShape(run.index * 3 + (stage.kind === "idea" ? 0 : stage.kind === "check" ? 1 : 2))} className="mt-2">
             {words(text)}
-          </Stone>
+          </Piece>
         </>
       );
     }
     case "end":
       return (
         <>
-          <Stone shape={4} className="mt-10">
+          <Piece shape={4} className="mt-10">
             {words("That's today's lesson.", true)}
-          </Stone>
+          </Piece>
           {stage.door && (
             <p className="mt-6 max-w-prose">
               Since you know {lower(stage.door.from.name)} well, want to see {lower(stage.door.topic.name)}?
@@ -363,9 +363,9 @@ function StageView({ stage }: { stage: Stage }) {
       );
     case "allKnown":
       return (
-        <Stone shape={5} className="mt-10">
+        <Piece shape={5} className="mt-10">
           {words("Everything here feels familiar now.", true)}
-        </Stone>
+        </Piece>
       );
   }
 }
