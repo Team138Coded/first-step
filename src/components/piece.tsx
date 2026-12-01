@@ -42,9 +42,10 @@ export function Piece({ children, shape = 1, state = "known", size = "large", in
     <Box
       className={cn(
         "relative",
-        inline && "inline-block",
+        inline && "inline-block max-w-full",
         size === "large" && "w-full max-w-xl",
         state !== "next" && "paper-lift",
+        state === "now" && "mt-4",
         PIECE_TILT[shape],
         className,
       )}
@@ -59,7 +60,7 @@ export function Piece({ children, shape = 1, state = "known", size = "large", in
           state !== "next" && "paper-cut",
           size === "large"
             ? "min-h-40 w-full px-7 py-9 text-left text-step font-bold sm:px-10"
-            : "min-h-20 min-w-24 justify-center px-6 py-4 text-center text-body font-bold leading-tight",
+            : "min-h-20 min-w-[96px] justify-center px-6 py-4 text-center text-body font-bold leading-tight",
           state === "now" && "bg-paper text-on-paper",
           state === "known" && "bg-sheet text-ink",
           state === "growing" && "border-[3px] border-ink bg-sheet text-ink",

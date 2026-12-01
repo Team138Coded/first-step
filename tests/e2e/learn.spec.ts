@@ -68,7 +68,7 @@ test("Learn: getting to know you, then a whole lesson, with no score anywhere", 
     }
     await tap(page, "Want to try one?");
     await expectNoScore(page);
-    await page.locator("main [class*=flex-col] button").first().click();
+    await page.locator("main [data-actions] button").first().click();
     await expect(page.getByRole("button", { name: /Next idea|Finish/ })).toBeVisible();
     await expectNoScore(page);
     await tap(page, "Next idea");

@@ -1,12 +1,19 @@
 "use client";
 
+import { Edges } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { BufferGeometry, DoubleSide, Float32BufferAttribute, type Group, NoToneMapping, PCFSoftShadowMap } from "three";
 
 export type StageMove = "done" | "smaller" | "swap";
 
-type Colors = { paper: string; fold: string; dark: boolean };
+type Colors = { paper: string; dark: boolean };
+
+/** The indigo fold is one fixed deep indigo in both modes: it carries no text, so it needs no night variant. */
+const FOLD = "#2b3a8c";
+/** Pulp white in both modes: at night the lamp lights the same paper. */
+const PAPER = "#fcf9f2";
+const CREASE = "#6d6152";
 
 /*
  * The paper stage: one folded paper figure on a ledge before the kraft wall, lit from
@@ -38,12 +45,14 @@ export default function PaperStage({
       camera={{ position: [0, 0.55, 5.4], fov: 32 }}
       gl={{ antialias: true, alpha: true, toneMapping: NoToneMapping }}
     >
-      <ambientLight intensity={colors.dark ? 0.7 : 1.25} />
+      <ambientLight intensity={colors.dark ? 1.35 : 1.55} />
+      {/* Sky above, warm board below: shaded folds stay paper-toned instead of turning grey. */}
+      <hemisphereLight args={["#ffffff", colors.dark ? "#6b4a2a" : "#cfac7c", colors.dark ? 0.5 : 0.7]} />
       {/* The lamp: upper left, warm at night, so the shadow falls long to the right. */}
       <directionalLight
         position={[-3.2, 4.2, 4]}
-        intensity={colors.dark ? 2.1 : 1.6}
-        color={colors.dark ? "#ffd9a0" : "#fff6e6"}
+        intensity={colors.dark ? 2.6 : 1.6}
+        color={colors.dark ? "#ffe8c4" : "#fff6e6"}
         castShadow
         shadow-mapSize={[1024, 1024]}
         shadow-radius={6}
@@ -55,15 +64,18 @@ export default function PaperStage({
       {/* The wall and ledge only catch the shadow: the canvas is clear, so the page's own kraft shows through. */}
       <mesh position={[0, 0.6, -1.4]} receiveShadow>
         <planeGeometry args={[30, 12]} />
-        <shadowMaterial color="#2b2724" opacity={colors.dark ? 0.6 : 0.34} />
+        <shadowMaterial color={colors.dark ? "#000000" : "#2b2724"} opacity={colors.dark ? 0.85 : 0.34} />
       </mesh>
       <mesh position={[0, -0.95, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[30, 5]} />
-        <shadowMaterial color="#2b2724" opacity={colors.dark ? 0.5 : 0.26} />
+        <shadowMaterial color={colors.dark ? "#000000" : "#2b2724"} opacity={colors.dark ? 0.7 : 0.26} />
       </mesh>
-      {items.map((item) => (
-        <Figure key={item.key} item={item} colors={colors} reduce={reduce} />
-      ))}
+      {items.flatMap((item) =>
+        item.pair
+          ? // Made smaller: two small figures side by side, the step in two pieces.
+            [-1, 1].map((side) => <Figure key={`${item.key}/${side}`} item={item} side={side} reduce={reduce} />)
+          : [<Figure key={item.key} item={item} side={0} reduce={reduce} />],
+      )}
     </Canvas>
   );
 }
@@ -83,7 +95,7 @@ function useStageColors(): Colors | undefined {
     const update = () => {
       const board = read("--board");
       const [r, g, b] = (board.match(/\d+/g) ?? ["0", "0", "0"]).map(Number);
-      setColors({ paper: read("--paper"), fold: read("--fold"), dark: r + g + b < 200 });
+      setColors({ paper: read("--paper"), dark: r + g + b < 200 });
     };
     update();
     const media = matchMedia("(prefers-color-scheme: dark)");
@@ -101,16 +113,16 @@ function useStageColors(): Colors | undefined {
 
 // ---- the queue: the current figure, plus the one leaving ----
 
-type Item = { key: string; variant: number; exiting: boolean; move: StageMove; small: boolean };
+type Item = { key: string; variant: number; exiting: boolean; move: StageMove; pair: boolean };
 
 function useFigureQueue(figureKey: string, variant: number, move: StageMove, reduce: boolean): Item[] {
-  const [items, setItems] = useState<Item[]>([{ key: figureKey, variant, exiting: false, move, small: false }]);
+  const [items, setItems] = useState<Item[]>([{ key: figureKey, variant, exiting: false, move, pair: false }]);
   const last = useRef(figureKey);
 
   useLayoutEffect(() => {
     if (last.current === figureKey) return;
     last.current = figureKey;
-    const entering: Item = { key: figureKey, variant, exiting: false, move, small: move === "smaller" };
+    const entering: Item = { key: figureKey, variant, exiting: false, move, pair: move === "smaller" };
     // With less motion, the new figure simply replaces the old one.
     setItems((now) => (reduce ? [entering] : [...now.filter((i) => !i.exiting).map((i) => ({ ...i, exiting: true, move })), entering]));
     if (reduce) return;
@@ -125,7 +137,7 @@ function useFigureQueue(figureKey: string, variant: number, move: StageMove, red
 
 const ease = (t: number) => 1 - (1 - Math.min(Math.max(t, 0), 1)) ** 3;
 
-function Figure({ item, colors, reduce }: { item: Item; colors: Colors; reduce: boolean }) {
+function Figure({ item, side, reduce }: { item: Item; side: number; reduce: boolean }) {
   const root = useRef<Group>(null);
   const left = useRef<Group>(null);
   const right = useRef<Group>(null);
@@ -140,21 +152,22 @@ function Figure({ item, colors, reduce }: { item: Item; colors: Colors; reduce: 
     const now = clock.elapsedTime;
     born.current ??= now;
     if (item.exiting) leaving.current ??= now;
-    const base = item.small ? 0.78 : 1;
-    let x = 0;
+    const base = item.pair ? 0.55 : 1;
+    let x = side * 1.15;
     let y = 0;
     let scale = base;
     let wing = 0.28;
 
     if (reduce) {
-      g.position.set(0, 0, 0);
+      g.position.set(x, 0, 0);
       g.scale.setScalar(base);
       return;
     }
 
-    // Arriving: rises out of the slot in the ledge.
+    // Arriving: rises out of the slot in the ledge. A pair unfolds from the middle as it rises.
     const inT = ease((now - born.current) / 0.7);
     y = -1.9 * (1 - inT);
+    x *= item.pair ? inT : 1;
 
     // Resting: a slow breath, never busy.
     const t = now - born.current;
@@ -167,7 +180,7 @@ function Figure({ item, colors, reduce }: { item: Item; colors: Colors; reduce: 
       if (item.move === "done") {
         // The crank turns: wings beat once and the figure travels on.
         wing = 0.26 + 0.7 * Math.sin(out * Math.PI);
-        x = 4.5 * out;
+        x += 4.5 * out;
         y += 1.1 * out;
       } else if (item.move === "smaller") {
         // Folded shut and set aside, smaller.
@@ -186,19 +199,23 @@ function Figure({ item, colors, reduce }: { item: Item; colors: Colors; reduce: 
   });
 
   const paper = (
-    <meshStandardMaterial color={colors.paper} roughness={0.95} metalness={0} side={DoubleSide} flatShading />
+    <meshStandardMaterial color={PAPER} roughness={0.95} metalness={0} side={DoubleSide} flatShading />
   );
-  const fold = <meshStandardMaterial color={colors.fold} roughness={0.9} metalness={0} side={DoubleSide} flatShading />;
+  const fold = <meshStandardMaterial color={FOLD} roughness={0.9} metalness={0} side={DoubleSide} flatShading />;
+  // Crease lines along every fold, so it reads as folded paper rather than a solid.
+  const crease = <Edges threshold={12} color={CREASE} />;
 
   return (
     <group ref={root}>
       <mesh geometry={parts.body} castShadow receiveShadow>
         {paper}
+            {crease}
       </mesh>
       {parts.left && (
         <group ref={left}>
           <mesh geometry={parts.left} castShadow>
             {fold}
+            {crease}
           </mesh>
         </group>
       )}
@@ -206,6 +223,7 @@ function Figure({ item, colors, reduce }: { item: Item; colors: Colors; reduce: 
         <group ref={right}>
           <mesh geometry={parts.right} castShadow>
             {crane ? paper : fold}
+            {crease}
           </mesh>
         </group>
       )}

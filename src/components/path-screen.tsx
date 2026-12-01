@@ -55,13 +55,23 @@ export function PathScreen() {
 
   return (
     <Frame>
-      <ol className="mx-auto mt-8 grid max-w-4xl gap-y-5">
+      {/* One crank line runs the length of the procession; each subject hangs off it on an arm. */}
+      <ol className="relative mx-auto mt-8 grid max-w-4xl grid-cols-1 gap-y-5 overflow-x-clip pb-3 before:absolute before:inset-y-3 before:left-3 before:w-1 before:bg-ink before:content-['']">
         {stones.map((stone, i) => {
           const id = `stone-${stone.topic.id}`;
           const isOpen = open === stone.topic.id;
           const shape = pieceShape(i);
           return (
-            <li key={stone.topic.id} style={{ paddingLeft: curve(i) }}>
+            <li key={stone.topic.id} className="relative pr-2" style={{ paddingLeft: `calc(2.75rem + ${curve(i)})` }}>
+              <span
+                aria-hidden
+                className={cn("absolute left-3 h-1 bg-ink", stone.now ? "top-[3.4rem]" : "top-[2.4rem]")}
+                style={{ width: `calc(1.75rem + ${curve(i)})` }}
+              />
+              <span
+                aria-hidden
+                className={cn("absolute left-[0.3rem] size-5 rounded-full border-[3px] border-ink bg-paper", stone.now ? "top-[2.9rem]" : "top-[1.9rem]")}
+              />
               <button
                 type="button"
                 // Starts with the visible name, so "click Animal names" works for voice control too.
@@ -69,7 +79,7 @@ export function PathScreen() {
                 aria-expanded={isOpen}
                 aria-controls={`${id}-detail`}
                 onClick={() => tap(stone)}
-                className={cn("block text-left", PIECE_TILT[shape])}
+                className={cn("block max-w-full text-left", PIECE_TILT[shape])}
               >
                 <Piece inline size="small" shape={shape} state={stone.now ? "now" : stone.state === "comfortable" ? "known" : stone.state}>
                   {stone.topic.name}
@@ -94,9 +104,9 @@ export function PathScreen() {
 function Frame({ children }: { children?: React.ReactNode }) {
   return (
     <div className="w-full px-6 pt-2 pb-16 sm:px-12">
-      <h1 className="text-small text-ink-soft">Your path</h1>
+      <h1 className="pt-6 font-stencil text-display font-bold uppercase">Your path</h1>
       <p className="mt-3 max-w-prose text-ink-soft">
-        Filled stones feel familiar. Outlined ones are growing. Dashed ones are next.
+        Filled pieces feel familiar. Outlined ones are growing. Dashed ones are next. The one with the indigo tab is up now.
       </p>
       {children}
     </div>

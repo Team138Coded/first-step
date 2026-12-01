@@ -20,17 +20,18 @@ export function NavLinks() {
   // Onboarding is one thing at a time: no navigation until it's done.
   if (path === "/onboarding") return null;
   return (
-    <nav aria-label="Main">
-      <ul className="flex flex-wrap items-end gap-x-1">
+    <nav aria-label="Main" className="max-w-full">
+      {/* One row of tabs, never wrapping; at large text sizes the row scrolls inside itself. */}
+      <ul className="flex flex-nowrap items-end gap-x-1 overflow-x-auto">
         {LINKS.map(({ href, label }) => {
           const here = path === href;
           return (
-            <li key={href}>
+            <li key={href} className="shrink-0">
               <Link
                 href={href}
                 aria-current={here ? "page" : undefined}
                 className={cn(
-                  "inline-flex min-h-12 items-center border-2 border-b-0 px-4 font-stencil text-label font-bold uppercase transition-[padding] duration-150 ease-out",
+                  "inline-flex min-h-12 items-center border-2 border-b-0 px-2.5 font-stencil sm:px-4 text-label font-bold uppercase transition-[padding] duration-150 ease-out",
                   here
                     ? "border-ink bg-paper pb-1 text-on-paper"
                     : "mb-1 border-transparent text-fold-deep underline decoration-2 underline-offset-4 hover:border-ink-soft",

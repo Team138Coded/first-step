@@ -23,7 +23,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <NavLinks />
       </header>
       <DemoEntry />
-      <main id="main" tabIndex={-1} className="flex-1 outline-none">
+      <main id="main" tabIndex={-1} className="flex flex-1 flex-col outline-none">
         {children}
       </main>
     </>

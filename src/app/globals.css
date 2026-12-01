@@ -18,7 +18,7 @@
 :root,
 .scheme-light,
 .scheme-dark {
-  --board: light-dark(#cfac7c, #1d1914); /* kraft board: the ground */
+  --board: light-dark(#cfac7c, #2b2118); /* kraft board: the ground; at night, dark kraft */
   --sheet: light-dark(#f5efe3, #2c261f); /* paper pieces: panels, strips, secondary controls */
   --paper: light-dark(#fcf9f2, #ece3d1); /* pulp white: the current step's strip, always pale */
   --on-paper: #1b1713; /* text on pulp white stays dark in both modes */
@@ -27,6 +27,7 @@
   --fold: light-dark(#2b3a8c, #a3adf0); /* deep indigo: the crank, links, focus. Never red. */
   --fold-deep: light-dark(#1d2766, #c4cbf6);
   --on-fold: light-dark(#f5efe3, #1d1914);
+  --lamp: light-dark(rgb(255 248 230 / 0.35), rgb(255 196 120 / 0.2)); /* the pool of light behind the stage */
   --shadow-ink: light-dark(rgb(43 39 36 / 0.45), rgb(0 0 0 / 0.6));
 
   /* Notched paper corners: a tab-and-slot cut, eight points, never more. */
@@ -126,13 +127,9 @@
 @layer base {
   body {
     background-color: var(--board);
-    /* Kraft fibre: a faint two-tone grain, drawn in CSS so there is no image to load. */
-    background-image:
-      radial-gradient(circle at 20% 30%, rgb(0 0 0 / 0.035) 0 1px, transparent 1.5px),
-      radial-gradient(circle at 70% 80%, rgb(255 255 255 / 0.05) 0 1px, transparent 1.5px);
-    background-size:
-      7px 7px,
-      11px 11px;
+    /* Kraft fibre: uneven SVG turbulence, inline so there is no image to load. */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9 0.35' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.52 0 0 0 0 0.39 0 0 0 0 0.24 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23f)'/%3E%3C/svg%3E");
+    background-size: 240px 240px;
     color: var(--ink);
     font-family: var(--font-sans);
     font-size: var(--text-body);
@@ -171,6 +168,16 @@
   :focus-visible {
     outline: 3px solid var(--fold);
     outline-offset: 3px;
+  }
+}
+
+/* The crank turns once when pressed. */
+@keyframes crank-turn {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 360deg;
   }
 }
 

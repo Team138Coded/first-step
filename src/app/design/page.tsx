@@ -11,37 +11,37 @@ export const metadata: Metadata = {
 };
 
 const MODES = [
-  { scheme: "light", name: "Morning", className: "scheme-light" },
-  { scheme: "dark", name: "Night tide", className: "scheme-dark" },
+  { scheme: "light", name: "By day", className: "scheme-light" },
+  { scheme: "dark", name: "At night", className: "scheme-dark" },
 ] as const;
 
 const PATH = [
   { name: "Animals", state: "known", note: "Comfortable: filled" },
-  { name: "Habitats", state: "now", note: "Growing now: gold, ringed" },
-  { name: "Weather", state: "next", note: "Next, when ready: dashed outline" },
+  { name: "Habitats", state: "growing", note: "Growing: a solid ink edge" },
+  { name: "Seasons", state: "now", note: "Up now: the indigo tab" },
+  { name: "Weather", state: "next", note: "Next, when ready: dashed edge" },
 ] as const;
 
 const COLOURS = [
-  { token: "water", use: "Page background", swatch: "bg-board border-2 border-ink-soft/40" },
+  { token: "board", use: "Kraft board: the page", swatch: "bg-board border-2 border-ink" },
+  { token: "sheet", use: "Paper pieces: panels and controls", swatch: "bg-sheet border-2 border-ink" },
+  { token: "paper", use: "Pulp white: the current step", swatch: "bg-paper border-2 border-ink" },
   { token: "ink", use: "Body and headline text", swatch: "bg-ink" },
   { token: "ink-soft", use: "Secondary text", swatch: "bg-ink-soft" },
-  { token: "stone", use: "Stones and surfaces", swatch: "bg-sheet" },
-  { token: "stone-now", use: "The one current stone, nothing else", swatch: "bg-paper" },
-  { token: "lagoon", use: "Buttons, links, focus", swatch: "bg-fold" },
-  { token: "lagoon-deep", use: "Links on water, pressed states", swatch: "bg-fold-deep" },
-  { token: "pool", use: "Raised surfaces", swatch: "bg-sheet border-2 border-ink-soft/40" },
+  { token: "fold", use: "Indigo: the crank, links, focus", swatch: "bg-fold" },
+  { token: "fold-deep", use: "Links, pressed states", swatch: "bg-fold-deep" },
 ];
 
-// Stepping-stone offsets so the five outlines sit like stones across water, not a grid.
+// Offsets so the five pieces sit as if placed by hand, not on a grid.
 const DRIFT = ["mt-0", "mt-6", "mt-2", "mt-8", "mt-3"];
 
 export default function DesignPage() {
   return (
     <>
       <div className="px-6 pt-6 pb-10 sm:px-12">
-        <h1 className="text-heading font-bold">Design system</h1>
+        <h1 className="pt-6 font-stencil text-display font-bold uppercase">Design system</h1>
         <p className="mt-3 max-w-prose text-ink-soft">
-          Every part of First Step, in Morning and Night tide. Tab through to see the focus ring.
+          Every part of First Step, by day and at night. Tab through to see the focus ring.
         </p>
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-2">
@@ -61,7 +61,7 @@ function Pool({ scheme, name, className }: (typeof MODES)[number]) {
         {name}
       </h2>
 
-      <Part id={id("today")} pool={id("mode")} title="The current stone">
+      <Part id={id("today")} pool={id("mode")} title="The current step">
         <Piece state="now" shape={1}>
           Open the fridge
         </Piece>
@@ -90,9 +90,9 @@ function Pool({ scheme, name, className }: (typeof MODES)[number]) {
         </dl>
       </Part>
 
-      <Part id={id("shapes")} pool={id("mode")} title="Five stone outlines">
+      <Part id={id("shapes")} pool={id("mode")} title="Five hand-placed tilts">
         <ul className="flex flex-col gap-4">
-          {/* Three stones, then two set off to the side: a crossing, not a gallery row. */}
+          {/* Three pieces, then two set off to the side: a procession, not a gallery row. */}
           {[DRIFT.slice(0, 3), DRIFT.slice(3)].map((row, r) => (
             <li key={r} className={cn(r === 1 && "sm:ml-16")}>
               <ul className="flex flex-wrap items-start gap-4">
@@ -112,7 +112,7 @@ function Pool({ scheme, name, className }: (typeof MODES)[number]) {
         </ul>
       </Part>
 
-      <Part id={id("path")} pool={id("mode")} title="Stones on the path">
+      <Part id={id("path")} pool={id("mode")} title="Pieces on the path">
         <ol className="grid grid-cols-1 gap-6">
           {PATH.map((stone, i) => (
             <li key={stone.name} className={cn("flex flex-wrap items-center gap-x-6 gap-y-2", i === 1 && "sm:ml-16")}>
@@ -155,7 +155,7 @@ function Pool({ scheme, name, className }: (typeof MODES)[number]) {
 
 function Part({ id, pool, title, children }: { id: string; pool: string; title: string; children: ReactNode }) {
   return (
-    // Named with its pool ("Morning, The current stone") so the two pools' regions stay distinct.
+    // Named with its pool ("By day, The current step") so the two pools' regions stay distinct.
     <section aria-labelledby={`${pool} ${id}`} className="mt-14">
       <h3 id={id} className="mb-6 text-body font-bold">
         {title}

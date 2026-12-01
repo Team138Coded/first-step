@@ -79,7 +79,7 @@ export function SettingsForm({ idPrefix = "settings" }: { idPrefix?: string }) {
             maxLength={40}
             value={settings.name}
             onChange={(e) => update({ name: e.target.value })}
-            className="min-h-12 w-full min-w-0 rounded-2xl border-2 border-ink-soft bg-sheet px-4 text-body text-ink"
+            className="min-h-12 w-full min-w-0 border-2 border-ink bg-paper px-4 text-body text-on-paper"
           />
         </label>
       </Section>
@@ -159,7 +159,7 @@ export function SettingsForm({ idPrefix = "settings" }: { idPrefix?: string }) {
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section aria-labelledby={id} className="grid grid-cols-1 gap-6">
-      <h2 id={id} className="text-body font-bold">
+      <h2 id={id} className="font-stencil text-heading font-bold uppercase">
         {title}
       </h2>
       {children}

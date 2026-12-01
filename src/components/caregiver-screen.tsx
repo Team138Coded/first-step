@@ -40,8 +40,8 @@ function SetPin({ onSet }: { onSet: () => void }) {
   }
 
   return (
-    <form onSubmit={save} className="grid gap-6">
-      <h1 className="text-heading font-bold">Caregiver view</h1>
+    <form onSubmit={save} className="grid grid-cols-1 gap-6">
+      <h1 className="pt-6 font-stencil text-display font-bold uppercase">Caregiver view</h1>
       <p className="max-w-prose">
         Choose a PIN for this view. It keeps the caregiver page separate from the everyday screens. It isn&apos;t
         strong security: anyone who can use this device could clear it.
@@ -70,8 +70,8 @@ function Unlock({ onOpen }: { onOpen: () => void }) {
   }
 
   return (
-    <form onSubmit={open} className="grid gap-6">
-      <h1 className="text-heading font-bold">Caregiver view</h1>
+    <form onSubmit={open} className="grid grid-cols-1 gap-6">
+      <h1 className="pt-6 font-stencil text-display font-bold uppercase">Caregiver view</h1>
       <PinField id="pin" label="PIN" />
       <Problem text={problem} />
       <div>
@@ -96,7 +96,7 @@ function PinField({ id, label }: { id: string; label: string }) {
         autoComplete="off"
         maxLength={8}
         required
-        className="min-h-14 w-full min-w-0 rounded-2xl border-2 border-ink-soft bg-sheet px-4 text-body text-ink"
+        className="min-h-14 w-full min-w-0 border-2 border-ink bg-paper px-4 text-body text-on-paper"
       />
     </label>
   );
@@ -142,7 +142,7 @@ function Overview({ onLock }: { onLock: () => void }) {
       </Panel>
 
       <section aria-labelledby="caregiver-settings-heading" className="grid grid-cols-1 gap-6">
-        <h2 id="caregiver-settings-heading" className="text-heading font-bold">
+        <h2 id="caregiver-settings-heading" className="font-stencil text-heading font-bold uppercase">
           Settings
         </h2>
         <SettingsForm idPrefix="caregiver" />
@@ -158,11 +158,13 @@ function Overview({ onLock }: { onLock: () => void }) {
 /** A calm raised surface for each part of the overview. */
 function Panel({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section aria-labelledby={id} className="rounded-[2rem] bg-sheet px-6 py-8 sm:px-8">
-      <h2 id={id} className="text-body font-bold">
+    <section aria-labelledby={id} className="paper-lift">
+      <div className="paper-cut bg-sheet px-6 py-8 [--notch:16px] sm:px-8">
+      <h2 id={id} className="font-stencil text-heading font-bold uppercase">
         {title}
       </h2>
-      <div className="mt-4">{children}</div>
+        <div className="mt-4">{children}</div>
+      </div>
     </section>
   );
 }
@@ -260,7 +262,7 @@ function Select({
           value={value}
           onChange={(e) => onChange(Number(e.target.value))}
           // A select is as wide as its longest option; let it shrink with big text on small screens.
-          className="min-h-12 min-w-0 max-w-full rounded-2xl border-2 border-ink-soft bg-board px-3 text-body text-ink"
+          className="min-h-12 min-w-0 max-w-full border-2 border-ink bg-paper px-3 text-body text-on-paper"
         >
           {options.map((o) => (
             <option key={o.value} value={o.value}>

@@ -82,7 +82,8 @@ const SHOTS = [
   { name: "settings", path: "/settings", ready: (p) => p.getByRole("link", { name: "See a demo" }).waitFor() },
 ];
 
-const browser = await chromium.launch();
+// Use the real GPU, so the paper stage renders live (software rendering shows the flat fallback).
+const browser = await chromium.launch({ args: ["--use-angle=d3d11", "--enable-gpu", "--ignore-gpu-blocklist"] });
 for (const { width, height, scheme } of [
   { width: 390, height: 844, scheme: "light" },
   { width: 1280, height: 860, scheme: "dark" },
@@ -92,7 +93,7 @@ for (const { width, height, scheme } of [
     if (!shot.fresh) await page.addInitScript(seed);
     await page.goto(`${BASE}${shot.path}`);
     await shot.ready(page);
-    await page.waitForTimeout(700); // let crossfades settle
+    await page.waitForTimeout(2500); // let the 3D stage load and the figures settle
     await page.screenshot({ path: `${OUT}/${shot.name}-${width}-${scheme}.png` });
     await page.close();
   }
@@ -104,7 +105,7 @@ await page.goto(`${BASE}/demo`);
 await page.getByRole("button", { name: "Next", exact: true }).waitFor();
 const gif = GIFEncoder();
 for (;;) {
-  await page.waitForTimeout(600);
+  await page.waitForTimeout(1600); // the new figure rises in 0.7s
   const png = PNG.sync.read(await page.screenshot({ clip: { x: 0, y: 0, width: 720, height: 760 } }));
   const palette = quantize(png.data, 64);
   gif.writeFrame(applyPalette(png.data, palette), png.width, png.height, { palette, delay: 3200 });

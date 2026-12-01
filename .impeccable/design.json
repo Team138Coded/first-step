@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T00:00:00Z",
+  "title": "Design System: First Step",
+  "extensions": {
+    "colorMeta": {
+      "fold": { "role": "primary", "displayName": "Indigo Fold", "canonical": "light-dark(#2b3a8c, #a3adf0)", "tonalRamp": ["#141b45", "#1d2766", "#2b3a8c", "#4152ad", "#6574c8", "#8b97de", "#b3bbef", "#dde1f9"] },
+      "fold-deep": { "role": "primary", "displayName": "Deep Fold", "canonical": "light-dark(#1d2766, #c4cbf6)" },
+      "on-fold": { "role": "primary", "displayName": "On Fold", "canonical": "light-dark(#f5efe3, #1d1914)" },
+      "board": { "role": "neutral", "displayName": "Kraft Board", "canonical": "light-dark(#cfac7c, #2b2118)", "tonalRamp": ["#2b2118", "#4a3826", "#6b5236", "#8e6e48", "#b18d5f", "#cfac7c", "#e2c9a4", "#f2e5d0"] },
+      "sheet": { "role": "neutral", "displayName": "Sheet", "canonical": "light-dark(#f5efe3, #2c261f)" },
+      "paper": { "role": "neutral", "displayName": "Pulp White", "canonical": "light-dark(#fcf9f2, #ece3d1)" },
+      "on-paper": { "role": "neutral", "displayName": "On Paper", "canonical": "#1b1713" },
+      "ink": { "role": "neutral", "displayName": "Charcoal Ink", "canonical": "light-dark(#1b1713, #f2e9da)" },
+      "ink-soft": { "role": "neutral", "displayName": "Pressed Ash", "canonical": "light-dark(#3d332a, #cdbfa8)" },
+      "shadow-ink": { "role": "neutral", "displayName": "Shadow Ink", "canonical": "light-dark(rgb(43 39 36 / 0.45), rgb(0 0 0 / 0.6))" },
+      "lamp": { "role": "neutral", "displayName": "Lamp", "canonical": "light-dark(rgb(255 248 230 / 0.35), rgb(255 196 120 / 0.2))" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display (stencil)", "purpose": "Page names only, uppercase." },
+      "step": { "displayName": "Step", "purpose": "The current step on its pulp-white strip; the only poster-scale reading text." },
+      "headline": { "displayName": "Headline", "purpose": "Finished lines, lesson ideas, caregiver headings." },
+      "body": { "displayName": "Body", "purpose": "Everything read; bold for buttons. Max 60ch." },
+      "small": { "displayName": "Small", "purpose": "Choice options and fine print; never under 16px." },
+      "label": { "displayName": "Label (stencil)", "purpose": "Nav tabs, greeting placard, Talk/Listening word, wordmark." }
+    },
+    "shadows": [
+      { "name": "paper-lift", "value": "filter: drop-shadow(0 6px 10px var(--shadow-ink))", "purpose": "Every paper piece, button and panel except dashed next pieces; on the wrapper so the clip-path does not cut it." },
+      { "name": "fallback-cast", "value": "filter: drop-shadow(22px 10px 8px var(--shadow-ink))", "purpose": "The flat SVG stage figure's long shadow." },
+      { "name": "stage-cast", "value": "three.js directional light (-3.2, 4.2, 4), PCFSoftShadowMap, shadow-only wall/ledge 0.34/0.26 by day, 0.85/0.7 at night", "purpose": "The 3D figure's shadow on the kraft through a clear canvas." }
+    ],
+    "motion": [
+      { "name": "crank-turn", "value": "rotate 0 to 360deg, 600ms, cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "The SVG crank turns once per primary press; still under less motion." },
+      { "name": "press", "value": "translate -2px hover / +2px active, 150ms ease-out", "purpose": "Paper buttons lift and sink; motion-safe only." },
+      { "name": "figure-rise", "value": "700ms ease-out cubic, rises 1.9 units out of the ledge", "purpose": "A new figure arrives." },
+      { "name": "figure-done", "value": "800ms ease-out cubic, one wing beat, travels up and right", "purpose": "The figure flies off when a step is done." },
+      { "name": "figure-smaller", "value": "800ms, folds shut, shrinks to 35% and sinks; two figures at 0.55 scale unfold from the middle", "purpose": "Make it smaller." },
+      { "name": "step-enter", "value": "350ms after a 250ms delay, 18px rise, cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "The step strip follows the figure." },
+      { "name": "crossfade", "value": "150ms", "purpose": "Every transition under less motion; step text on Say it again." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Crank (primary button)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action per screen: an indigo paper tab with a crank that turns once per press.",
+      "html": "<button class=\"ds-crank\"><span class=\"ds-crank-face\">I did it<svg viewBox=\"0 0 32 32\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"16\" cy=\"16\" r=\"6\"/><circle cx=\"16\" cy=\"16\" r=\"1.5\" fill=\"currentColor\"/><path d=\"M16 16 L25 9\"/><circle cx=\"26\" cy=\"8\" r=\"3\" fill=\"currentColor\"/></svg></span></button>",
+      "css": ".ds-crank { display: inline-flex; min-height: 56px; padding: 0; border: 0; background: none; font: 700 1.25rem/1.2 var(--font-atkinson, system-ui), sans-serif; filter: drop-shadow(0 6px 10px var(--shadow-ink)); transition: translate 150ms ease-out; cursor: pointer; } .ds-crank-face { display: flex; align-items: center; gap: 12px; padding: 8px 20px 8px 32px; background: var(--fold); color: var(--on-fold); clip-path: var(--notched); } .ds-crank:hover { translate: 0 -2px; } .ds-crank:hover .ds-crank-face { background: var(--fold-deep); } .ds-crank:active { translate: 0 2px; } .ds-crank:active svg { animation: ds-turn 0.6s cubic-bezier(0.23,1,0.32,1); } .ds-crank:focus-visible { outline: 3px solid var(--fold); outline-offset: 3px; } @keyframes ds-turn { to { rotate: 360deg; } }"
+    },
+    {
+      "name": "Secondary button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A sheet paper tab with an ink edge, e.g. Make it smaller.",
+      "html": "<button class=\"ds-btn-sheet\"><span class=\"ds-btn-sheet-face\">Make it smaller</span></button>",
+      "css": ".ds-btn-sheet { display: inline-flex; min-height: 56px; padding: 0; border: 0; background: none; font: 700 1.25rem/1.2 var(--font-atkinson, system-ui), sans-serif; filter: drop-shadow(0 6px 10px var(--shadow-ink)); transition: translate 150ms ease-out; cursor: pointer; } .ds-btn-sheet-face { display: flex; align-items: center; padding: 8px 32px; background: var(--sheet); color: var(--ink); border: 2px solid var(--ink); clip-path: var(--notched); } .ds-btn-sheet:hover { translate: 0 -2px; } .ds-btn-sheet:hover .ds-btn-sheet-face { background: var(--paper); color: var(--on-paper); } .ds-btn-sheet:active { translate: 0 2px; } .ds-btn-sheet:focus-visible { outline: 3px solid var(--fold); outline-offset: 3px; }"
+    },
+    {
+      "name": "Quiet button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Underlined deep-fold text for gentle extras: Say it again, Not now.",
+      "html": "<button class=\"ds-btn-quiet\">Not now</button>",
+      "css": ".ds-btn-quiet { min-height: 48px; padding: 0 20px; border: 0; background: none; color: var(--fold-deep); font: 700 1.25rem/1.2 var(--font-atkinson, system-ui), sans-serif; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: pointer; } .ds-btn-quiet:hover { text-decoration-thickness: 3px; } .ds-btn-quiet:focus-visible { outline: 3px solid var(--fold); outline-offset: 3px; }"
+    },
+    {
+      "name": "Current piece with the indigo tab",
+      "kind": "card",
+      "refersTo": "piece-now",
+      "description": "The one current step: pulp-white notched paper, a hand-placed tilt, the indigo tab pinned above.",
+      "html": "<div class=\"ds-piece\"><span class=\"ds-piece-tab\"></span><div class=\"ds-piece-face\">Open the fridge</div></div>",
+      "css": ".ds-piece { position: relative; margin-top: 16px; max-width: 36rem; rotate: -1deg; filter: drop-shadow(0 6px 10px var(--shadow-ink)); } .ds-piece-tab { position: absolute; top: -12px; left: 32px; z-index: 1; width: 56px; height: 24px; background: var(--fold); clip-path: var(--notched); } .ds-piece-face { min-height: 160px; display: flex; align-items: center; padding: 36px 28px; background: var(--paper); color: var(--on-paper); clip-path: var(--notched); font: 700 clamp(2.25rem, 7vw, 3.75rem)/1.08 var(--font-atkinson, system-ui), sans-serif; letter-spacing: -0.02em; }"
+    },
+    {
+      "name": "Choice group",
+      "kind": "chip",
+      "refersTo": "choice-on",
+      "description": "A sheet tray of small notched options; the chosen one is indigo.",
+      "html": "<div class=\"ds-choices\" role=\"radiogroup\" aria-label=\"Text size\"><button class=\"ds-choice\" aria-checked=\"true\" role=\"radio\">Usual</button><button class=\"ds-choice\" role=\"radio\" aria-checked=\"false\">Large</button><button class=\"ds-choice\" role=\"radio\" aria-checked=\"false\">Larger</button></div>",
+      "css": ".ds-choices { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 2px solid var(--ink); background: var(--sheet); } .ds-choice { --notch: 6px; min-height: 48px; padding: 0 16px; border: 0; background: none; color: var(--ink); font: 700 1rem/1.5 var(--font-atkinson, system-ui), sans-serif; clip-path: var(--notched); transition: background-color 150ms ease-out; cursor: pointer; } .ds-choice:hover { background: var(--paper); color: var(--on-paper); } .ds-choice[aria-checked=\"true\"] { background: var(--fold); color: var(--on-fold); } .ds-choice:focus-visible { outline: 3px solid var(--fold); outline-offset: 3px; }"
+    },
+    {
+      "name": "Text input",
+      "kind": "input",
+      "refersTo": "input-text",
+      "description": "Pulp white field, ink border, square corners.",
+      "html": "<input class=\"ds-input\" type=\"text\" value=\"Sam\" aria-label=\"Name\">",
+      "css": ".ds-input { min-height: 56px; width: 100%; padding: 0 16px; border: 2px solid var(--ink); border-radius: 0; background: var(--paper); color: var(--on-paper); font: 400 1.25rem/1.55 var(--font-atkinson, system-ui), sans-serif; } .ds-input:focus-visible { outline: 3px solid var(--fold); outline-offset: 3px; }"
+    },
+    {
+      "name": "Paper-tab navigation",
+      "kind": "nav",
+      "refersTo": "nav-tab-current",
+      "description": "Stencil tabs standing on the header's crank line; the current tab is pulp white and rises flush.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main\"><a class=\"ds-tab\" aria-current=\"page\" href=\"#\">Today</a><a class=\"ds-tab\" href=\"#\">Learn</a><a class=\"ds-tab\" href=\"#\">Your path</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: flex-end; gap: 4px; border-bottom: 2px solid var(--ink); } .ds-tab { display: inline-flex; align-items: center; min-height: 48px; margin-bottom: 4px; padding: 0 16px; border: 2px solid transparent; border-bottom: 0; color: var(--fold-deep); font: 700 1rem/1.2 var(--font-stencil-face, sans-serif); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; transition: padding 150ms ease-out; } .ds-tab:hover { border-color: var(--ink-soft); } .ds-tab[aria-current=\"page\"] { margin-bottom: 0; padding-bottom: 4px; border-color: var(--ink); background: var(--paper); color: var(--on-paper); text-decoration: none; } .ds-tab:focus-visible { outline: 3px solid var(--fold); outline-offset: 3px; }"
+    },
+    {
+      "name": "Voice button",
+      "kind": "button",
+      "refersTo": "voice-button",
+      "description": "A 64px notched square with a microphone and a visible stencil word; listening fills it indigo.",
+      "html": "<span class=\"ds-voice\"><button class=\"ds-voice-btn\" aria-pressed=\"false\" aria-label=\"Talk\"><span class=\"ds-voice-face\"><svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5.5 11a6.5 6.5 0 0 0 13 0\"/><path d=\"M12 17.5V21\"/></svg></span></button><span class=\"ds-voice-word\" aria-hidden=\"true\">Talk</span></span>",
+      "css": ".ds-voice { display: inline-flex; align-items: center; gap: 16px; } .ds-voice-btn { width: 64px; height: 64px; padding: 0; border: 0; background: none; filter: drop-shadow(0 6px 10px var(--shadow-ink)); cursor: pointer; } .ds-voice-face { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; border: 2px solid var(--ink); background: var(--sheet); color: var(--ink); clip-path: var(--notched); transition: background-color 150ms ease-out; } .ds-voice-btn:hover .ds-voice-face { background: var(--paper); color: var(--on-paper); } .ds-voice-btn[aria-pressed=\"true\"] .ds-voice-face { background: var(--fold); color: var(--on-fold); } .ds-voice-btn:focus-visible { outline: 3px solid var(--fold); outline-offset: 3px; } .ds-voice-word { font: 700 1rem/1.2 var(--font-stencil-face, sans-serif); letter-spacing: 0.08em; text-transform: uppercase; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Paper Procession",
+    "overview": "First Step is a hand-cranked paper theatre. Each step is one cut-paper figure on a lit kraft stage, and it comes alive when the person turns the crank. They see one folded figure and its step, press \"I did it\", and watch the figure fly off and the next one rise out of the ledge. Asking for smaller folds the figure into two small ones. Your path is the procession of subjects hanging off one crank line. The world refuses the wellness-app checklist of rounded cards: every surface is a notched paper piece with a lift shadow, placed by hand at a slight tilt, on a kraft board with real fibre.\n\nThe cinematic decision is the user's, and it is settled. The user chose this live, animated, 3D world for every screen, replacing the earlier calm, minimal-motion stepping-stones world and its rule that nothing moves unless the person moves it. The paper stage breathes at rest, figures rise, fly and fold, and the crank turns. Later work must not quietly strip the stage, flatten the pieces, or reinstate the old \"nothing moves\" rule. What stays binding is the accessibility floor: everything the stage shows is decorative and hidden from screen readers, every word lives in the page, and with less motion (device setting or the in-app \"Less motion\") the stage stands still and every transition becomes a 150ms crossfade.\n\nThe procession still serves the one-line test: one step on screen, no scores, no red, no failure states. The theatre is how the step arrives, never a reward for finishing it.",
+    "keyCharacteristics": [
+      "Kraft board ground, pulp-white paper, charcoal shadow ink, one deep indigo fold.",
+      "Notched eight-point paper pieces, tilted a degree or less, lifted by a soft drop shadow.",
+      "The indigo tab marks the one current piece; the indigo crank is the one primary action.",
+      "A live three.js paper stage above the step on Today, Learn and onboarding.",
+      "Stencil caps for short labels and page names; Atkinson Hyperlegible Next for everything read.",
+      "Light and dark as a workshop by day and the same workshop at night under a lamp."
+    ],
+    "rules": [
+      { "name": "The One Indigo Rule", "body": "Indigo means \"this one, now\": the crank, the current piece's tab, the chosen option, the figure's fold in motion, focus. It is never decoration.", "section": "colors" },
+      { "name": "The No Red Rule", "body": "There is no red, crimson or warning hue anywhere, including the stage. Problems are said in plain ink in bold, with what happened and what to do.", "section": "colors" },
+      { "name": "The Fixed Fold Rule", "body": "On the 3D stage the indigo fold is one fixed #2b3a8c in both modes: it carries no text, so it needs no night variant. Page tokens follow the mode; the stage's fold does not.", "section": "colors" },
+      { "name": "The Signage Rule", "body": "Stencil caps are for short labels and page names only, a few words at most. Never a sentence, a step, a lesson, or a button label.", "section": "typography" },
+      { "name": "The Soft Shadow Rule", "body": "Every shadow has offset and blur. No hard offset shadows.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do cut every paper surface with the eight-point notch and give it the paper lift.",
+      "Do keep exactly one indigo tab and one indigo crank per screen.",
+      "Do keep the paper stage on Today and Learn, and keep it alive: rise, breathe, fly off on done, fold into two on smaller.",
+      "Do keep the stage's fold fixed at #2b3a8c in both modes, and read every other stage colour from the CSS tokens.",
+      "Do make the stage still under less motion and fall back to the flat SVG figure without hardware WebGL.",
+      "Do keep the crank band sticky at the bottom of Today and Learn, with actions in the same order every time.",
+      "Do show state by fill, edge, tab and words, never colour alone."
+    ],
+    "donts": [
+      "Don't use red, crimson or any warning hue, anywhere, including the stage.",
+      "Don't set sentences, steps, lessons or button labels in stencil caps.",
+      "Don't tilt a piece more than one degree, or round a paper corner.",
+      "Don't use hard offset shadows; every shadow has blur.",
+      "Don't put words, state or meaning only in the stage; it is hidden from screen readers.",
+      "Don't reinstate the old calm water-and-stones world or its \"nothing moves on its own\" rule; the cinematic world is the user's decision.",
+      "Don't use confetti, badges, mascots, stars, scores, or numbered 01/02/03 markers on things that aren't a sequence."
+    ]
+  }
+}

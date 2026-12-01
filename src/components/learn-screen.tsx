@@ -23,6 +23,7 @@ import { cancelSpeech, speak } from "@/lib/voice/speak";
 import { useCanListen, useVoiceLoop } from "@/lib/voice/use-voice";
 import { Pebble } from "./pebble";
 import { Piece, pieceShape } from "./piece";
+import { Stage } from "./stage";
 import { VoiceButton } from "./voice-button";
 
 type Run = { plan: LessonPlan; lesson: Lesson; index: number; simpler: boolean; answers: CheckAnswer[] };
@@ -247,6 +248,8 @@ export function LearnScreen() {
 
   return (
     <Frame spoken={spoken}>
+      {/* One folded figure per idea: it stays through the idea, its check, and the reply. */}
+      <Stage figureKey={figureKey(stage)} variant={figureVariant(stage)} move="done" reduce={reduce} className="h-[clamp(9rem,24vh,15rem)]" />
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={stageKey(stage)}
@@ -259,8 +262,10 @@ export function LearnScreen() {
         </motion.div>
       </AnimatePresence>
 
-      <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
-        <div ref={actionsRef} className="flex flex-col items-start gap-4">
+      <div aria-hidden className="min-h-8 flex-1" />
+      {/* The crank band: held at the bottom of the screen, always in the same place. */}
+      <div className="sticky bottom-0 z-20 -mx-6 flex max-h-[55vh] flex-wrap items-center justify-between gap-x-6 gap-y-3 overflow-y-auto border-t-2 border-ink bg-board px-6 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:-mx-12 sm:px-12">
+        <div ref={actionsRef} data-actions className="flex flex-wrap items-center gap-x-8 gap-y-3">
           <Actions
             stage={stage}
             onWarmup={warmupAnswer}
@@ -281,6 +286,15 @@ export function LearnScreen() {
   );
 }
 
+function figureKey(stage: Stage): string {
+  if ("run" in stage) return `idea/${stage.run.plan.topicId}/${stage.run.index}`;
+  return stage.kind === "warmup" ? `warmup/${stage.index}` : stage.kind;
+}
+
+function figureVariant(stage: Stage): number {
+  return "run" in stage ? stage.run.index : stage.kind === "warmup" ? stage.index + 1 : 0;
+}
+
 function stageKey(stage: Stage): string {
   if ("run" in stage) return `${stage.kind}/${stage.run.index}/${stage.run.simpler}`;
   if (stage.kind === "warmup") return `warmup/${stage.index}`;
@@ -289,8 +303,8 @@ function stageKey(stage: Stage): string {
 
 function Frame({ spoken, children }: { spoken: { text: string; n: number }; children?: React.ReactNode }) {
   return (
-    <div className="mx-auto w-full max-w-page px-6 pt-2 pb-12 sm:px-12">
-      <h1 className="text-small text-ink-soft">Learn</h1>
+    <div className="mx-auto flex w-full max-w-page flex-1 flex-col px-6 pt-2 sm:px-12">
+      <h1 className="pt-6 font-stencil text-display font-bold uppercase">Learn</h1>
       {/* A no-break space on every other message makes a repeated line count as new. */}
       <p aria-live="polite" className="sr-only">
         {spoken.text}
@@ -412,7 +426,7 @@ function Actions(p: ActionProps) {
               {option}
             </Pebble>
           ))}
-          <Pebble variant="quiet" className="-ml-5" onClick={() => p.onWarmup(undefined)}>
+          <Pebble variant="quiet" onClick={() => p.onWarmup(undefined)}>
             Skip these
           </Pebble>
         </>
@@ -423,7 +437,7 @@ function Actions(p: ActionProps) {
           <Pebble variant="primary" onClick={() => p.onStart(stage.plan)}>
             Start
           </Pebble>
-          <Pebble variant="quiet" className="-ml-5" onClick={() => p.onOtherFormat(stage.plan)}>
+          <Pebble variant="quiet" onClick={() => p.onOtherFormat(stage.plan)}>
             A different way to learn
           </Pebble>
         </>
@@ -435,7 +449,7 @@ function Actions(p: ActionProps) {
             Want to try one?
           </Pebble>
           <Pebble onClick={p.onReadIt}>Read it to me</Pebble>
-          <div className="-ml-5 flex flex-wrap gap-x-2">
+          <div className="flex flex-wrap gap-x-8">
             {!stage.run.simpler && (
               <Pebble variant="quiet" onClick={() => p.onAnotherWay(stage.run)}>
                 Another way
@@ -455,7 +469,7 @@ function Actions(p: ActionProps) {
               {option}
             </Pebble>
           ))}
-          <Pebble variant="quiet" className="-ml-5" onClick={() => p.onSkip(stage.run)}>
+          <Pebble variant="quiet" onClick={() => p.onSkip(stage.run)}>
             Skip this one
           </Pebble>
         </>
@@ -472,7 +486,7 @@ function Actions(p: ActionProps) {
           <Pebble variant="primary" onClick={() => p.onNextLesson(stage.door!.topic.id)}>
             Yes, show me
           </Pebble>
-          <Pebble variant="quiet" className="-ml-5" onClick={() => p.onNextLesson()}>
+          <Pebble variant="quiet" onClick={() => p.onNextLesson()}>
             Something else
           </Pebble>
         </>

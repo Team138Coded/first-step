@@ -125,10 +125,13 @@ export function TodayScreen() {
   }
 
   return (
-    <div className="pb-12">
-      <h1 className="mx-auto max-w-page px-6 pt-5 font-stencil text-label font-bold uppercase sm:px-12">
-        {v ? greeting(new Date().getHours()) + (settings.name ? `, ${settings.name}` : "") : "Today"}
-      </h1>
+    <div className="flex flex-1 flex-col">
+      {/* The greeting is a placard pinned to the stage frame, not a label over the step. */}
+      <div className="mx-auto w-full max-w-page px-6 pt-4 sm:px-12">
+        <h1 className="paper-cut inline-flex min-h-10 items-center bg-paper px-4 font-stencil text-label font-bold text-on-paper uppercase [--notch:6px]">
+          {v ? greeting(new Date().getHours()) + (settings.name ? `, ${settings.name}` : "") : "Today"}
+        </h1>
+      </div>
       {/* A no-break space on every other message makes a repeated line count as new. */}
       <p aria-live="polite" className="sr-only">
         {spoken.text}
@@ -139,13 +142,14 @@ export function TodayScreen() {
         <>
           {/* The paper stage: the current step as a live folded figure. Decorative; the words are below. */}
           <Stage
-            figureKey={v.kind === "step" ? v.key : v.kind}
+            // A smaller step keeps its key but changes its words, so the words name the figure.
+            figureKey={v.kind === "step" ? `${v.key}/${v.text}` : v.kind}
             variant={v.kind === "step" ? v.shapeIndex : 1}
             move={move}
             reduce={reduce}
           />
 
-          <div ref={stageRef} tabIndex={-1} className="relative mx-auto -mt-6 max-w-page px-6 outline-none sm:px-12">
+          <div ref={stageRef} tabIndex={-1} className="relative mx-auto mt-2 w-full max-w-page px-6 outline-none sm:px-12">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={v.kind === "step" ? v.key : v.kind}
@@ -158,16 +162,19 @@ export function TodayScreen() {
             </AnimatePresence>
           </div>
 
-          {/* The crank band: the same place on every screen. */}
-          <div className="mx-auto mt-10 flex max-w-page flex-wrap items-end justify-between gap-6 border-t-2 border-ink px-6 pt-6 sm:px-12">
-            <div className="flex flex-col items-start gap-4">
+          {/* Pushes the band to the bottom of a short page; keeps a gap above it on a long one. */}
+          <div aria-hidden className="min-h-8 flex-1" />
+          {/* The crank band: held at the bottom of the screen, always in the same place. */}
+          <div className="sticky bottom-0 z-20 max-h-[55vh] overflow-y-auto border-t-2 border-ink bg-board pb-[max(1rem,env(safe-area-inset-bottom))]">
+          <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 pt-3 sm:gap-y-3 sm:px-12 sm:pt-4">
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-2 sm:gap-y-3">
               {v.kind === "step" && (
                 <>
                   <Pebble ref={primaryRef} variant="primary" onClick={() => answer("done")}>
                     I did it
                   </Pebble>
                   <Pebble onClick={() => answer("smaller")}>Make it smaller</Pebble>
-                  <div className="-ml-5 flex flex-wrap gap-x-2">
+                  <div className="flex flex-wrap gap-x-8">
                     <Pebble variant="quiet" onClick={() => answer("again")}>
                       Say it again
                     </Pebble>
@@ -184,6 +191,7 @@ export function TodayScreen() {
               )}
             </div>
             {canTalk && <VoiceButton className="ml-auto" listening={voice.listening} onClick={toggleTalk} />}
+          </div>
           </div>
         </>
       )}

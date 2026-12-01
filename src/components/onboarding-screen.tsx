@@ -2,13 +2,14 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { useSettings, type TextSize } from "@/lib/store/settings";
+import { useLessMotion, useSettings, type TextSize } from "@/lib/store/settings";
 import { MAX_RATE, MIN_RATE, cancelSpeech, speak } from "@/lib/voice/speak";
 import { useCanSpeak } from "@/lib/voice/use-voice";
 import { ChoiceGroup } from "./choice-group";
 import { Pebble } from "./pebble";
 import { speedWords } from "./settings-form";
 import { Piece } from "./piece";
+import { Stage } from "./stage";
 
 const STEPS = ["welcome", "name", "voice", "text", "example"] as const;
 type Step = (typeof STEPS)[number];
@@ -26,6 +27,7 @@ export function OnboardingScreen() {
   const [settings, update] = useSettings();
   const router = useRouter();
   const voiceOut = useCanSpeak();
+  const reduce = useLessMotion();
   const [step, setStep] = useState<Step>("welcome");
   const headingRef = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
@@ -85,7 +87,7 @@ export function OnboardingScreen() {
               maxLength={40}
               value={settings.name}
               onChange={(e) => update({ name: e.target.value })}
-              className="min-h-14 w-full min-w-0 rounded-2xl border-2 border-ink-soft bg-sheet px-4 text-body text-ink"
+              className="min-h-14 w-full min-w-0 border-2 border-ink bg-paper px-4 text-body text-on-paper"
             />
           </label>
           <div className="mt-10 flex flex-col items-start gap-4">
@@ -143,7 +145,8 @@ export function OnboardingScreen() {
           <p className="mt-4 max-w-prose">
             One step at a time. When it&apos;s done, tap or say &ldquo;I did it.&rdquo; If it feels big, ask for smaller.
           </p>
-          <Piece state="now" shape={2} className="mx-auto mt-6">
+          <Stage figureKey="example" reduce={reduce} className="h-[clamp(10rem,28vh,17rem)]" />
+          <Piece state="now" shape={2} className="mx-auto">
             Open the fridge
           </Piece>
           <div className="mt-8 flex flex-col items-start gap-4">

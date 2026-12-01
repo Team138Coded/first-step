@@ -8,6 +8,7 @@ import { demoFrames } from "@/lib/engine/demo";
 import { pathStones, type PathStone } from "@/lib/engine/path";
 import { useLessMotion } from "@/lib/store/settings";
 import { Pebble } from "./pebble";
+import { Stage } from "./stage";
 import { Piece, pieceShape } from "./piece";
 
 // Built once from the real rules. Pure and the same for every visitor.
@@ -31,13 +32,20 @@ export function DemoScreen() {
 
   return (
     <div className="mx-auto w-full max-w-page px-6 pt-2 pb-16 sm:px-12">
-      <h1 className="text-small text-ink-soft">Demo</h1>
+      <h1 className="pt-6 font-stencil text-display font-bold uppercase">Demo</h1>
       <p className="mt-3 max-w-prose">
         A week with First Step, sped up. Step through it at your own pace. Nothing here changes anyone&apos;s saved steps.
       </p>
 
 
-      <p className="mt-8 text-small font-bold text-ink-soft">{frame.day}: what Sam sees</p>
+      <p className="mt-8 font-stencil text-label font-bold uppercase">{frame.day}: what Sam sees</p>
+      <Stage
+        figureKey={frame.step}
+        variant={index}
+        move={frame.marks.includes("smaller") ? "smaller" : "done"}
+        reduce={reduce}
+        className="h-[clamp(10rem,28vh,17rem)]"
+      />
       <div className="relative">
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.div
@@ -70,7 +78,7 @@ export function DemoScreen() {
             Next
           </Pebble>
         )}
-        <div className="-ml-5 flex flex-wrap gap-x-2">
+        <div className="flex flex-wrap gap-x-8">
           {index > 0 && (
             <Pebble variant="quiet" onClick={() => setIndex(index - 1)}>
               Back
@@ -85,7 +93,7 @@ export function DemoScreen() {
       </div>
 
       <section aria-labelledby="demo-path" className="mt-12">
-        <h2 id="demo-path" className="text-body font-bold">
+        <h2 id="demo-path" className="font-stencil text-heading font-bold uppercase">
           {`Sam's path`}
         </h2>
         <ol className="mt-4 flex flex-wrap items-start gap-3">
