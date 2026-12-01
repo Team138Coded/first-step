@@ -338,7 +338,7 @@ What the running app does today, so the doc and the app stay in step.
 1. Screenshot at 390px and 1280px, in light and dark. Does the current piece remain the clear focus?
 2. Is there exactly one primary action per screen?
 3. Did anything slip in from the "do not design" list? Remove it.
-4. Remove one more decoration. Then look again.
+4. Remove one more decoration outside the paper stage. Everything left should carry words, mark the current step, or belong to the stage. Then look again.
 5. Read all copy aloud. Does any line sound like an app, not a kind person?
 6. Operate it with eyes closed using voice and keyboard only.
-7. Scroll slowly, then fast, then reverse. Does every movement stop when you stop and run backwards when you do? Turn on reduced motion. Is anything still moving?
+7. Watch the stage for a minute without touching anything. Does it only breathe slowly while it waits, and move on purpose only when the person answers? Turn on reduced motion. Is anything still moving?
