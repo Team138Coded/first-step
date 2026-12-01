@@ -14,7 +14,7 @@ export type PathState = "comfortable" | "growing" | "next";
 export type PathStone = {
   topic: Topic;
   state: PathState;
-  now: boolean; // the topic of the next lesson: the one gold stone
+  now: boolean; // the topic of the next lesson: the one with the indigo tab
   ready: boolean; // its prerequisites are comfortable, so a lesson can start now
   waitingOn: Topic[]; // prerequisites that aren't comfortable yet
 };
@@ -53,7 +53,7 @@ export function pathStones(topics: readonly Topic[], m: Mastery, counts: FormatC
     }));
 }
 
-/** How a stone reads aloud and to screen readers: "Animals, comfortable". */
+/** How a piece reads aloud and to screen readers: "Animals, comfortable". */
 export function stoneLabel(stone: PathStone): string {
   if (stone.now) return `${stone.topic.name}, ${stone.state === "growing" ? "growing now" : "up next"}`;
   if (stone.state === "next") return `${stone.topic.name}, next when you're ready`;

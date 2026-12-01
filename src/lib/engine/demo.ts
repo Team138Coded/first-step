@@ -15,7 +15,7 @@ export type DemoMark = "smaller" | "rise" | "comfortable" | "newSubject" | "drop
 export type DemoFrame = {
   day: string;
   line: string; // the one quiet line of narration
-  step: string; // what the Today stone shows
+  step: string; // what the Today piece shows
   mastery: Mastery;
   formats: FormatCounts;
   marks: DemoMark[];
@@ -80,7 +80,7 @@ export function demoFrames(allTasks: readonly Task[], topics: readonly Topic[], 
 
   const door = openedDoor(topics, was, mastery, "animal-names");
   if (door) {
-    show(`A new stone appears on ${name}'s path: ${lower(door.topic.name)}. It offers: "Since you know animal names well, want to see ${lower(door.topic.name)}?"`, [
+    show(`A new piece appears on ${name}'s path: ${lower(door.topic.name)}. It offers: "Since you know animal names well, want to see ${lower(door.topic.name)}?"`, [
       "newSubject",
     ]);
   }

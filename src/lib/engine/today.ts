@@ -99,7 +99,7 @@ export function view(s: TodayState, tasks: readonly Task[]): TodayView {
       text: s.current.reworded ? piece.alt : piece.label,
       first: s.lastStarted[task.id] !== s.day,
       key: `${task.id}/${piece.id}`,
-      // Changes with every new stone, so two in a row never share an outline.
+      // Changes with every new piece, so two in a row never share an outline.
       shapeIndex: doneCount + (s.current.finerIndex === undefined ? 0 : s.current.finerIndex + 1),
     };
   }

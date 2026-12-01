@@ -315,7 +315,7 @@ function Frame({ spoken, children }: { spoken: { text: string; n: number }; chil
   );
 }
 
-/** One stone, one thing: the question, the idea, or the quiet reply. */
+/** One piece, one thing: the question, the idea, or the quiet reply. */
 function StageView({ stage }: { stage: Stage }) {
   const words = (text: string, quiet = false) => (
     <span className={quiet ? "text-heading" : "block text-left text-heading font-normal leading-snug"}>{text}</span>

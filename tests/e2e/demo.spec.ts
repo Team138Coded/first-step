@@ -36,8 +36,8 @@ test("the demo shows a week of adaptation, one quiet line at a time", async ({ p
   expect(at("comes back smaller")).toBeGreaterThan(-1);
   expect(at("three steps in a row")).toBeGreaterThan(at("comes back smaller"));
   expect(at("knows animal names well")).toBeGreaterThan(at("three steps in a row"));
-  expect(at("A new stone appears")).toBeGreaterThan(at("knows animal names well"));
-  expect(at("No guilt")).toBeGreaterThan(at("A new stone appears"));
+  expect(at("A new piece appears")).toBeGreaterThan(at("knows animal names well"));
+  expect(at("No guilt")).toBeGreaterThan(at("A new piece appears"));
 
   // The path grew: animal names is comfortable, and where animals live has appeared.
   expect(await pathStones(page).count()).toBeGreaterThan(startStones);

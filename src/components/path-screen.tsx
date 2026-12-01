@@ -14,7 +14,7 @@ import { PIECE_TILT, Piece, pieceShape } from "./piece";
 const lower = (name: string) => name.charAt(0).toLowerCase() + name.slice(1);
 const joinNames = (names: string[]) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
 
-/** What a stone holds, in one plain line. */
+/** What a piece holds, in one plain line. */
 function detailFor(stone: PathStone): string {
   if (stone.state === "comfortable") return `You know ${lower(stone.topic.name)} well.`;
   if (stone.now) return "This is your next lesson.";

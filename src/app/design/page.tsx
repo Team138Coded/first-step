@@ -76,7 +76,7 @@ function Pool({ scheme, name, className }: (typeof MODES)[number]) {
 
       <Part id={id("controls")} pool={id("mode")} title="Focus and listening">
         <dl className="grid grid-cols-1 gap-8">
-          <Specimen term="Focus ring: 3px lagoon, 3px away">
+          <Specimen term="Focus ring: 3px indigo, 3px away">
             <Pebble tabIndex={-1} className="outline-[3px] outline-offset-[3px] outline-fold">
               Not now
             </Pebble>

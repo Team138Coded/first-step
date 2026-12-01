@@ -43,19 +43,6 @@
     0 var(--notch)
   );
 
-  /* shadcn/ui names mapped onto our tokens, so added components match the world. */
-  --background: var(--board);
-  --foreground: var(--ink);
-  --primary: var(--fold);
-  --primary-foreground: var(--on-fold);
-  --muted-foreground: var(--ink-soft);
-  --card: var(--sheet);
-  --card-foreground: var(--ink);
-  --popover: var(--sheet);
-  --popover-foreground: var(--ink);
-  --border: var(--ink-soft);
-  --input: var(--ink-soft);
-  --ring: var(--fold);
 }
 
 /* More contrast: secondary text becomes full ink, the fold its deepest shade.
@@ -86,18 +73,6 @@
   --color-fold-deep: var(--fold-deep);
   --color-on-fold: var(--on-fold);
 
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
 
   --font-sans: var(--font-atkinson), system-ui, sans-serif;
   --font-stencil: var(--font-stencil-face), var(--font-atkinson), sans-serif;

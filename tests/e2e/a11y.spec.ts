@@ -69,7 +69,7 @@ const SCREENS: { name: string; visit: (page: Page) => Promise<void> }[] = [
     visit: async (p) => {
       await p.goto("/demo");
       for (let i = 0; i < 8; i++) await p.getByRole("button", { name: "Next", exact: true }).click();
-      await expect(p.locator("[aria-live=polite]")).toContainText("new stone");
+      await expect(p.locator("[aria-live=polite]")).toContainText("new piece");
     },
   },
   { name: "design system", visit: async (p) => { await p.goto("/design"); await ready(p); } },
