@@ -1,0 +1,129 @@
+{
+  "title": "Choose First Step's new visual world",
+  "question": "A cinematic, live, 3D world for every screen. The roll assigned The Morning Greenhouse. Keep it, take an alternate, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "The Morning Greenhouse",
+      "kicker": "THE ROLL",
+      "lineage": "Victorian glasshouses at dawn, time-lapse plant films",
+      "thesis": "Every step you take grows the plant in front of you, live in 3D: done steps open into leaves, the current step is a gold bud, and your path is a greenhouse of subjects coming into flower.",
+      "palette": ["#0f2a24", "#e7efe6", "#4f9a6b", "#f2c14e", "#3b2a20"],
+      "materials": ["wet glass and condensation", "living foliage rendered in WebGL", "low dawn light through panes"],
+      "viewport": "Full-bleed 3D glasshouse at first light, mist on the glass. One stem rises through the centre; the current step is a large gold bud, its words set at poster scale beside it. 'I did it' opens the bud into a leaf and the camera drifts up the stem to the next bud. Actions and the Talk button sit in the same fixed band at the bottom of every screen.",
+      "risk": "Growth can read as a score, and any wilting would be guilt: the plant only ever grows, never droops. Leaves must look botanical, not cartoon, or it turns childish.",
+      "raised": [
+        { "from": "challenger-poster", "raise": "Size is billing: the current step's words are the only thing set at poster scale on any screen." },
+        { "from": "challenger-pc98", "raise": "Fixed regions: step, actions and voice keep the same place on every screen; navigation swaps content, never layout." },
+        { "from": "challenger-ascii", "raise": "One-ink commitment: bloom gold is used for the current step and nothing else." },
+        { "from": "challenger-cape", "raise": "One control transforms the form: 'Make it smaller' splits the bud into two smaller buds in one continuous motion." },
+        { "from": "challenger-scope", "raise": "One axis: every bud, leaf and label hangs off a single vertical stem, so the eye always knows where to look." }
+      ]
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "Rooms at Dawn",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "architectural interiors in raking morning light",
+      "thesis": "A quiet 3D home at sunrise. Each task is a room, each step an object the light falls on: the fridge door, the bowl, the toothbrush. Done steps stay lit; the camera walks you to the next one.",
+      "palette": ["#1c1a17", "#efe7da", "#c9b79c", "#e8a64a", "#5c6b73"],
+      "materials": ["lime plaster and oak", "long sun shafts and soft shadow", "real-time 3D interiors"],
+      "viewport": "A wide, dim kitchen at dawn in 3D; a shaft of light lands on the fridge door. 'Open the fridge' set huge across the lower third; the actions sit in a fixed band below.",
+      "risk": "Closest to your reference and to where most cinematic redesigns land. Needs many 3D models (rooms, objects), so it is the heaviest to build and load."
+    },
+    {
+      "id": "challenger-automata",
+      "kind": "challenger",
+      "catalogId": "kinetic-sculpture-automata-crank-paper-menagerie",
+      "label": "The Paper Procession",
+      "verdict": "competitive",
+      "lineage": "hand-cranked paper automata",
+      "thesis": "Your day as a paper procession: each step is a cut-paper figure that rises and moves when you turn the crank ('I did it'), casting a soft shadow on the kraft wall behind.",
+      "palette": ["#c9a26b", "#f6f1e7", "#2b2724", "#2f3d8f"],
+      "materials": ["cut white paper on kraft board", "pinned joints and folds", "cast charcoal shadow"],
+      "viewport": "One paper figure fills the stage, folding open as it moves; its step is set on a folded paper strip beneath it. The crank line runs along the base as the action band.",
+      "case": "Fuses cleanly: one figure in motion at a time is exactly one step at a time, and folding maps to 'make it smaller'. Holds clarity; loses on audience identification, and the source's crimson fold is translated to deep indigo because First Step never uses red.",
+      "risk": "Paper craft can tip into a children's-book look, which the audience (mostly adults) would find patronising.",
+      "hero": "https://impeccable.style/worlds/cards/kinetic-sculpture-automata-crank-paper-menagerie-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/kinetic-sculpture-automata-crank-paper-menagerie.webp"
+    },
+    {
+      "id": "challenger-poster",
+      "kind": "challenger",
+      "catalogId": "pop-culture-shelf-bollywood-painted-poster",
+      "label": "Painted Film Hoarding",
+      "verdict": "declined",
+      "lineage": "hand-painted Bombay film posters",
+      "palette": ["#b8252e", "#e8b23a", "#1d2350"],
+      "materials": ["airbrushed skies", "outlined bilingual display lettering"],
+      "case": "Fuses poorly: a montage of scenes at full volume is the opposite of one calm step, and its signature crimson breaks the no-red rule.",
+      "kept": "Size is billing: one thing on screen at impossible scale.",
+      "hero": "https://impeccable.style/worlds/cards/pop-culture-shelf-bollywood-painted-poster-hero.webp"
+    },
+    {
+      "id": "challenger-pc98",
+      "kind": "challenger",
+      "catalogId": "digital-design-canon-pc98-sixteen-color-field",
+      "label": "Sixteen-Colour Field",
+      "verdict": "declined",
+      "lineage": "1980s Japanese PC screens",
+      "palette": ["#000000", "#5555ff", "#ff55ff", "#ffffff"],
+      "materials": ["dithered pixels", "bitmap type"],
+      "case": "Fuses poorly: bitmap type and dither hurt legibility for low-vision users and read as retro novelty.",
+      "kept": "Fixed regions that never move; navigation swaps contents, not layout.",
+      "hero": "https://impeccable.style/worlds/cards/digital-design-canon-pc98-sixteen-color-field-hero.webp"
+    },
+    {
+      "id": "challenger-scope",
+      "kind": "challenger",
+      "catalogId": "scientific-notation-oscilloscope-signal-bench",
+      "label": "Signal Bench",
+      "verdict": "declined",
+      "lineage": "CRT oscilloscopes",
+      "palette": ["#0a0d0a", "#39ff6a", "#f2a33a"],
+      "materials": ["phosphor trace", "etched graticule"],
+      "case": "Fuses poorly: an instrument of measurement is the wrong feeling for an app that never measures out loud.",
+      "kept": "Everything hangs off one measured axis.",
+      "hero": "https://impeccable.style/worlds/cards/scientific-notation-oscilloscope-signal-bench-hero.webp"
+    },
+    {
+      "id": "challenger-ascii",
+      "kind": "challenger",
+      "catalogId": "medium-native-ascii-live-scene-render",
+      "label": "Glyph Scene",
+      "verdict": "declined",
+      "lineage": "live ASCII renders",
+      "palette": ["#050805", "#7dff9a"],
+      "materials": ["monospace glyph density"],
+      "case": "Fuses poorly: a picture made of characters is noise to a screen reader and hard to read with low vision.",
+      "kept": "One ink, total commitment.",
+      "hero": "https://impeccable.style/worlds/cards/medium-native-ascii-live-scene-render-hero.webp"
+    },
+    {
+      "id": "challenger-cape",
+      "kind": "challenger",
+      "catalogId": "textiles-weave-drape-fashion-drawcord-transforming-cape",
+      "label": "Drawcord Cape",
+      "verdict": "declined",
+      "lineage": "transforming fashion garments",
+      "palette": ["#0d0d0f", "#c9a54a", "#5b6270"],
+      "materials": ["matte black silk", "one gold drawcord"],
+      "case": "Fuses poorly: couture is far from a kitchen at breakfast time.",
+      "kept": "One control transforms the whole form.",
+      "hero": "https://impeccable.style/worlds/cards/textiles-weave-drape-fashion-drawcord-transforming-cape-hero.webp"
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "The category standard",
+    "thesis": "What wellness and routine apps ship, executed impeccably: soft gradients, rounded white cards, gentle illustrations, a checklist with ticks.",
+    "palette": ["#ffffff", "#f4f1fb", "#6c5ce7", "#1f2937"],
+    "materials": ["soft gradient", "rounded cards", "flat illustration"],
+    "viewport": "A gradient header with a greeting, today's steps as rounded cards with ticks.",
+    "risk": "Shows the whole list, which First Step exists to avoid; looks like every other app."
+  }
+}

@@ -1,118 +1,138 @@
-# PRODUCT.md
+# PRODUCT.md: First Step, progressive learning for neurodivergent, ADHD and blind learners
 
-## The problem
+Read with DESIGN.md (visual language: stepping stones across still water).
+Where this file and DESIGN.md conflict on behaviour, this file wins. Where they
+conflict on visuals, DESIGN.md wins, except the sensory rules below, which always win.
 
-Most task and reminder apps assume the hard part is *remembering*. For many people with executive-function differences, intellectual disabilities, or blindness, the hard part is *starting*: the task feels too big or too vague, and the app is often too visual to use anyway. Most learning apps add a second problem: scores and levels that make people feel measured and behind.
+## What the product is
+A guided learning app. A learner sets up how they like to interact, completes a
+short "getting to know you" baseline, is recommended subjects that fit, and then
+learns them step by step, moving on only when ready. It is not a quiz app, not a
+content library, and not a diagnostic tool.
 
-## Who it's for
+## Non-negotiable principles
+1. Accessible by construction, not retrofitted. Every screen, lesson and
+   assessment item works with screen reader, voice, keyboard and touch alone.
+2. One thing per screen. One primary action. Predictable layout every time.
+3. The learner controls pace. No timers, no countdowns, no speed scoring,
+   no streak loss, no shaming copy. Pause and resume anywhere.
+4. Never show grades, percentages or "wrong". Show where the learner is and the
+   next step. Feedback is specific and kind.
+5. Calm by default. Motion, sound and haptics are optional and adjustable.
+6. No clinical claims. The baseline places learners in the curriculum. It does
+   not diagnose or measure disability, and the copy must never imply otherwise.
 
-- People who freeze at the start of everyday tasks (cooking, hygiene, chores, medication routines)
-- People who are blind or have low vision and need an app that works by sound
-- People who learn best without pressure, marks, or comparison
-- Caregivers and support workers who want to help without hovering
+## Flow (this is the main navigation spine)
 
-## Principles
+### 0. Welcome and setup (required, ~2 min, spoken and visual)
+Collect interaction preferences first, so everything after is usable:
+- Input: touch, voice, keyboard, switch. Detect screen reader and offer to tune for it.
+- Speech: voice, rate, pitch; read-aloud on or off; test button.
+- Sensory: reduced motion, calm mode, sound on/off, haptics, chime volume.
+- Display: text size, spacing, contrast, dyslexia-friendly font, focus mode (hides everything but the task).
+- All changeable at any time from Settings. Stored locally first.
 
-1. Start smaller than feels necessary.
-2. One thing at a time.
-3. Never judge. Never measure out loud.
-4. Adapt to the person, not the schedule.
-5. Sound first, screen second.
+### 1. Baseline: "Getting to know you" (required before Learn unlocks)
+- Why it is required is said plainly on the first screen: "This helps us start you in the right place. Nothing here is a test you can fail."
+- Total ~10-15 min, split into chunks of 2-3 min with a rest step between. Pausable and resumable. "I need a break" is always visible. Progress is saved after every item.
+- Adaptive: item difficulty rises or falls based on responses, so no one sits through
+  items that are far too easy or too hard.
+- Covers the domains listed under Subjects. Each domain gets a short item set.
+- Every item type has an audio-complete version. No visual-only items. Item types
+  must be reviewed so that none depends on colour, drawing or sight alone.
+- Output: a learner profile per domain on four named levels, never numbers:
+  Starting out, Building, Confident, Ready to move on. Plus interaction
+  observations (e.g. prefers audio, needs more time).
+- Can be repeated per subject later as a check-in. Never blocks existing progress.
 
-## The two modules
+### 2. Recommendation
+- Top 3 suggested subjects with one plain sentence of reason each, e.g. "You're
+  already comfortable with this, so we'll start a step further on."
+- Learner chooses 1 to begin. They can add more later. Recommendations are
+  suggestions, never locks.
 
-### Today: a gentle first step
+### 3. Learn (progressive)
+Hierarchy: Subject, Unit, Lesson (micro-lesson of ~5 min), Step (single action).
+- Lesson shape: Listen or look, Try, Reflect. Each lesson has audio, text and,
+  where it helps, a visual alternative.
+- Mastery-based progression: the next lesson unlocks when the learner shows
+  understanding across a few attempts, not after a time period.
+- If a learner struggles, the app steps back to an easier lesson or switches
+  modality (more audio, smaller steps, an example first). It never repeats the
+  same failing format a third time.
+- If a learner finds it easy, offer a short checkpoint to skip ahead.
+- Spaced review: older skills return briefly, as one short "warm-up" at the start
+  of a session, never as a wall of reviews.
+- End of every session: a clear stop point and a one-line "next time".
 
-**Flow.** The person opens the app and hears: "Good morning, Sam. Your first step is: open the fridge." One large card shows the same words. They can say or tap:
+### 4. Your path
+- The stepping-stones map from DESIGN.md. Each stone is a skill. Crossed stones
+  show progress. Must be fully navigable by screen reader as an ordered list
+  with state ("crossed, current, ahead"), not as an image.
+- Shows current unit, what is next, and what is being reviewed. No leaderboards.
 
-- **I did it** → the next step appears (or a quiet "That's breakfast done" if finished).
-- **Make it smaller** → the step is split into an easier one ("Walk to the kitchen").
-- **Not now** → the app picks a different easy task, with no comment.
-- **Say it again** → repeats in a different, simpler wording.
+### 5. Today
+- At most 3 items: continue your lesson, a short warm-up, an optional extra.
+  One primary button. If the learner is done for the day, say so.
 
-**What's underneath (rules, in plain language).**
+### 6. Caregiver view (separate, learner consent required)
+- Progress by domain in plain words, recent focus, and suggested ways to support.
+- Can adjust settings the learner has allowed. Cannot see raw answers by default.
+- Clear privacy statement, data export and delete.
 
-- **Break it down.** Each task is a set of small steps, some depending on others (you open the fridge before taking out milk). Steps that aren't blocked are "ready".
-- **Ease score.** Each step has four ratings from 0 to 5: how vague it is, how many physical actions it needs, how new it is, how demanding it is on the senses. Lower total means easier to start. The person can tune the weights in settings (for example, noise-sensitive users weight sensory demand higher).
-- **Pick next.** From all ready steps, choose the one most likely to get started: easy to begin, from a task the person has recently managed to start. Ties go to the easiest.
-- **Make it smaller.** Every step can have finer sub-steps. If a person asks for smaller, or skips the same step 2 times, the finer version replaces it. No comment, no penalty.
-- **Steady steps.** After 3 steps in a row completed on the same task, its starting point moves one level up (open the fridge → wash the vegetables → cook them). If the person misses 2 days or taps "make it smaller" twice in a row, the starting point drops back one level. It never locks them out.
-- **Check-ins (optional).** For people with a caregiver: pick check-in times that fit the caregiver's free windows and the person's routine, never too close together, never more than the agreed number per day. Rule-based scheduling with constraints, in `checkins.ts`.
+## Subjects (the baseline recommends from these)
+Each subject is a real curriculum with units and lessons, not a placeholder.
+CONTENT MUST BE AUTHORED AND REVIEWED BY EDUCATORS OR SPECIALISTS.
+Claude Code may build the structure, engine and a small, clearly marked seed of
+sample lessons per subject. It must not invent therapeutic or clinical claims.
+Proposed set (confirm with Sarah before building):
+1. Everyday routines and planning: time, sequencing, starting tasks, breaking tasks down.
+2. Focus and executive skills: attention strategies, working memory, organising.
+3. Reading and language: comprehension, vocabulary, listening, expressing ideas.
+4. Numbers and money: counting, measuring, budgeting, daily maths.
+5. Communication and social skills: conversation, asking for help, boundaries.
+6. Emotions and regulation: naming feelings, calming strategies, handling change.
+7. Digital skills: using devices, screen readers, safe use of the internet.
+Each subject: 3-5 units, 4-8 lessons per unit, with named prerequisite skills.
 
-### Learn: teaching without marks
+## Engine (keep it simple and explainable)
+- Rule-based mastery model per skill: states unseen, learning, secure.
+  Move up after N correct and consistent attempts, down after repeated difficulty.
+- Item bank: items tagged by domain, skill, difficulty and available modalities.
+- No ML in v1. Every recommendation must be explainable in one sentence.
 
-**Flow.**
+## Data model (sketch)
+learner, interactionPrefs, baselineSession, baselineItem, domainProfile,
+subject, unit, lesson, step, skill, skillState, sessionLog, caregiverLink.
+Store locally first (IndexedDB). Cloud sync and accounts are a later phase.
 
-1. **Getting to know you.** The first time, the app offers a few short, playful activities across subjects ("Can you tell me which of these animals lives in water?"). It's never called a test. There is no right or wrong sound. It quietly learns which subjects feel familiar.
-2. **Today's lesson.** One small lesson of 4 short ideas, one at a time, read aloud. After each idea there's a light check ("Want to try one?") that feels like play.
-3. **Always gentle.** If something is hard, the app says "Let's look at it another way" and gives a simpler explanation. If it's easy, it moves a little deeper next time.
-4. **Opening doors.** As a subject becomes comfortable, related subjects appear on the person's path ("Since you know animals well, want to see where they live?").
-5. **Learning how you like to learn.** The app notices which format the person chooses or finishes (story, listening, pictures, little games) and offers that first.
+## Accessibility and sensory requirements
+- WCAG 2.2 AA minimum; test with VoiceOver, TalkBack and NVDA. Not just automated tools.
+- Semantic structure, logical focus order, live regions for feedback, visible
+  focus, touch targets 48px or larger, full keyboard use, voice control.
+- Audio descriptions of any visual content. Transcripts for any audio.
+- No flashing. No autoplay with sound. Animations must be gentle and always
+  have a calm-mode alternative; "live" motion from DESIGN.md is OFF in calm mode
+  and when reduced motion is set.
+- Chime and speech are controllable and never the only way to receive information.
+- Short sentences, plain language, consistent labels, no idioms in instructions.
 
-**What's underneath (rules).**
+## Product polish (what makes it feel real)
+- First-run onboarding, empty states, loading states, error states that explain and recover.
+- Settings, help, "contact support", privacy and terms pages.
+- Installable PWA, works offline for downloaded lessons.
+- Consistent speech and chime design across the whole app.
 
-- **Topic map.** Topics have prerequisites (Counting to 10 → Adding small numbers) and "related" links (Habitats ↔ Seasons).
-- **Hidden knowing.** Each topic has an internal number from 0 to 1. After a good moment, it moves toward 1 (`m += 0.25 * (1 - m)`). After a hard moment, it drops a little (`m -= 0.15 * m`). Never shown to the learner.
-- **What's next.** A topic is ready when its prerequisites are at 0.7 or above. Choose among ready topics by: the person's format preferences, closeness to what they already know, and low difficulty. 
-- **Related subjects.** Starting from comfortable topics, follow "related" links up to two steps to find new areas to offer.
-- **Lessons.** Lesson text for a (topic, level, format) comes from Claude when an API key exists, and is cached. Otherwise from `src/data/lessons`. Lessons must be short, concrete, kind, and use plain language (aim for a reading age of around 8).
+## Build phases (stop and wait after each)
+1. Plan: information architecture, data model, content schema, item types, accessibility plan.
+2. Setup flow and the interaction-preferences system, with speech working end to end.
+3. Baseline engine and the baseline experience; learner profile output.
+4. Recommendation screen and Learn flow for ONE subject, fully working.
+5. Your path map, Today, and spaced review.
+6. Remaining subjects (structure plus clearly marked seed content), caregiver view.
+7. Hardening: screen-reader testing, offline, performance, privacy, build and lint.
 
-### Caregiver view (simple)
-
-A separate screen, protected by a simple PIN, that shows in words (not numbers) how things are going: "Sam has been starting breakfast most mornings. Brushing teeth is getting easier." It lets caregivers set check-in windows, tune the ease weights, and see which subjects are comfortable. This keeps the hidden scores honest and transparent: nothing hidden from the learner is hidden from their trusted people.
-
-## Screens
-
-1. **Welcome / onboarding:** name, voice speed, text size, one example step spoken aloud.
-2. **Today:** the current step stone, "I did it", "Make it smaller", voice button.
-3. **Learn:** one idea at a time, "Read it to me", "Another way".
-4. **Your path:** the map of subjects as stepping stones (Known, Growing, Next).
-5. **Caregiver:** plain-language summary and settings.
-6. **Settings:** voice speed, text size, contrast, motion, format preferences.
-
-## Demo mode
-
-A button in settings (and `?demo=1` URL flag) that fast-forwards several simulated days: steps complete, a few get skipped and split, a streak raises the starting point, a lesson moves a subject to comfortable and a new related subject appears. Purpose: a visitor to the GitHub repo sees the adaptation in two minutes.
-
-## Seed content
-
-### Tasks
-
-**Make breakfast (cereal)**
-- Walk to the kitchen *(finer: Stand up · Take one step toward the door)*
-- Open the fridge (needs: walk to the kitchen)
-- Take out the milk (needs: open the fridge)
-- Get a bowl (needs: walk to the kitchen)
-- Pour cereal into the bowl (needs: get a bowl)
-- Pour in the milk (needs: take out the milk, pour cereal)
-- Sit down and eat
-- Put the bowl in the sink
-
-**Brush teeth**
-- Go to the bathroom *(finer: Stand up · Walk to the door)*
-- Pick up your toothbrush
-- Put a small dab of toothpaste on it
-- Brush for the length of one song
-- Rinse your mouth
-- Put the toothbrush back
-
-**Get dressed** (3 to 5 steps, author's choice, same schema)
-
-Each step needs: `id`, `label` (what is spoken), `alt` (a simpler wording), `ease` {vague, physical, novel, sensory} each 0 to 5, `needs` [ids], `finer` [step ids or inline sub-steps].
-
-### Topics (3 subjects, 15 topics, levels 1 to 3 each)
-
-- **Animals:** Animal names → Where animals live → What animals eat → Habitats (needs: where they live) → Food chains (needs: what they eat, habitats)
-- **Numbers:** Counting to 10 → Counting to 100 → Adding small numbers (needs: counting to 10) → Telling time (needs: counting to 100) → Money basics (needs: counting to 100, adding)
-- **Weather:** Sun and rain → Clouds → Seasons → Weather and clothes (needs: seasons) → The water cycle (needs: clouds)
-- **Related links:** Habitats ↔ Seasons · Food chains ↔ The water cycle · Telling time ↔ Seasons
-
-Write fallback lessons for every topic at levels 1 and 2 in the formats: story, listen, and picture-description (so screen reader users also get a "picture" format as vivid description). Level 3 can use Claude only.
-
-## Voice and copy
-
-Warm, plain, short. Spoken lines under 12 words where possible. See `DESIGN.md` for the full voice guide.
-
-## Non-goals
-
-No accounts, cloud sync, social features, notifications to the learner, gamification, or medical claims.
+## Done when
+A new learner can: finish setup by voice only, complete the baseline with a screen
+reader only, receive recommendations, learn a full lesson sequence in one subject,
+see progress on the path, and resume later exactly where they stopped.
