@@ -1,5 +1,6 @@
 import type { Bank } from "@/lib/engine/baseline";
-import type { Check, Item, Task, Topic } from "@/lib/engine/types";
+import type { Check, Item, Subject, Task, Topic } from "@/lib/engine/types";
+import routinesCurriculumJson from "./curriculum/routines.json";
 import communicationJson from "./items/communication.json";
 import digitalJson from "./items/digital.json";
 import domainsJson from "./items/domains.json";
@@ -29,3 +30,12 @@ export const baselineDomains = domainsJson as { id: string; name: string }[];
 export const baselineItems = [routinesJson, focusJson, readingJson, numbersJson, communicationJson, emotionsJson, digitalJson].flat() as Item[];
 
 export const baselineBank: Bank = { domains: baselineDomains.map((d) => d.id), items: baselineItems };
+
+/**
+ * Written curricula, one per subject that has lessons so far. SAMPLE ONLY: written to
+ * show how lessons work, not reviewed by an educator. Which subject comes first was
+ * not confirmed (open question Q13).
+ */
+export const curricula = [routinesCurriculumJson] as Subject[];
+
+export const curriculumFor = (subjectId: string): Subject | undefined => curricula.find((c) => c.id === subjectId);

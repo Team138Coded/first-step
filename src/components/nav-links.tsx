@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 const LINKS = [
   { href: "/today", label: "Today" },
-  { href: "/learn", label: "Learn" },
+  { href: "/subjects", label: "Learn" },
   { href: "/path", label: "Your path" },
   { href: "/settings", label: "Settings" },
 ];
@@ -26,7 +26,7 @@ export function NavLinks() {
       {/* One row, never wrapping; at large text sizes the row scrolls inside itself. */}
       <ul className="flex flex-nowrap items-center gap-x-1 overflow-x-auto">
         {LINKS.map(({ href, label }) => {
-          const here = path === href;
+          const here = path === href || (href === "/subjects" && path.startsWith("/learn/"));
           return (
             <li key={href} className="shrink-0" data-chrome={href === "/settings" ? undefined : ""}>
               <Link

@@ -6,27 +6,31 @@ import { WelcomeScreen } from "@/components/welcome-screen";
 import { baselineBank } from "@/data";
 import { baselineView } from "@/lib/engine/baseline";
 import { useBaseline } from "@/lib/store/baseline";
+import { useCourses } from "@/lib/store/courses";
 import { useSettings } from "@/lib/store/settings";
 
 const never = () => () => {};
 
 /*
  * ?demo=1 opens the demo. A new learner meets the door. Someone who finished setup
- * goes on to the baseline until it's done, and then straight to Today.
+ * goes on to the baseline until it's done, then to where to start, and once a
+ * subject is chosen, straight back into it.
  */
 export default function Home() {
   const router = useRouter();
   const hydrated = useSyncExternalStore(never, () => true, () => false);
   const [settings] = useSettings();
   const [baseline] = useBaseline();
+  const [courses] = useCourses();
   const demo = hydrated && new URLSearchParams(window.location.search).get("demo") === "1";
   const goOn = hydrated && (demo || settings.onboarded);
 
   useEffect(() => {
-    if (!goOn || !baseline) return;
+    if (!goOn || !baseline || !courses) return;
     if (demo) router.replace("/demo");
-    else router.replace(baselineView(baseline, baselineBank).kind === "done" ? "/today" : "/baseline");
-  }, [goOn, demo, baseline, router]);
+    else if (baselineView(baseline, baselineBank).kind !== "done") router.replace("/baseline");
+    else router.replace(courses.chosen[0] ? `/learn/${courses.chosen[0]}` : "/subjects");
+  }, [goOn, demo, baseline, courses, router]);
 
   // Nothing until the browser knows who this is, so a returning learner never sees the door flash.
   return hydrated && !goOn ? <WelcomeScreen /> : null;

@@ -1,0 +1,735 @@
+{
+  "id": "routines",
+  "name": "Everyday routines and planning",
+  "status": "sample",
+  "units": [
+    {
+      "id": "routines-steps",
+      "name": "Putting steps in order",
+      "lessons": [
+        {
+          "id": "routines-1-what-comes-first",
+          "title": "What comes first",
+          "skillId": "routines-sequencing",
+          "status": "sample",
+          "needs": [],
+          "listen": {
+            "text": "Most jobs have steps, and some steps must come before others. To find the first step, ask: what has to happen before anything else can?",
+            "spoken": "Most jobs have steps, and some steps must come before others. To find the first step, ask: what has to happen before anything else can?"
+          },
+          "tries": [
+            {
+              "prompt": {
+                "text": "You want to eat toast. What comes first?",
+                "spoken": "You want to eat toast. What comes first?"
+              },
+              "options": [
+                {
+                  "text": "Butter the toast",
+                  "spoken": "Butter the toast"
+                },
+                {
+                  "text": "Put bread in the toaster",
+                  "spoken": "Put bread in the toaster"
+                }
+              ],
+              "fits": [
+                1
+              ],
+              "smaller": {
+                "text": "Think about the bread. Can you butter it before it is toasted?",
+                "spoken": "Think about the bread. Can you butter it before it is toasted?"
+              },
+              "example": {
+                "text": "For example: to wear socks and shoes, the socks go on first. The shoes go over them.",
+                "spoken": "For example: to wear socks and shoes, the socks go on first. The shoes go over them."
+              }
+            },
+            {
+              "prompt": {
+                "text": "You want to wash your hands. What comes first?",
+                "spoken": "You want to wash your hands. What comes first?"
+              },
+              "options": [
+                {
+                  "text": "Turn on the tap",
+                  "spoken": "Turn on the tap"
+                },
+                {
+                  "text": "Dry your hands",
+                  "spoken": "Dry your hands"
+                }
+              ],
+              "fits": [
+                0
+              ],
+              "smaller": {
+                "text": "Drying comes once your hands are wet. What makes them wet?",
+                "spoken": "Drying comes once your hands are wet. What makes them wet?"
+              },
+              "example": {
+                "text": "For example: to post a letter, you write it first. Then you post it.",
+                "spoken": "For example: to post a letter, you write it first. Then you post it."
+              }
+            },
+            {
+              "prompt": {
+                "text": "You want to send a message to a friend. What comes first?",
+                "spoken": "You want to send a message to a friend. What comes first?"
+              },
+              "options": [
+                {
+                  "text": "Press send",
+                  "spoken": "Press send"
+                },
+                {
+                  "text": "Write the message",
+                  "spoken": "Write the message"
+                }
+              ],
+              "fits": [
+                1
+              ],
+              "smaller": {
+                "text": "You can only send something once it is written. What needs to happen first?",
+                "spoken": "You can only send something once it is written. What needs to happen first?"
+              },
+              "example": {
+                "text": "For example: to water a plant, you fill the watering can first. Then you pour.",
+                "spoken": "For example: to water a plant, you fill the watering can first. Then you pour."
+              }
+            }
+          ],
+          "reflect": {
+            "prompt": {
+              "text": "Where could you use this?",
+              "spoken": "Where could you use this?"
+            },
+            "options": [
+              {
+                "text": "At home",
+                "spoken": "At home"
+              },
+              {
+                "text": "At work or school",
+                "spoken": "At work or school"
+              },
+              {
+                "text": "Somewhere else",
+                "spoken": "Somewhere else"
+              }
+            ]
+          }
+        },
+        {
+          "id": "routines-2-three-steps",
+          "title": "Three steps in order",
+          "skillId": "routines-sequencing",
+          "status": "sample",
+          "needs": [
+            "routines-1-what-comes-first"
+          ],
+          "listen": {
+            "text": "Some jobs have three or more steps. Say them in order, one at a time: first, next, last. If you lose your place, go back to the first step.",
+            "spoken": "Some jobs have three or more steps. Say them in order, one at a time: first, next, last. If you lose your place, go back to the first step."
+          },
+          "tries": [
+            {
+              "prompt": {
+                "text": "Making a sandwich: get the bread, add the filling. What comes last?",
+                "spoken": "Making a sandwich: get the bread, add the filling. What comes last?"
+              },
+              "options": [
+                {
+                  "text": "Put the top slice on",
+                  "spoken": "Put the top slice on"
+                },
+                {
+                  "text": "Get the bread",
+                  "spoken": "Get the bread"
+                }
+              ],
+              "fits": [
+                0
+              ],
+              "smaller": {
+                "text": "The bread and the filling are done. What closes the sandwich?",
+                "spoken": "The bread and the filling are done. What closes the sandwich?"
+              },
+              "example": {
+                "text": "For example, making tea: boil the water, pour it on the tea bag, then add milk if you like it.",
+                "spoken": "For example, making tea: boil the water, pour it on the tea bag, then add milk if you like it."
+              }
+            },
+            {
+              "prompt": {
+                "text": "Going out: put on your coat, pick up your keys. What comes last?",
+                "spoken": "Going out: put on your coat, pick up your keys. What comes last?"
+              },
+              "options": [
+                {
+                  "text": "Take off your coat",
+                  "spoken": "Take off your coat"
+                },
+                {
+                  "text": "Open the door and go",
+                  "spoken": "Open the door and go"
+                }
+              ],
+              "fits": [
+                1
+              ],
+              "smaller": {
+                "text": "You are dressed and you have your keys. What is left before you are out?",
+                "spoken": "You are dressed and you have your keys. What is left before you are out?"
+              },
+              "example": {
+                "text": "For example, going to bed: brush your teeth, put on pyjamas, then get into bed.",
+                "spoken": "For example, going to bed: brush your teeth, put on pyjamas, then get into bed."
+              }
+            },
+            {
+              "prompt": {
+                "text": "Washing up: run the water, wash the plate. What comes last?",
+                "spoken": "Washing up: run the water, wash the plate. What comes last?"
+              },
+              "options": [
+                {
+                  "text": "Dry the plate",
+                  "spoken": "Dry the plate"
+                },
+                {
+                  "text": "Run the water",
+                  "spoken": "Run the water"
+                }
+              ],
+              "fits": [
+                0
+              ],
+              "smaller": {
+                "text": "The plate is clean and wet. What happens to a clean, wet plate?",
+                "spoken": "The plate is clean and wet. What happens to a clean, wet plate?"
+              },
+              "example": {
+                "text": "For example, doing laundry: wash the clothes, hang them up, then put them away when they are dry.",
+                "spoken": "For example, doing laundry: wash the clothes, hang them up, then put them away when they are dry."
+              }
+            }
+          ],
+          "reflect": {
+            "prompt": {
+              "text": "Which part of your day has steps like these?",
+              "spoken": "Which part of your day has steps like these?"
+            },
+            "options": [
+              {
+                "text": "Getting ready",
+                "spoken": "Getting ready"
+              },
+              {
+                "text": "Meals",
+                "spoken": "Meals"
+              },
+              {
+                "text": "Something else",
+                "spoken": "Something else"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "routines-starting",
+      "name": "Getting started",
+      "lessons": [
+        {
+          "id": "routines-3-small-first-step",
+          "title": "A small first step",
+          "skillId": "routines-starting",
+          "status": "sample",
+          "needs": [],
+          "listen": {
+            "text": "A big job can be hard to start. It can help to pick a first step so small that it feels easy. One small step is a real start.",
+            "spoken": "A big job can be hard to start. It can help to pick a first step so small that it feels easy. One small step is a real start."
+          },
+          "tries": [
+            {
+              "prompt": {
+                "text": "You want to tidy your desk. Which first step is smallest?",
+                "spoken": "You want to tidy your desk. Which first step is smallest?"
+              },
+              "options": [
+                {
+                  "text": "Tidy the whole desk",
+                  "spoken": "Tidy the whole desk"
+                },
+                {
+                  "text": "Put one pen away",
+                  "spoken": "Put one pen away"
+                }
+              ],
+              "fits": [
+                1
+              ],
+              "smaller": {
+                "text": "Which one could you do in a few seconds?",
+                "spoken": "Which one could you do in a few seconds?"
+              },
+              "example": {
+                "text": "For example: for washing the dishes, a small first step is to put one cup in the sink.",
+                "spoken": "For example: for washing the dishes, a small first step is to put one cup in the sink."
+              }
+            },
+            {
+              "prompt": {
+                "text": "You want to write an email. Which first step is smallest?",
+                "spoken": "You want to write an email. Which first step is smallest?"
+              },
+              "options": [
+                {
+                  "text": "Open a new email",
+                  "spoken": "Open a new email"
+                },
+                {
+                  "text": "Write the whole email",
+                  "spoken": "Write the whole email"
+                }
+              ],
+              "fits": [
+                0
+              ],
+              "smaller": {
+                "text": "Which one is just the start, not the whole job?",
+                "spoken": "Which one is just the start, not the whole job?"
+              },
+              "example": {
+                "text": "For example: for reading a book, a small first step is to open it at the first page.",
+                "spoken": "For example: for reading a book, a small first step is to open it at the first page."
+              }
+            },
+            {
+              "prompt": {
+                "text": "You want to go for a walk. Which first step is smallest?",
+                "spoken": "You want to go for a walk. Which first step is smallest?"
+              },
+              "options": [
+                {
+                  "text": "Walk around the park",
+                  "spoken": "Walk around the park"
+                },
+                {
+                  "text": "Plan a long route",
+                  "spoken": "Plan a long route"
+                },
+                {
+                  "text": "Put on your shoes",
+                  "spoken": "Put on your shoes"
+                }
+              ],
+              "fits": [
+                2
+              ],
+              "smaller": {
+                "text": "Which one could you do right where you are?",
+                "spoken": "Which one could you do right where you are?"
+              },
+              "example": {
+                "text": "For example: for cooking dinner, a small first step is to take out one pan.",
+                "spoken": "For example: for cooking dinner, a small first step is to take out one pan."
+              }
+            }
+          ],
+          "reflect": {
+            "prompt": {
+              "text": "What is one job you could start with a small step?",
+              "spoken": "What is one job you could start with a small step?"
+            },
+            "options": [
+              {
+                "text": "Something at home",
+                "spoken": "Something at home"
+              },
+              {
+                "text": "Something for work or school",
+                "spoken": "Something for work or school"
+              },
+              {
+                "text": "I'll think about it",
+                "spoken": "I'll think about it"
+              }
+            ]
+          }
+        },
+        {
+          "id": "routines-4-parts-of-a-job",
+          "title": "Parts of a job",
+          "skillId": "routines-breaking-down",
+          "status": "sample",
+          "needs": [
+            "routines-3-small-first-step"
+          ],
+          "listen": {
+            "text": "A job can be split into parts. Each part is one small job. Do one part, then the next. You can stop between parts and come back later.",
+            "spoken": "A job can be split into parts. Each part is one small job. Do one part, then the next. You can stop between parts and come back later."
+          },
+          "tries": [
+            {
+              "prompt": {
+                "text": "Cleaning your room can be split into parts. Which one is a part?",
+                "spoken": "Cleaning your room can be split into parts. Which one is a part?"
+              },
+              "options": [
+                {
+                  "text": "Put your clothes away",
+                  "spoken": "Put your clothes away"
+                },
+                {
+                  "text": "Clean your room",
+                  "spoken": "Clean your room"
+                }
+              ],
+              "fits": [
+                0
+              ],
+              "smaller": {
+                "text": "A part is smaller than the whole job. Which one is smaller?",
+                "spoken": "A part is smaller than the whole job. Which one is smaller?"
+              },
+              "example": {
+                "text": "For example, cooking a meal has parts: wash the vegetables, cut them, then cook them.",
+                "spoken": "For example, cooking a meal has parts: wash the vegetables, cut them, then cook them."
+              }
+            },
+            {
+              "prompt": {
+                "text": "Which of these splits a food shop into parts?",
+                "spoken": "Which of these splits a food shop into parts?"
+              },
+              "options": [
+                {
+                  "text": "Do the food shop",
+                  "spoken": "Do the food shop"
+                },
+                {
+                  "text": "Make a list, go to the shop, buy the things",
+                  "spoken": "Make a list, go to the shop, buy the things"
+                }
+              ],
+              "fits": [
+                1
+              ],
+              "smaller": {
+                "text": "Which choice has more than one step in it?",
+                "spoken": "Which choice has more than one step in it?"
+              },
+              "example": {
+                "text": "For example, sending a parcel: wrap it, write the address, then take it to the post office.",
+                "spoken": "For example, sending a parcel: wrap it, write the address, then take it to the post office."
+              }
+            },
+            {
+              "prompt": {
+                "text": "You stopped after the first part of a job. What could help you start again?",
+                "spoken": "You stopped after the first part of a job. What could help you start again?"
+              },
+              "options": [
+                {
+                  "text": "Look at the next part",
+                  "spoken": "Look at the next part"
+                },
+                {
+                  "text": "Go back to the very beginning",
+                  "spoken": "Go back to the very beginning"
+                }
+              ],
+              "fits": [
+                0
+              ],
+              "smaller": {
+                "text": "You already did the first part. Do you need to do it twice?",
+                "spoken": "You already did the first part. Do you need to do it twice?"
+              },
+              "example": {
+                "text": "For example: if you stop after washing the vegetables, you come back and start cutting them.",
+                "spoken": "For example: if you stop after washing the vegetables, you come back and start cutting them."
+              }
+            }
+          ],
+          "reflect": {
+            "prompt": {
+              "text": "How do you like to keep track of the parts?",
+              "spoken": "How do you like to keep track of the parts?"
+            },
+            "options": [
+              {
+                "text": "Say them out loud",
+                "spoken": "Say them out loud"
+              },
+              {
+                "text": "Write them down",
+                "spoken": "Write them down"
+              },
+              {
+                "text": "Keep them in my head",
+                "spoken": "Keep them in my head"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "routines-time",
+      "name": "Planning with time",
+      "lessons": [
+        {
+          "id": "routines-5-leaving-on-time",
+          "title": "Leaving on time",
+          "skillId": "routines-time",
+          "status": "sample",
+          "needs": [],
+          "listen": {
+            "text": "To be somewhere on time, work backwards. Start from when you need to be there. Take away how long the journey takes. That is when to leave.",
+            "spoken": "To be somewhere on time, work backwards. Start from when you need to be there. Take away how long the journey takes. That is when to leave."
+          },
+          "tries": [
+            {
+              "prompt": {
+                "text": "You need to be at the shop at 3 o'clock. The journey takes 30 minutes. When do you leave?",
+                "spoken": "You need to be at the shop at 3 o'clock. The journey takes 30 minutes. When do you leave?"
+              },
+              "options": [
+                {
+                  "text": "3 o'clock",
+                  "spoken": "Three o'clock"
+                },
+                {
+                  "text": "Half past 3",
+                  "spoken": "Half past three"
+                },
+                {
+                  "text": "Half past 2",
+                  "spoken": "Half past two"
+                }
+              ],
+              "fits": [
+                2
+              ],
+              "smaller": {
+                "text": "Start at 3 o'clock and go back 30 minutes.",
+                "spoken": "Start at 3 o'clock and go back 30 minutes."
+              },
+              "example": {
+                "text": "For example: to be somewhere at 6 o'clock on a 1 hour journey, you leave at 5 o'clock.",
+                "spoken": "For example: to be somewhere at 6 o'clock on a 1 hour journey, you leave at 5 o'clock."
+              }
+            },
+            {
+              "prompt": {
+                "text": "A class starts at 10 o'clock. The bus takes 20 minutes. When should you catch the bus?",
+                "spoken": "A class starts at 10 o'clock. The bus takes 20 minutes. When should you catch the bus?"
+              },
+              "options": [
+                {
+                  "text": "Twenty to 10",
+                  "spoken": "Twenty to ten"
+                },
+                {
+                  "text": "10 o'clock",
+                  "spoken": "Ten o'clock"
+                },
+                {
+                  "text": "Twenty past 10",
+                  "spoken": "Twenty past ten"
+                }
+              ],
+              "fits": [
+                0
+              ],
+              "smaller": {
+                "text": "Go back 20 minutes from 10 o'clock.",
+                "spoken": "Go back 20 minutes from 10 o'clock."
+              },
+              "example": {
+                "text": "For example: to arrive at 9 o'clock on a 10 minute walk, you leave at ten to 9.",
+                "spoken": "For example: to arrive at 9 o'clock on a 10 minute walk, you leave at ten to 9."
+              }
+            },
+            {
+              "prompt": {
+                "text": "Dinner with a friend is at 7 o'clock. Getting ready takes 15 minutes, and the walk takes 15 minutes. When do you start getting ready?",
+                "spoken": "Dinner with a friend is at 7 o'clock. Getting ready takes 15 minutes, and the walk takes 15 minutes. When do you start getting ready?"
+              },
+              "options": [
+                {
+                  "text": "Quarter to 7",
+                  "spoken": "Quarter to seven"
+                },
+                {
+                  "text": "Half past 6",
+                  "spoken": "Half past six"
+                },
+                {
+                  "text": "7 o'clock",
+                  "spoken": "Seven o'clock"
+                }
+              ],
+              "fits": [
+                1
+              ],
+              "smaller": {
+                "text": "First add the two times together: 15 minutes and 15 minutes.",
+                "spoken": "First add the two times together: 15 minutes and 15 minutes."
+              },
+              "example": {
+                "text": "For example: to arrive at 4 o'clock, with 10 minutes to get ready and 20 minutes to travel, you start at half past 3.",
+                "spoken": "For example: to arrive at 4 o'clock, with 10 minutes to get ready and 20 minutes to travel, you start at half past 3."
+              }
+            }
+          ],
+          "reflect": {
+            "prompt": {
+              "text": "What could remind you when to leave?",
+              "spoken": "What could remind you when to leave?"
+            },
+            "options": [
+              {
+                "text": "An alarm",
+                "spoken": "An alarm"
+              },
+              {
+                "text": "Someone telling me",
+                "spoken": "Someone telling me"
+              },
+              {
+                "text": "Checking the time",
+                "spoken": "Checking the time"
+              }
+            ]
+          }
+        },
+        {
+          "id": "routines-6-planning-a-day",
+          "title": "Planning a day",
+          "skillId": "routines-planning",
+          "status": "sample",
+          "needs": [
+            "routines-5-leaving-on-time"
+          ],
+          "listen": {
+            "text": "When a day has several jobs, find the one with a set time first. Plan the others around it. Leave some gaps, in case something takes longer.",
+            "spoken": "When a day has several jobs, find the one with a set time first. Plan the others around it. Leave some gaps, in case something takes longer."
+          },
+          "tries": [
+            {
+              "prompt": {
+                "text": "Today you have an appointment at 11 o'clock, and you want to do some washing. Which do you plan around?",
+                "spoken": "Today you have an appointment at 11 o'clock, and you want to do some washing. Which do you plan around?"
+              },
+              "options": [
+                {
+                  "text": "The appointment",
+                  "spoken": "The appointment"
+                },
+                {
+                  "text": "The washing",
+                  "spoken": "The washing"
+                }
+              ],
+              "fits": [
+                0
+              ],
+              "smaller": {
+                "text": "Which one has to happen at a set time?",
+                "spoken": "Which one has to happen at a set time?"
+              },
+              "example": {
+                "text": "For example: if a film starts at 8 o'clock, you plan dinner so it is finished before 8.",
+                "spoken": "For example: if a film starts at 8 o'clock, you plan dinner so it is finished before 8."
+              }
+            },
+            {
+              "prompt": {
+                "text": "The library closes at 5 o'clock. You also want to phone your sister, who is free all day. What do you do first?",
+                "spoken": "The library closes at 5 o'clock. You also want to phone your sister, who is free all day. What do you do first?"
+              },
+              "options": [
+                {
+                  "text": "Phone your sister",
+                  "spoken": "Phone your sister"
+                },
+                {
+                  "text": "Go to the library",
+                  "spoken": "Go to the library"
+                }
+              ],
+              "fits": [
+                1
+              ],
+              "smaller": {
+                "text": "Which one can only happen before a certain time?",
+                "spoken": "Which one can only happen before a certain time?"
+              },
+              "example": {
+                "text": "For example: if the bank shuts at 4 o'clock and you can call a friend any time, you go to the bank first.",
+                "spoken": "For example: if the bank shuts at 4 o'clock and you can call a friend any time, you go to the bank first."
+              }
+            },
+            {
+              "prompt": {
+                "text": "You planned three jobs with no gaps, and one took longer than you thought. What could help next time?",
+                "spoken": "You planned three jobs with no gaps, and one took longer than you thought. What could help next time?"
+              },
+              "options": [
+                {
+                  "text": "Plan more jobs",
+                  "spoken": "Plan more jobs"
+                },
+                {
+                  "text": "Plan no jobs at all",
+                  "spoken": "Plan no jobs at all"
+                },
+                {
+                  "text": "Leave a gap between jobs",
+                  "spoken": "Leave a gap between jobs"
+                }
+              ],
+              "fits": [
+                2
+              ],
+              "smaller": {
+                "text": "What would give a job room to take longer?",
+                "spoken": "What would give a job room to take longer?"
+              },
+              "example": {
+                "text": "For example: if a bus might be late, people leave a few minutes early.",
+                "spoken": "For example: if a bus might be late, people leave a few minutes early."
+              }
+            }
+          ],
+          "reflect": {
+            "prompt": {
+              "text": "When do you like to plan a day?",
+              "spoken": "When do you like to plan a day?"
+            },
+            "options": [
+              {
+                "text": "The night before",
+                "spoken": "The night before"
+              },
+              {
+                "text": "In the morning",
+                "spoken": "In the morning"
+              },
+              {
+                "text": "As I go",
+                "spoken": "As I go"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

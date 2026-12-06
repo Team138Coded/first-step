@@ -1,6 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
+import { seedFinishedBaseline } from "./seed";
 
-const ROUTES = ["/", "/setup", "/baseline", "/today", "/learn", "/path", "/settings", "/caregiver", "/demo", "/design"];
+const ROUTES = ["/", "/setup", "/baseline", "/subjects", "/learn/routines", "/today", "/learn", "/path", "/settings", "/caregiver", "/demo", "/design"];
+/** Routes that open only once the baseline is done. */
+const AFTER_BASELINE = ["/subjects", "/learn/routines"];
 
 async function ready(page: Page) {
   await expect(page.locator("html")).toHaveAttribute("data-text-size", /.+/);
@@ -67,6 +70,7 @@ test.describe("keyboard only", () => {
 
 for (const route of ROUTES) {
   test(`${route}: every tab stop shows a visible 3px focus ring`, async ({ page }) => {
+    if (AFTER_BASELINE.includes(route)) await seedFinishedBaseline(page);
     await page.goto(route);
     await ready(page);
     const seen = new Set<string>();
@@ -87,6 +91,7 @@ for (const route of ROUTES) {
   });
 
   test(`${route}: every control is at least 48px tall`, async ({ page }) => {
+    if (AFTER_BASELINE.includes(route)) await seedFinishedBaseline(page);
     await page.goto(route);
     await ready(page);
     const small = await page.evaluate(() =>
@@ -100,6 +105,7 @@ for (const route of ROUTES) {
 
   test(`${route}: fits 320px wide with text at 200%`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 800 });
+    if (AFTER_BASELINE.includes(route)) await seedFinishedBaseline(page);
     await page.goto(route);
     await ready(page);
     await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));

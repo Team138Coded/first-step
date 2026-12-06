@@ -2,7 +2,6 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { SceneLayer } from "@/experience/scene-layer";
 import { Story } from "@/experience/story";
 import { useExperience } from "@/experience/use-experience";
 import { baselineBank } from "@/data";
@@ -11,17 +10,14 @@ import { replaceBaseline, useBaseline } from "@/lib/store/baseline";
 import { useSettings } from "@/lib/store/settings";
 import { buzz, chime } from "@/lib/voice/chime";
 import { optionPhrases } from "@/lib/voice/commands";
+import { BREAK, CARRY_ON, NOT_SURE, orList } from "@/lib/voice/phrases";
 import { useScreenVoice, type VoiceAction } from "@/lib/voice/screen-voice";
 import { useCanListen } from "@/lib/voice/use-voice";
 import { Announcer } from "./announcer";
 import { Button } from "./button";
+import { Eyebrow, FocusHeading as Heading, SceneCard } from "./scene-card";
 import { VoiceButton } from "./voice-button";
 
-const NOT_SURE = ["not sure", "i'm not sure", "i don't know", "don't know", "skip", "pass"];
-const BREAK = ["break", "i need a break", "a break", "pause", "rest"];
-const CARRY_ON = ["carry on", "continue", "next", "ready", "i'm ready", "go on", "start"];
-
-const orList = (words: string[]) => (words.length < 2 ? words.join("") : `${words.slice(0, -1).join(", ")}, or ${words.at(-1)}`);
 
 function lineFor(view: BaselineView): string {
   switch (view.kind) {
@@ -34,7 +30,7 @@ function lineFor(view: BaselineView): string {
     case "break":
       return "Take your time. Your place is saved. Say carry on when you're ready.";
     case "done":
-      return "That's all the questions for now. Thank you. Say today to go to Today.";
+      return "That's all the questions for now. Thank you. Say carry on to see where to start.";
   }
 }
 
@@ -102,7 +98,7 @@ export function BaselineScreen() {
         : view?.kind === "rest" || view?.kind === "break"
           ? [{ say: CARRY_ON, run: () => run({ type: "carryOn" }) }]
           : view?.kind === "done"
-            ? [{ say: ["today", "go to today", ...CARRY_ON], run: () => router.push("/today") }]
+            ? [{ say: ["see where to start", "where to start", "subjects", ...CARRY_ON], run: () => router.push("/subjects") }]
             : [];
 
   const line = view ? lineFor(view) : "";
@@ -173,12 +169,11 @@ export function BaselineScreen() {
   }
 
   return (
-    <div className="relative flex flex-1 flex-col px-6 py-8 sm:px-12">
-      <SceneLayer scene="hallway" backdrop />
-      <div className="mx-auto w-full max-w-prose rounded-xl bg-sheet px-6 py-8 text-ink sm:px-10">
+    <>
+      <SceneCard scene="hallway">
         {view.kind === "item" && item && (
           <>
-            <p className="mb-3 text-small font-bold text-ink-soft">Sample question</p>
+            <Eyebrow>Sample question</Eyebrow>
             <Heading refTo={headingRef}>{item.prompt.text}</Heading>
             <div role="group" aria-label="Answers" className="mt-8 grid gap-3 sm:max-w-md">
               {item.options.map((o, i) => (
@@ -217,25 +212,17 @@ export function BaselineScreen() {
         {view.kind === "done" && (
           <>
             <Heading refTo={headingRef}>That&apos;s all the questions for now</Heading>
-            <p className="mt-4">Thank you. Your answers will help suggest where to start. Suggested subjects come next; that part isn&apos;t built yet.</p>
+            <p className="mt-4">Thank you. Your answers help suggest where to start.</p>
             <div className="mt-8">
-              <Button variant="primary" onClick={() => router.push("/today")}>
-                Go to Today
+              <Button variant="primary" onClick={() => router.push("/subjects")}>
+                See where to start
               </Button>
             </div>
           </>
         )}
-      </div>
+      </SceneCard>
       <Announcer text={voice.spoken} />
-    </div>
-  );
-}
-
-function Heading({ refTo, children }: { refTo: React.RefObject<HTMLHeadingElement | null>; children: ReactNode }) {
-  return (
-    <h1 ref={refTo} tabIndex={-1} className="text-heading font-bold outline-none">
-      {children}
-    </h1>
+    </>
   );
 }
 

@@ -125,12 +125,12 @@ test("keyboard only: the door, setup, and the whole baseline shell", async ({ pa
 
   // Nothing on screen marks an answer right or wrong, and the profile stays out of sight.
   await expect(page.locator("main")).not.toContainText(/correct|wrong|score|%|Starting out|Building|Confident|Ready to move on/i);
-  await activate(page, "Go to Today");
-  await expect(page).toHaveURL(/\/today$/);
+  await activate(page, "See where to start");
+  await expect(page).toHaveURL(/\/subjects$/);
 
-  // Home now goes straight on to Today.
+  // Home now goes on to where to start.
   await page.goto("/");
-  await expect(page).toHaveURL(/\/today$/);
+  await expect(page).toHaveURL(/\/subjects$/);
 });
 
 test("voice only: the door, setup, and the baseline shell", async ({ page }) => {

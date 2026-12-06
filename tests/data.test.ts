@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { findCycle } from "@/lib/engine/graph";
-import { baselineDomains, baselineItems, tasks, topics } from "@/data";
+import { baselineDomains, baselineItems, curricula, tasks, topics } from "@/data";
+import { CHECKPOINT_ITEMS, lessonsOf } from "@/lib/engine/course";
 
 const FORMATS = ["story", "listen", "picture", "game"];
 
@@ -109,5 +110,43 @@ describe("baseline item bank", () => {
 
   it("doesn't always put the fitting answer in the same place", () => {
     expect(new Set(baselineItems.map((i) => i.fits[0])).size).toBeGreaterThan(1);
+  });
+});
+
+describe.each(curricula)("curriculum $name", (subject) => {
+  const lessons = lessonsOf(subject);
+
+  it("matches a baseline domain and says it is a sample", () => {
+    expect(baselineDomains.map((d) => d.id)).toContain(subject.id);
+    expect(subject.status).toBe("sample");
+    for (const l of lessons) expect(l.status).toBe("sample");
+  });
+
+  it("has at least three units, so every baseline level has a place to start", () => {
+    expect(subject.units.length).toBeGreaterThanOrEqual(3);
+    for (const u of subject.units) expect(u.lessons.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("only needs lessons that come earlier", () => {
+    const ids = lessons.map((l) => l.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    lessons.forEach((l, i) => {
+      for (const need of l.needs) expect(ids.slice(0, i)).toContain(need);
+    });
+  });
+
+  it.each(lessons)("$title works by sound, has every way in, and enough to try", (l) => {
+    expect(l.listen.spoken.trim()).not.toBe("");
+    expect(l.tries.length).toBeGreaterThanOrEqual(Math.max(3, CHECKPOINT_ITEMS));
+    for (const t of l.tries) {
+      for (const said of [t.prompt, t.smaller, t.example, ...t.options]) expect(said.spoken.trim()).not.toBe("");
+      expect(t.options.length).toBeGreaterThanOrEqual(2);
+      expect(t.options.length).toBeLessThanOrEqual(3);
+      expect(t.fits.length).toBeGreaterThan(0);
+      for (const i of t.fits) expect(i).toBeLessThan(t.options.length);
+      // Spoken answers are matched as words, so they must not be digits.
+      for (const o of t.options) expect(o.spoken).not.toMatch(/[0-9]/);
+    }
+    expect(l.reflect.options.length).toBeGreaterThanOrEqual(2);
   });
 });

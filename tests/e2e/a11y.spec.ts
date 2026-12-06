@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { seedFinishedBaseline } from "./seed";
 
 /*
  * Axe on every route, in light and dark, including the states people actually see:
@@ -50,6 +51,30 @@ const SCREENS: { name: string; visit: (page: Page) => Promise<void> }[] = [
       await p.getByRole("button", { name: "Start" }).click();
       for (let n = 0; n < 3; n++) await p.getByRole("button", { name: "I'm not sure" }).click();
       await expect(p.getByRole("heading", { name: "Time for a rest" })).toBeVisible();
+    },
+  },
+  { name: "where to start", visit: async (p) => { await seedFinishedBaseline(p); await p.goto("/subjects"); await expect(p.getByRole("button", { name: "Start Everyday routines and planning" })).toBeVisible(); } },
+  { name: "lesson start", visit: async (p) => { await seedFinishedBaseline(p); await p.goto("/learn/routines"); await expect(p.getByRole("button", { name: "Begin" })).toBeVisible(); } },
+  {
+    name: "lesson try with an example",
+    visit: async (p) => {
+      await seedFinishedBaseline(p);
+      await p.goto("/learn/routines");
+      await p.getByRole("button", { name: "Begin" }).click();
+      await p.getByRole("button", { name: "I'm ready to try" }).click();
+      for (let n = 0; n < 4; n++) await p.getByRole("button", { name: "I'm not sure" }).click();
+      await expect(p.getByText("Here's an example to help.")).toBeVisible();
+    },
+  },
+  {
+    name: "lesson stop point",
+    visit: async (p) => {
+      await seedFinishedBaseline(p);
+      await p.goto("/learn/routines");
+      await p.getByRole("button", { name: "Begin" }).click();
+      await p.getByRole("button", { name: "I'm ready to try" }).click();
+      for (let n = 0; n < 6; n++) await p.getByRole("button", { name: "I'm not sure" }).click();
+      await expect(p.getByText("Next time: What comes first.")).toBeVisible();
     },
   },
   { name: "today", visit: async (p) => { await p.goto("/today"); await expect(p.getByRole("button", { name: "I did it" })).toBeVisible(); } },

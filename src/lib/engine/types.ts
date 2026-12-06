@@ -83,3 +83,31 @@ export type Item = {
   modalities: ("audio" | "text" | "visual")[];
   sightFree: boolean;
 };
+
+/* ---------- The curriculum ---------- */
+
+/** One question in a lesson's Try part, with two other ways in for when it doesn't land. */
+export type TryItem = {
+  prompt: Said;
+  options: Said[];
+  fits: number[]; // internal only, never shown
+  smaller: Said; // a smaller first step toward the answer
+  example: Said; // a worked example of the same idea
+};
+
+/** A micro-lesson: Listen (or read), Try, Reflect. Reflect has no answer that fits better than another. */
+export type CourseLesson = {
+  id: string;
+  title: string;
+  skillId: string;
+  status: "sample" | "reviewed";
+  needs: string[]; // lessons that come before this one
+  listen: Said;
+  tries: TryItem[];
+  reflect: { prompt: Said; options: Said[] };
+};
+
+export type Unit = { id: string; name: string; lessons: CourseLesson[] };
+
+/** A subject, matched to a baseline domain by id. Units and lessons are in teaching order. */
+export type Subject = { id: string; name: string; status: "sample" | "reviewed"; units: Unit[] };
