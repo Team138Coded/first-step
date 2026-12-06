@@ -1,8 +1,6 @@
-import type { Metadata } from "next";
-import { OnboardingScreen } from "@/components/onboarding-screen";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = { title: "Welcome · First Step" };
-
+/** The old welcome now lives at /setup. */
 export default function OnboardingPage() {
-  return <OnboardingScreen />;
+  redirect("/setup");
 }

@@ -57,5 +57,5 @@ test("the last moment invites the visitor to try it", async ({ page }) => {
   const next = page.getByRole("button", { name: "Next", exact: true });
   while (await next.isVisible()) await next.click();
   await page.getByRole("button", { name: "Try it yourself" }).click();
-  await expect(page).toHaveURL(/\/onboarding$/);
+  await expect(page).toHaveURL(/\/setup$/);
 });

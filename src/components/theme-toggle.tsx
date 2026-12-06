@@ -59,7 +59,7 @@ export function ThemeToggle() {
         <ToggleGroup.Item
           key={option.value}
           value={option.value}
-          className="paper-cut min-h-12 px-4 text-small font-bold text-ink transition-colors duration-150 ease-out [--notch:6px] hover:bg-paper hover:text-on-paper data-[state=on]:bg-fold data-[state=on]:text-on-fold"
+          className="min-h-12 rounded-md px-4 text-small font-bold text-ink transition-colors duration-150 ease-out hover:bg-paper hover:text-on-paper data-[state=on]:bg-fold data-[state=on]:text-on-fold data-[state=on]:underline data-[state=on]:decoration-2 data-[state=on]:underline-offset-4"
         >
           {option.label}
         </ToggleGroup.Item>

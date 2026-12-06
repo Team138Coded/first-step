@@ -51,3 +51,33 @@ export function parseCommand(alternatives: readonly string[]): VoiceCommand | un
   }
   return undefined;
 }
+
+/** Anything a screen can do by voice: the phrases that mean it. */
+export type Spoken = { say: readonly string[] };
+
+/**
+ * The action a phrase names, for screens with their own choices (setup, the baseline).
+ * The longest phrase heard wins, so "not sure" beats "sure" and "sounds off" beats "sounds".
+ * Takes the first of the recogniser's guesses that names anything.
+ */
+export function findSpoken<T extends Spoken>(alternatives: readonly string[], actions: readonly T[]): T | undefined {
+  for (const heard of alternatives) {
+    const text = normalize(heard);
+    let best: { action: T; length: number } | undefined;
+    for (const action of actions) {
+      for (const phrase of action.say) {
+        const p = normalize(phrase);
+        if (p && says(text, p) && p.length > (best?.length ?? 0)) best = { action, length: p.length };
+      }
+    }
+    if (best) return best.action;
+  }
+  return undefined;
+}
+
+/** The ways to say an option's label: as written, and without a leading "a", "an" or "the". */
+export function optionPhrases(label: string): string[] {
+  const text = normalize(label);
+  const bare = text.replace(/^(a|an|the) /, "");
+  return bare === text ? [text] : [text, bare];
+}

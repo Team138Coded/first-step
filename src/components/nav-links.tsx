@@ -11,30 +11,30 @@ const LINKS = [
   { href: "/settings", label: "Settings" },
 ];
 
+/** Screens that are one thing at a time: the welcome and setup show no navigation. */
+const NO_NAV = ["/", "/setup"];
+
 /**
- * Paper tabs standing on the header's crank line. The current page's tab is filled
- * pulp white and rises flush with the line, with aria-current: not colour alone.
+ * The main links. The current page is underlined thickly and marked aria-current,
+ * not shown by colour alone. In focus mode only Settings stays, so there is always a way back.
  */
 export function NavLinks() {
   const path = usePathname();
-  // Onboarding is one thing at a time: no navigation until it's done.
-  if (path === "/onboarding") return null;
+  if (NO_NAV.includes(path)) return null;
   return (
     <nav aria-label="Main" className="max-w-full">
-      {/* One row of tabs, never wrapping; at large text sizes the row scrolls inside itself. */}
-      <ul className="flex flex-nowrap items-end gap-x-1 overflow-x-auto">
+      {/* One row, never wrapping; at large text sizes the row scrolls inside itself. */}
+      <ul className="flex flex-nowrap items-center gap-x-1 overflow-x-auto">
         {LINKS.map(({ href, label }) => {
           const here = path === href;
           return (
-            <li key={href} className="shrink-0">
+            <li key={href} className="shrink-0" data-chrome={href === "/settings" ? undefined : ""}>
               <Link
                 href={href}
                 aria-current={here ? "page" : undefined}
                 className={cn(
-                  "inline-flex min-h-12 items-center border-2 border-b-0 px-2.5 font-stencil sm:px-4 text-label font-bold uppercase transition-[padding] duration-150 ease-out",
-                  here
-                    ? "border-ink bg-paper pb-1 text-on-paper"
-                    : "mb-1 border-transparent text-fold-deep underline decoration-2 underline-offset-4 hover:border-ink-soft",
+                  "inline-flex min-h-12 items-center px-2.5 font-bold text-fold-deep underline-offset-8 sm:px-4",
+                  here ? "text-ink underline decoration-4" : "underline decoration-2 hover:decoration-4",
                 )}
               >
                 {label}

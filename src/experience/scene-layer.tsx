@@ -1,0 +1,47 @@
+"use client";
+
+import { AnimatePresence, motion } from "motion/react";
+import { useState } from "react";
+import { cn } from "@/lib/utils";
+import { SCENES, type SceneId } from "./scenes";
+import { useExperience } from "./use-experience";
+
+/*
+ * The experience layer: a full-bleed scene behind the page. Decoration only
+ * (aria-hidden, no pointer events): every word lives in the content layer. The scene's
+ * colour tone paints first and stays if the picture fails, so the page always looks
+ * finished. In Cinematic the still drifts slowly, standing in for the looping clip.
+ * As a backdrop (baseline, lessons) it is blurred and never moves.
+ */
+export function SceneLayer({ scene, backdrop = false }: { scene: SceneId; backdrop?: boolean }) {
+  const { experience, animate } = useExperience();
+  const drift = experience === "cinematic" && !backdrop;
+  return (
+    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-board">
+      <AnimatePresence initial={false}>
+        <motion.div
+          key={scene}
+          className="absolute inset-0"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: animate && !backdrop ? 0.8 : 0, ease: "easeInOut" }}
+          style={{ background: SCENES[scene].tone }}
+        >
+          <Poster scene={scene} className={cn(drift && "scene-drift", backdrop && "scale-110 blur-md")} />
+        </motion.div>
+      </AnimatePresence>
+      {/* A soft veil keeps the scene quiet behind the words. */}
+      <div className={cn("absolute inset-0", backdrop ? "bg-board/55" : "bg-board/20")} />
+    </div>
+  );
+}
+
+function Poster({ scene, className }: { scene: SceneId; className?: string }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return null; // the tone underneath is the fallback
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- a decorative still; next/image adds nothing for SVG placeholders
+    <img src={SCENES[scene].poster} alt="" onError={() => setFailed(true)} className={cn("size-full object-cover", className)} />
+  );
+}

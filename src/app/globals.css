@@ -165,3 +165,36 @@
     filter: drop-shadow(0 6px 10px var(--shadow-ink));
   }
 }
+
+/* Cinematic only: the still drifts slowly, standing in for the looping clip. */
+@keyframes scene-drift {
+  from {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.08) translate3d(-1%, -0.5%, 0);
+  }
+}
+
+@layer utilities {
+  .scene-drift {
+    animation: scene-drift 24s ease-in-out infinite alternate;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scene-drift {
+      animation: none;
+    }
+  }
+}
+
+/* Wider spacing: letters, words, and lines (WCAG 1.4.12 text spacing). */
+:root[data-spacing="wide"] body {
+  letter-spacing: 0.06em;
+  word-spacing: 0.16em;
+  line-height: 1.8;
+}
+
+/* Focus mode: everything but the task is hidden. Settings stays reachable. */
+:root[data-focus-mode="true"] [data-chrome] {
+  display: none;
+}

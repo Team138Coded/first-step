@@ -60,3 +60,26 @@ export type Idea = {
 export type Lesson = { ideas: Idea[] };
 
 export type Level = 1 | 2 | 3;
+
+/** Words for one thing, written to read and written to be heard. */
+export type Said = { text: string; spoken: string };
+
+/**
+ * One baseline question in the item bank. `fits` is internal only: it is never shown,
+ * and nothing is ever marked right or wrong. Every item must work by sound alone
+ * (`modalities` includes "audio", `sightFree` is true) and says whether a specialist
+ * has reviewed it.
+ */
+export type Item = {
+  id: string;
+  status: "sample" | "reviewed";
+  domain: string;
+  skillId: string;
+  difficulty: 1 | 2 | 3 | 4 | 5;
+  type: "choose";
+  prompt: Said;
+  options: Said[];
+  fits: number[];
+  modalities: ("audio" | "text" | "visual")[];
+  sightFree: boolean;
+};

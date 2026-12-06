@@ -8,7 +8,7 @@ import { useLearn } from "@/lib/store/learn";
 import { useSettings } from "@/lib/store/settings";
 import { cancelSpeech, speak } from "@/lib/voice/speak";
 import { cn } from "@/lib/utils";
-import { Pebble } from "./pebble";
+import { Button } from "./button";
 import { PIECE_TILT, Piece, pieceShape } from "./piece";
 
 const lower = (name: string) => name.charAt(0).toLowerCase() + name.slice(1);
@@ -88,9 +88,9 @@ export function PathScreen() {
               <div id={`${id}-detail`} hidden={!isOpen} className="mt-3 max-w-xs">
                 <p>{detailFor(stone)}</p>
                 {stone.ready && (
-                  <Pebble className="mt-3" onClick={() => learnAbout(stone)}>
+                  <Button className="mt-3" onClick={() => learnAbout(stone)}>
                     {stone.now ? "Start it" : `Learn about ${lower(stone.topic.name)}`}
-                  </Pebble>
+                  </Button>
                 )}
               </div>
             </li>

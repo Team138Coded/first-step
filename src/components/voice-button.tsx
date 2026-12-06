@@ -6,8 +6,7 @@ type VoiceButtonProps = Omit<ComponentProps<"button">, "children"> & {
 };
 
 /**
- * The talk button: a square paper piece. Listening shows three ways, not by colour
- * alone: the indigo fill, the visible word ("Talk" or "Listening"), and aria-pressed.
+ * The talk button. Listening shows three ways, not by colour alone: the filled square, the visible word ("Talk" or "Listening"), and aria-pressed.
  * The accessible name stays "Talk" so voice control and screen readers always find it.
  */
 export function VoiceButton({ listening = false, className, ...props }: VoiceButtonProps) {
@@ -17,12 +16,12 @@ export function VoiceButton({ listening = false, className, ...props }: VoiceBut
         type="button"
         aria-pressed={listening}
         aria-label="Talk"
-        className="group inline-flex size-16 paper-lift"
+        className="group inline-flex size-16"
         {...props}
       >
         <span
           className={cn(
-            "paper-cut flex size-full items-center justify-center border-2 border-ink transition-colors duration-150 ease-out",
+            "flex size-full items-center justify-center rounded-lg border-2 border-ink transition-colors duration-150 ease-out",
             listening ? "bg-fold text-on-fold" : "bg-sheet text-ink group-hover:bg-paper group-hover:text-on-paper",
           )}
         >
@@ -30,7 +29,7 @@ export function VoiceButton({ listening = false, className, ...props }: VoiceBut
         </span>
       </button>
       {/* A visible word for the state, so it never relies on colour or the icon alone. */}
-      <span aria-hidden className="font-stencil text-label uppercase">
+      <span aria-hidden className="font-bold">
         {listening ? "Listening" : "Talk"}
       </span>
     </div>

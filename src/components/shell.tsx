@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { DemoEntry } from "./demo-entry";
 import { NavLinks } from "./nav-links";
 
-/** Every page: a skip link, a header of paper tabs along one crank line, and one main landmark. */
+/** Every page: a skip link, a header with the main links, and one main landmark. */
 export function Shell({ children }: { children: ReactNode }) {
   return (
     <>
@@ -13,10 +13,10 @@ export function Shell({ children }: { children: ReactNode }) {
       >
         Skip to content
       </a>
-      <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b-2 border-ink/70 px-6 pt-4 sm:px-12">
+      <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b-2 border-ink/70 bg-sheet px-6 py-2 sm:px-12">
         <Link
           href="/"
-          className="paper-cut mb-2 inline-flex min-h-12 items-center bg-ink px-4 font-stencil text-label font-bold tracking-[0.12em] text-board uppercase"
+          className="inline-flex min-h-12 items-center text-body font-bold text-ink"
         >
           First Step
         </Link>

@@ -1,0 +1,67 @@
+[
+  {
+    "id": "sample-routines-1",
+    "status": "sample",
+    "domain": "routines",
+    "skillId": "routines-sequencing",
+    "difficulty": 1,
+    "type": "choose",
+    "prompt": { "text": "You want to make a hot drink. What do you do first?", "spoken": "You want to make a hot drink. What do you do first?" },
+    "options": [
+      { "text": "Boil the water", "spoken": "Boil the water" },
+      { "text": "Drink it", "spoken": "Drink it" }
+    ],
+    "fits": [0],
+    "modalities": ["audio", "text"],
+    "sightFree": true
+  },
+  {
+    "id": "sample-numbers-1",
+    "status": "sample",
+    "domain": "numbers",
+    "skillId": "numbers-counting",
+    "difficulty": 1,
+    "type": "choose",
+    "prompt": { "text": "You have five coins. You spend two. How many coins are left?", "spoken": "You have five coins. You spend two. How many coins are left?" },
+    "options": [
+      { "text": "Three", "spoken": "Three" },
+      { "text": "Seven", "spoken": "Seven" },
+      { "text": "Two", "spoken": "Two" }
+    ],
+    "fits": [0],
+    "modalities": ["audio", "text"],
+    "sightFree": true
+  },
+  {
+    "id": "sample-reading-1",
+    "status": "sample",
+    "domain": "reading",
+    "skillId": "reading-vocabulary",
+    "difficulty": 1,
+    "type": "choose",
+    "prompt": { "text": "Which word means the same as begin?", "spoken": "Which word means the same as begin?" },
+    "options": [
+      { "text": "Start", "spoken": "Start" },
+      { "text": "Finish", "spoken": "Finish" }
+    ],
+    "fits": [0],
+    "modalities": ["audio", "text"],
+    "sightFree": true
+  },
+  {
+    "id": "sample-communication-1",
+    "status": "sample",
+    "domain": "communication",
+    "skillId": "communication-asking",
+    "difficulty": 1,
+    "type": "choose",
+    "prompt": { "text": "You didn't hear what someone said. What could you say?", "spoken": "You didn't hear what someone said. What could you say?" },
+    "options": [
+      { "text": "Could you say that again?", "spoken": "Could you say that again?" },
+      { "text": "Goodbye", "spoken": "Goodbye" }
+    ],
+    "fits": [0],
+    "modalities": ["audio", "text"],
+    "sightFree": true
+  }
+]

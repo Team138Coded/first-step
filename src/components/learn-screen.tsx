@@ -21,7 +21,7 @@ import { useLessMotion, useSettings } from "@/lib/store/settings";
 import { normalize, parseCommand } from "@/lib/voice/commands";
 import { cancelSpeech, speak } from "@/lib/voice/speak";
 import { useCanListen, useVoiceLoop } from "@/lib/voice/use-voice";
-import { Pebble } from "./pebble";
+import { Button } from "./button";
 import { Piece, pieceShape } from "./piece";
 import { Stage } from "./stage";
 import { VoiceButton } from "./voice-button";
@@ -422,42 +422,42 @@ function Actions(p: ActionProps) {
       return (
         <>
           {warmup[stage.index].options.map((option, i) => (
-            <Pebble key={option} onClick={() => p.onWarmup(i)}>
+            <Button key={option} onClick={() => p.onWarmup(i)}>
               {option}
-            </Pebble>
+            </Button>
           ))}
-          <Pebble variant="quiet" onClick={() => p.onWarmup(undefined)}>
+          <Button variant="quiet" onClick={() => p.onWarmup(undefined)}>
             Skip these
-          </Pebble>
+          </Button>
         </>
       );
     case "intro":
       return (
         <>
-          <Pebble variant="primary" onClick={() => p.onStart(stage.plan)}>
+          <Button variant="primary" onClick={() => p.onStart(stage.plan)}>
             Start
-          </Pebble>
-          <Pebble variant="quiet" onClick={() => p.onOtherFormat(stage.plan)}>
+          </Button>
+          <Button variant="quiet" onClick={() => p.onOtherFormat(stage.plan)}>
             A different way to learn
-          </Pebble>
+          </Button>
         </>
       );
     case "idea":
       return (
         <>
-          <Pebble variant="primary" onClick={() => p.onTryOne(stage.run)}>
+          <Button variant="primary" onClick={() => p.onTryOne(stage.run)}>
             Want to try one?
-          </Pebble>
-          <Pebble onClick={p.onReadIt}>Read it to me</Pebble>
+          </Button>
+          <Button onClick={p.onReadIt}>Read it to me</Button>
           <div className="flex flex-wrap gap-x-8">
             {!stage.run.simpler && (
-              <Pebble variant="quiet" onClick={() => p.onAnotherWay(stage.run)}>
+              <Button variant="quiet" onClick={() => p.onAnotherWay(stage.run)}>
                 Another way
-              </Pebble>
+              </Button>
             )}
-            <Pebble variant="quiet" onClick={() => p.onSkip(stage.run)}>
+            <Button variant="quiet" onClick={() => p.onSkip(stage.run)}>
               Next idea
-            </Pebble>
+            </Button>
           </div>
         </>
       );
@@ -465,35 +465,35 @@ function Actions(p: ActionProps) {
       return (
         <>
           {stage.run.lesson.ideas[stage.run.index].check.options.map((option, i) => (
-            <Pebble key={option} onClick={() => p.onAnswer(stage.run, i)}>
+            <Button key={option} onClick={() => p.onAnswer(stage.run, i)}>
               {option}
-            </Pebble>
+            </Button>
           ))}
-          <Pebble variant="quiet" onClick={() => p.onSkip(stage.run)}>
+          <Button variant="quiet" onClick={() => p.onSkip(stage.run)}>
             Skip this one
-          </Pebble>
+          </Button>
         </>
       );
     case "reply":
       return (
-        <Pebble variant="primary" onClick={() => p.onNext(stage.run, stage.fits)}>
+        <Button variant="primary" onClick={() => p.onNext(stage.run, stage.fits)}>
           {stage.run.index + 1 < stage.run.lesson.ideas.length ? "Next idea" : "Finish"}
-        </Pebble>
+        </Button>
       );
     case "end":
       return stage.door ? (
         <>
-          <Pebble variant="primary" onClick={() => p.onNextLesson(stage.door!.topic.id)}>
+          <Button variant="primary" onClick={() => p.onNextLesson(stage.door!.topic.id)}>
             Yes, show me
-          </Pebble>
-          <Pebble variant="quiet" onClick={() => p.onNextLesson()}>
+          </Button>
+          <Button variant="quiet" onClick={() => p.onNextLesson()}>
             Something else
-          </Pebble>
+          </Button>
         </>
       ) : (
-        <Pebble variant="primary" onClick={() => p.onNextLesson()}>
+        <Button variant="primary" onClick={() => p.onNextLesson()}>
           Another lesson
-        </Pebble>
+        </Button>
       );
     case "loading":
     case "allKnown":

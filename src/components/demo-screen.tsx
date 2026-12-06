@@ -7,7 +7,7 @@ import { tasks, topics } from "@/data";
 import { demoFrames } from "@/lib/engine/demo";
 import { pathStones, type PathStone } from "@/lib/engine/path";
 import { useLessMotion } from "@/lib/store/settings";
-import { Pebble } from "./pebble";
+import { Button } from "./button";
 import { Stage } from "./stage";
 import { Piece, pieceShape } from "./piece";
 
@@ -70,24 +70,24 @@ export function DemoScreen() {
 
       <div className="mt-6 flex flex-col items-start gap-4">
         {last ? (
-          <Pebble variant="primary" onClick={() => router.push("/onboarding")}>
+          <Button variant="primary" onClick={() => router.push("/setup")}>
             Try it yourself
-          </Pebble>
+          </Button>
         ) : (
-          <Pebble variant="primary" onClick={() => setIndex(index + 1)}>
+          <Button variant="primary" onClick={() => setIndex(index + 1)}>
             Next
-          </Pebble>
+          </Button>
         )}
         <div className="flex flex-wrap gap-x-8">
           {index > 0 && (
-            <Pebble variant="quiet" onClick={() => setIndex(index - 1)}>
+            <Button variant="quiet" onClick={() => setIndex(index - 1)}>
               Back
-            </Pebble>
+            </Button>
           )}
           {index > 0 && (
-            <Pebble variant="quiet" onClick={() => setIndex(0)}>
+            <Button variant="quiet" onClick={() => setIndex(0)}>
               Start over
-            </Pebble>
+            </Button>
           )}
         </div>
       </div>

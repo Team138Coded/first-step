@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { findCycle } from "@/lib/engine/graph";
-import { tasks, topics } from "@/data";
+import { baselineItems, tasks, topics } from "@/data";
 
 const FORMATS = ["story", "listen", "picture", "game"];
 
@@ -66,5 +66,28 @@ describe("topics", () => {
       expect(t.formats.length).toBeGreaterThan(0);
       for (const f of t.formats) expect(FORMATS).toContain(f);
     }
+  });
+});
+
+describe.each(baselineItems)("baseline item $id", (item) => {
+  it("works by sound alone and is reviewed for sight", () => {
+    expect(item.modalities).toContain("audio");
+    expect(item.sightFree).toBe(true);
+    expect(item.prompt.spoken.trim()).not.toBe("");
+    for (const o of item.options) expect(o.spoken.trim()).not.toBe("");
+  });
+
+  it("says plainly whether it has been reviewed", () => {
+    expect(["sample", "reviewed"]).toContain(item.status);
+  });
+
+  it("has two or three options and fits that point at one of them", () => {
+    expect(item.options.length).toBeGreaterThanOrEqual(2);
+    expect(item.options.length).toBeLessThanOrEqual(3);
+    for (const i of item.fits) expect(i).toBeLessThan(item.options.length);
+  });
+
+  it("has a unique id", () => {
+    expect(baselineItems.filter((x) => x.id === item.id)).toHaveLength(1);
   });
 });

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Pebble } from "@/components/pebble";
+import { Button } from "@/components/button";
 import { PIECE_TILT, Piece, pieceShape } from "@/components/piece";
 import { VoiceButton } from "@/components/voice-button";
 import { cn } from "@/lib/utils";
@@ -67,8 +67,8 @@ function Pool({ scheme, name, className }: (typeof MODES)[number]) {
         </Piece>
         <div className="mt-8 flex flex-wrap items-end justify-between gap-6">
           <div className="flex flex-col items-start gap-4">
-            <Pebble variant="primary">I did it</Pebble>
-            <Pebble>Make it smaller</Pebble>
+            <Button variant="primary">I did it</Button>
+            <Button>Make it smaller</Button>
           </div>
           <VoiceButton />
         </div>
@@ -77,9 +77,9 @@ function Pool({ scheme, name, className }: (typeof MODES)[number]) {
       <Part id={id("controls")} pool={id("mode")} title="Focus and listening">
         <dl className="grid grid-cols-1 gap-8">
           <Specimen term="Focus ring: 3px indigo, 3px away">
-            <Pebble tabIndex={-1} className="outline-[3px] outline-offset-[3px] outline-fold">
+            <Button tabIndex={-1} className="outline-[3px] outline-offset-[3px] outline-fold">
               Not now
-            </Pebble>
+            </Button>
           </Specimen>
           <Specimen term="Voice button, resting and listening">
             <div className="flex flex-wrap items-center gap-10">

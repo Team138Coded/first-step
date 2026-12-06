@@ -10,7 +10,7 @@ import { chime } from "@/lib/voice/chime";
 import { parseCommand } from "@/lib/voice/commands";
 import { cancelSpeech, speak } from "@/lib/voice/speak";
 import { useCanListen, useVoiceLoop } from "@/lib/voice/use-voice";
-import { Pebble } from "./pebble";
+import { Button } from "./button";
 import { Piece, pieceShape } from "./piece";
 import { Stage, type StageMove } from "./stage";
 import { VoiceButton } from "./voice-button";
@@ -90,7 +90,7 @@ export function TodayScreen() {
     const next = dispatch(action);
     if (!next) return;
     const nextView = view(next, tasks);
-    if (action === "done" && v?.kind === "step" && settings.chime) chime();
+    if (action === "done" && v?.kind === "step" && settings.chime) chime(settings.volume);
     tell(announce(action, nextView));
     if (nextView.kind !== v?.kind) focusPending.current = true;
   }
@@ -170,24 +170,24 @@ export function TodayScreen() {
             <div className="flex flex-wrap items-center gap-x-8 gap-y-2 sm:gap-y-3">
               {v.kind === "step" && (
                 <>
-                  <Pebble ref={primaryRef} variant="primary" onClick={() => answer("done")}>
+                  <Button ref={primaryRef} variant="primary" onClick={() => answer("done")}>
                     I did it
-                  </Pebble>
-                  <Pebble onClick={() => answer("smaller")}>Make it smaller</Pebble>
+                  </Button>
+                  <Button onClick={() => answer("smaller")}>Make it smaller</Button>
                   <div className="flex flex-wrap gap-x-8">
-                    <Pebble variant="quiet" onClick={() => answer("again")}>
+                    <Button variant="quiet" onClick={() => answer("again")}>
                       Say it again
-                    </Pebble>
-                    <Pebble variant="quiet" onClick={() => answer("notNow")}>
+                    </Button>
+                    <Button variant="quiet" onClick={() => answer("notNow")}>
                       Not now
-                    </Pebble>
+                    </Button>
                   </div>
                 </>
               )}
               {(v.kind === "finished" || v.kind === "rest") && (
-                <Pebble ref={primaryRef} variant="primary" onClick={() => answer("start")}>
+                <Button ref={primaryRef} variant="primary" onClick={() => answer("start")}>
                   Find a next step
-                </Pebble>
+                </Button>
               )}
             </div>
             {canTalk && <VoiceButton className="ml-auto" listening={voice.listening} onClick={toggleTalk} />}

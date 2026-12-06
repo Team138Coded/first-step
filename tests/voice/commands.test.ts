@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { matchCommand, normalize, parseCommand } from "@/lib/voice/commands";
+import { findSpoken, matchCommand, normalize, optionPhrases, parseCommand } from "@/lib/voice/commands";
 
 describe("matchCommand", () => {
   it.each([
@@ -71,5 +71,34 @@ describe("parseCommand", () => {
 describe("normalize", () => {
   it("lowercases, drops punctuation, and collapses spaces", () => {
     expect(normalize("  Say IT,   again!! ")).toBe("say it again");
+  });
+});
+
+describe("findSpoken", () => {
+  const actions = [
+    { id: "sure", say: ["sure", "yes"] },
+    { id: "notSure", say: ["not sure", "i'm not sure"] },
+    { id: "next", say: ["next", "carry on"] },
+  ];
+
+  it("takes the longest phrase heard", () => {
+    expect(findSpoken(["I'm not sure"], actions)?.id).toBe("notSure");
+    expect(findSpoken(["sure thing"], actions)?.id).toBe("sure");
+  });
+
+  it("matches whole words only", () => {
+    expect(findSpoken(["nextdoor"], actions)).toBeUndefined();
+  });
+
+  it("tries the recogniser's guesses in order", () => {
+    expect(findSpoken(["mumble", "carry on please"], actions)?.id).toBe("next");
+    expect(findSpoken(["mumble"], actions)).toBeUndefined();
+  });
+});
+
+describe("optionPhrases", () => {
+  it("accepts the label with or without its article", () => {
+    expect(optionPhrases("A fish")).toEqual(["a fish", "fish"]);
+    expect(optionPhrases("Start")).toEqual(["start"]);
   });
 });

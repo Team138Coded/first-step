@@ -1,25 +1,39 @@
 "use client";
 
-import { useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useSyncExternalStore } from "react";
 import type { Window } from "@/lib/engine/checkins";
 import { EVEN_WEIGHTS } from "@/lib/engine/ease";
 import type { EaseWeights, Format } from "@/lib/engine/types";
 import { isFormat } from "@/lib/lesson";
-import { DEFAULT_RATE, clampRate } from "@/lib/voice/speak";
+import { DEFAULT_RATE, clampRate, configureSpeech } from "@/lib/voice/speak";
 import { SETTINGS_KEY } from "@/lib/boot-script";
 import { persisted } from "./persisted";
 
 export type TextSize = "usual" | "large" | "larger";
 export type Contrast = "usual" | "more";
 export type MotionSetting = "auto" | "less";
+export type Experience = "cinematic" | "calm" | "step";
+export type InputWay = "touch" | "voice" | "keyboard" | "switch";
+export type Volume = "quiet" | "medium" | "louder";
+export type Spacing = "usual" | "wide";
+
+export const INPUT_WAYS: readonly InputWay[] = ["touch", "voice", "keyboard", "switch"];
 export type CheckinPlan = { caregiver: Window; routine: Window; gap: number; max: number };
 
 export type Settings = {
   name: string;
   speak: boolean; // read each new step aloud
   rate: number; // voice speed, 0.6 to 1.4
-  chime: boolean; // soft two-note chime when a step is done
+  pitch: number; // voice pitch, 0.6 to 1.4
+  voice: string; // a speechSynthesis voiceURI, or "" for the device's default
+  chime: boolean; // soft sounds: the two-note chime. Off until the person turns it on.
+  volume: Volume; // how loud the soft sounds are
+  haptics: boolean; // a short buzz where the device supports it
+  screenReader: boolean; // the person said they use a screen reader: First Step stays quiet and lets it talk
+  inputs: InputWay[]; // how the person likes to use the app; every way always works
+  experience: Experience; // how the story scenes behave: moving, still, or step by step
+  spacing: Spacing; // extra space between letters, words, and lines
+  focusMode: boolean; // hide everything but the task
   textSize: TextSize;
   contrast: Contrast;
   motion: MotionSetting; // auto follows the device; less always uses the gentle crossfade
@@ -34,7 +48,16 @@ export const DEFAULT_SETTINGS: Settings = {
   name: "",
   speak: true,
   rate: DEFAULT_RATE,
-  chime: true,
+  pitch: 1,
+  voice: "",
+  chime: false,
+  volume: "medium",
+  haptics: false,
+  screenReader: false,
+  inputs: [],
+  experience: "calm",
+  spacing: "usual",
+  focusMode: false,
   textSize: "usual",
   contrast: "usual",
   motion: "auto",
@@ -66,7 +89,16 @@ function read(saved: unknown): Settings {
     name: typeof s.name === "string" ? s.name.slice(0, 40) : d.name,
     speak: typeof s.speak === "boolean" ? s.speak : d.speak,
     rate: typeof s.rate === "number" ? clampRate(s.rate) : d.rate,
+    pitch: inRange(s.pitch, 0.6, 1.4, d.pitch),
+    voice: typeof s.voice === "string" ? s.voice.slice(0, 200) : d.voice,
     chime: typeof s.chime === "boolean" ? s.chime : d.chime,
+    volume: oneOf(s.volume, ["quiet", "medium", "louder"] as const, d.volume),
+    haptics: typeof s.haptics === "boolean" ? s.haptics : d.haptics,
+    screenReader: typeof s.screenReader === "boolean" ? s.screenReader : d.screenReader,
+    inputs: Array.isArray(s.inputs) ? INPUT_WAYS.filter((w) => (s.inputs as unknown[]).includes(w)) : d.inputs,
+    experience: oneOf(s.experience, ["cinematic", "calm", "step"] as const, d.experience),
+    spacing: oneOf(s.spacing, ["usual", "wide"] as const, d.spacing),
+    focusMode: typeof s.focusMode === "boolean" ? s.focusMode : d.focusMode,
     textSize: oneOf(s.textSize, ["usual", "large", "larger"] as const, d.textSize),
     contrast: oneOf(s.contrast, ["usual", "more"] as const, d.contrast),
     motion: oneOf(s.motion, ["auto", "less"] as const, d.motion),
@@ -108,14 +140,24 @@ export function useSettings(): [Settings, (change: Partial<Settings>) => void] {
   return [settings, update];
 }
 
-/** Gentle motion when the device asks for it or the person chose it in settings. */
+const REDUCE = "(prefers-reduced-motion: reduce)";
+const watchReduce = (notify: () => void) => {
+  const media = matchMedia(REDUCE);
+  media.addEventListener("change", notify);
+  return () => media.removeEventListener("change", notify);
+};
+
+/** Gentle motion when the device asks for it or the person chose it in settings. Follows the device live. */
 export function useLessMotion(): boolean {
-  const device = useReducedMotion() ?? false;
+  const device = useSyncExternalStore(watchReduce, () => matchMedia(REDUCE).matches, () => false);
   const [settings] = useSettings();
   return device || settings.motion === "less";
 }
 
-/** Text size, contrast, and motion live on <html> so the whole app follows them. */
+/**
+ * Text size, contrast, motion, spacing, and focus mode live on <html> so the whole app
+ * follows them. The chosen voice and pitch become the speech defaults for every line.
+ */
 export function SettingsEffects() {
   const [settings] = useSettings();
   useEffect(() => {
@@ -123,7 +165,10 @@ export function SettingsEffects() {
     root.textSize = settings.textSize;
     root.contrast = settings.contrast;
     root.motion = settings.motion;
-  }, [settings.textSize, settings.contrast, settings.motion]);
+    root.spacing = settings.spacing;
+    root.focusMode = String(settings.focusMode);
+  }, [settings.textSize, settings.contrast, settings.motion, settings.spacing, settings.focusMode]);
+  useEffect(() => configureSpeech({ voice: settings.voice, pitch: settings.pitch }), [settings.voice, settings.pitch]);
   return null;
 }
 

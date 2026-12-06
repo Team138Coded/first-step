@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const ROUTES = ["/onboarding", "/today", "/learn", "/path", "/settings", "/caregiver", "/demo", "/design"];
+const ROUTES = ["/", "/setup", "/baseline", "/today", "/learn", "/path", "/settings", "/caregiver", "/demo", "/design"];
 
 async function ready(page: Page) {
   await expect(page.locator("html")).toHaveAttribute("data-text-size", /.+/);

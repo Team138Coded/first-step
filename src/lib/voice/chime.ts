@@ -6,7 +6,10 @@
 
 let context: AudioContext | undefined;
 
-export function chime(): void {
+/** Peak loudness for each volume word. Medium is the original chime. */
+const PEAK = { quiet: 0.06, medium: 0.12, louder: 0.22 } as const;
+
+export function chime(volume: keyof typeof PEAK = "medium"): void {
   try {
     context ??= new AudioContext();
     void context.resume();
@@ -14,18 +17,27 @@ export function chime(): void {
     return; // no Web Audio: the chime is optional, so stay silent
   }
   const now = context.currentTime;
-  note(context, 392, now, 0.22);
-  note(context, 523.25, now + 0.16, 0.36);
+  note(context, 392, now, 0.22, PEAK[volume]);
+  note(context, 523.25, now + 0.16, 0.36, PEAK[volume]);
 }
 
-function note(ctx: AudioContext, frequency: number, start: number, length: number) {
+/** A short buzz on devices that can (many phones; not iPhone Safari). Silent elsewhere. */
+export function buzz(): void {
+  try {
+    navigator.vibrate?.(20);
+  } catch {
+    // no vibration: haptics are optional
+  }
+}
+
+function note(ctx: AudioContext, frequency: number, start: number, length: number, peak: number) {
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
   osc.type = "sine";
   osc.frequency.value = frequency;
   // A gentle 15ms swell, then a long fade: soft enough not to startle.
   gain.gain.setValueAtTime(0, start);
-  gain.gain.linearRampToValueAtTime(0.12, start + 0.015);
+  gain.gain.linearRampToValueAtTime(peak, start + 0.015);
   gain.gain.exponentialRampToValueAtTime(0.0001, start + length);
   osc.connect(gain).connect(ctx.destination);
   osc.start(start);

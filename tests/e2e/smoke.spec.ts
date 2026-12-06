@@ -8,10 +8,10 @@ async function answer(page: Page, name: string) {
   await page.waitForTimeout(450);
 }
 
-test("home opens onboarding on a first visit", async ({ page }) => {
+test("home opens the door on a first visit", async ({ page }) => {
   await page.goto("/");
-  await expect(page).toHaveURL(/\/onboarding$/);
-  await expect(page.getByRole("heading", { name: "Welcome to First Step" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "First step." })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Come in" })).toBeVisible();
 });
 
 test("a full pass through Make breakfast, making one step smaller", async ({ page }) => {

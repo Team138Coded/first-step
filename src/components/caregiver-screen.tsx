@@ -7,7 +7,7 @@ import { learnSentences, todaySentences } from "@/lib/engine/summary";
 import { useLearn } from "@/lib/store/learn";
 import { hashPin, useSettings, type CheckinPlan } from "@/lib/store/settings";
 import { localDay, useTodaySnapshot } from "@/lib/store/today";
-import { Pebble } from "./pebble";
+import { Button } from "./button";
 import { SettingsForm } from "./settings-form";
 
 const PIN = /^\d{4,8}$/;
@@ -50,9 +50,9 @@ function SetPin({ onSet }: { onSet: () => void }) {
       <PinField id="again" label="Same PIN again" />
       <Problem text={problem} />
       <div>
-        <Pebble type="submit" variant="primary">
+        <Button type="submit" variant="primary">
           Save PIN
-        </Pebble>
+        </Button>
       </div>
     </form>
   );
@@ -75,9 +75,9 @@ function Unlock({ onOpen }: { onOpen: () => void }) {
       <PinField id="pin" label="PIN" />
       <Problem text={problem} />
       <div>
-        <Pebble type="submit" variant="primary">
+        <Button type="submit" variant="primary">
           Open
-        </Pebble>
+        </Button>
       </div>
       <p className="max-w-prose text-small text-ink-soft">Forgot the PIN? Clearing this browser&apos;s data for First Step resets it, along with everything else.</p>
     </form>
@@ -149,7 +149,7 @@ function Overview({ onLock }: { onLock: () => void }) {
       </section>
 
       <div>
-        <Pebble onClick={onLock}>Lock this view</Pebble>
+        <Button onClick={onLock}>Lock this view</Button>
       </div>
     </div>
   );

@@ -2,34 +2,9 @@ import { expect, test, type Page } from "@playwright/test";
 
 const html = (page: Page) => page.locator("html");
 
-test("onboarding: name, voice speed, text size, then one example step", async ({ page }) => {
-  await page.goto("/");
-  await expect(page).toHaveURL(/\/onboarding$/);
-  await expect(html(page)).toHaveAttribute("data-text-size", "usual");
-  await page.getByRole("button", { name: "Let's start" }).click();
-
-  await expect(page.getByRole("heading", { name: "What should First Step call you?" })).toBeFocused();
-  await page.getByLabel(/Your name/).fill("Sam");
-  await page.getByRole("button", { name: "Next" }).click();
-
-  await expect(page.getByRole("heading", { name: "How fast should First Step talk?" })).toBeVisible();
-  await expect(page.getByText("Voice speed: Usual")).toBeVisible();
-  await page.getByRole("button", { name: "Next" }).click();
-
-  await page.getByRole("radio", { name: "Large", exact: true }).click();
-  await expect(html(page)).toHaveAttribute("data-text-size", "large");
-  await page.getByRole("button", { name: "Next" }).click();
-
-  await expect(page.getByText("Open the fridge", { exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "I'm ready" }).click();
-
-  await expect(page).toHaveURL(/\/today$/);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(", Sam");
-
-  // From now on, home goes straight to Today, and the text size is applied before paint.
-  await page.goto("/");
-  await expect(page).toHaveURL(/\/today$/);
-  await expect(html(page)).toHaveAttribute("data-text-size", "large");
+test("the old welcome address opens setup", async ({ page }) => {
+  await page.goto("/onboarding");
+  await expect(page).toHaveURL(/\/setup$/);
 });
 
 test("settings change how the whole app looks and teaches", async ({ page }) => {

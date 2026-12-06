@@ -1,0 +1,221 @@
+import { expect, test, type Page } from "@playwright/test";
+import { fakeVoice, said, say } from "./fake-voice";
+
+/*
+ * The new front of the app: the door, setup, and the baseline shell. Each path is
+ * walked with one kind of input only. The questions are samples.
+ */
+
+const html = (page: Page) => page.locator("html");
+const saved = (page: Page, key: string) => page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? "null"), key);
+
+/** Tab until the named control has focus, then press a key. Fails if it never gets there. */
+async function activate(page: Page, name: string, key = "Enter") {
+  for (let i = 0; i < 40; i++) {
+    const focused = await page.evaluate(() => {
+      const el = document.activeElement as HTMLInputElement | null;
+      return el ? (el.getAttribute("aria-label") ?? el.labels?.[0]?.textContent?.trim() ?? el.textContent?.trim() ?? "") : "";
+    });
+    if (focused === name) {
+      await page.keyboard.press(key);
+      await page.waitForTimeout(250);
+      return;
+    }
+    await page.keyboard.press("Tab");
+  }
+  throw new Error(`Never reached "${name}" with Tab`);
+}
+
+/** Settings and a finished setup, as the app saves them. */
+async function setUp(page: Page, settings: Record<string, unknown> = {}) {
+  await page.addInitScript((s) => {
+    localStorage.setItem("first-step-settings", JSON.stringify({ onboarded: true, ...s }));
+  }, settings);
+}
+
+test("keyboard only: the door, setup, and the whole baseline shell", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "First step." })).toBeVisible();
+  await activate(page, "Come in");
+
+  await expect(page).toHaveURL(/\/setup$/);
+  await expect(page.getByRole("heading", { name: "Do you use a screen reader?" })).toBeVisible();
+  await activate(page, "No");
+
+  await expect(page.getByRole("heading", { name: "How do you like to use First Step?" })).toBeFocused();
+  await activate(page, "Keyboard", "Space");
+  await activate(page, "Next");
+
+  await expect(page.getByRole("heading", { name: "How should First Step sound?" })).toBeFocused();
+  await activate(page, "Next");
+
+  await expect(page.getByRole("heading", { name: "Moving scenes or still ones?" })).toBeFocused();
+  await activate(page, "Next");
+  await expect(page.getByRole("heading", { name: "Soft sounds" })).toBeFocused();
+  await activate(page, "Next");
+
+  await expect(page.getByRole("heading", { name: "Make reading easy" })).toBeFocused();
+  // A radio group is one tab stop; arrows move inside it, as in any radio group.
+  for (let i = 0; i < 40 && !(await page.evaluate(() => !!document.activeElement?.closest('[aria-label="Text size"]'))); i++) {
+    await page.keyboard.press("Tab");
+  }
+  await page.keyboard.press("ArrowRight");
+  await page.waitForTimeout(100); // a person's pace: the group moves its tab stop between presses
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("radio", { name: "Larger", exact: true })).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(html(page)).toHaveAttribute("data-text-size", "larger");
+  await activate(page, "Next");
+
+  await expect(page.getByRole("heading", { name: "Hide everything but the task?" })).toBeFocused();
+  await activate(page, "No, show everything");
+  await expect(page.getByRole("heading", { name: "You're all set" })).toBeFocused();
+  await activate(page, "Carry on");
+
+  // Saved as chosen; sound stays off until turned on.
+  await expect(page).toHaveURL(/\/baseline$/);
+  const settings = await saved(page, "first-step-settings");
+  expect(settings).toMatchObject({ onboarded: true, inputs: ["keyboard"], textSize: "larger", chime: false, focusMode: false });
+
+  // The hallway intro says plainly why, then starts.
+  await expect(page.getByText("Nothing here is a test you can fail.")).toBeVisible();
+  await activate(page, "Start");
+
+  // Three questions, then a rest. Every question says it is a sample.
+  for (let i = 0; i < 3; i++) {
+    await expect(page.getByText("Sample question")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
+    await expect(page.getByRole("button", { name: "I need a break" })).toBeVisible();
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Enter");
+    await page.waitForTimeout(250);
+  }
+  await expect(page.getByRole("heading", { name: "Time for a rest" })).toBeFocused();
+  await activate(page, "Carry on");
+
+  // A break keeps the place, and so does leaving and coming back.
+  await activate(page, "I need a break");
+  await expect(page.getByRole("heading", { name: "Take your time" })).toBeFocused();
+  await activate(page, "Carry on");
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Take your time" })).toBeVisible();
+  await activate(page, "Carry on");
+  await activate(page, "I'm not sure");
+  await expect(page.getByRole("heading", { name: "That's all the questions for now" })).toBeFocused();
+
+  const baseline = await saved(page, "first-step-baseline");
+  expect(baseline.answers).toHaveLength(4);
+  expect(baseline.answers.at(-1).choice).toBe("notSure");
+
+  // Nothing on screen marks an answer right or wrong.
+  await expect(page.locator("main")).not.toContainText(/correct|wrong|score|%/i);
+
+  // Home now goes straight on to Today.
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/today$/);
+});
+
+test("voice only: the door, setup, and the baseline shell", async ({ page }) => {
+  await page.addInitScript(fakeVoice);
+  await page.goto("/");
+
+  // The one tap a browser requires before it will open the microphone.
+  await page.getByRole("button", { name: "Talk" }).click();
+  await expect.poll(() => said(page)).toContainEqual(expect.stringMatching(/^First step\./));
+  await say(page, "come in");
+  await expect(page).toHaveURL(/\/setup$/);
+
+  // Listening carries on to the next screen with no new tap.
+  await expect(page.getByRole("button", { name: "Talk" })).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(() => said(page)).toContain("Do you use a screen reader? Say yes or no.");
+  await say(page, "no");
+  await expect(page.getByRole("heading", { name: "How do you like to use First Step?" })).toBeVisible();
+  await say(page, "voice");
+  await expect.poll(() => said(page)).toContain("Voice, chosen.");
+  await say(page, "next");
+  await say(page, "slower");
+  await expect(page.getByText("Speed: Gentle", { exact: true })).toBeVisible();
+  await say(page, "next");
+  await say(page, "step by step");
+  await say(page, "next");
+  await say(page, "next");
+  await say(page, "larger text");
+  await expect(html(page)).toHaveAttribute("data-text-size", "large");
+  await say(page, "banana");
+  await expect.poll(() => said(page)).toContain("Try saying next or back. Or say again to hear the question.");
+  await say(page, "next");
+  await say(page, "no");
+  await say(page, "carry on");
+  await expect(page).toHaveURL(/\/baseline$/);
+
+  // Step by step was chosen: the intro is one beat at a time, moved by voice.
+  await expect(page.getByRole("heading", { name: "Getting to know you" })).toBeVisible();
+  await say(page, "next");
+  await expect(page.getByRole("heading", { name: "How it works" })).toBeFocused();
+  await say(page, "start");
+
+  await expect.poll(() => said(page)).toContainEqual(expect.stringMatching(/^You want to make a hot drink\./));
+  await say(page, "boil the water");
+  await say(page, "I'm not sure");
+  await say(page, "start");
+  await expect(page.getByRole("heading", { name: "Time for a rest" })).toBeVisible();
+  await say(page, "carry on");
+  await say(page, "I need a break");
+  await expect(page.getByRole("heading", { name: "Take your time" })).toBeVisible();
+  await say(page, "carry on");
+  // An answer that contains a repeat phrase is still the answer.
+  await say(page, "could you say that again");
+  await expect(page.getByRole("heading", { name: "That's all the questions for now" })).toBeVisible();
+
+  const baseline = await saved(page, "first-step-baseline");
+  expect(baseline.answers.map((a: { choice: unknown }) => a.choice)).toEqual([0, "notSure", 0, 0]);
+});
+
+test.describe("scene modes", () => {
+  test("Calm stacks the beats; Step shows one at a time with Next and Back", async ({ page }) => {
+    await setUp(page, { experience: "calm" });
+    await page.goto("/baseline");
+    await expect(page.getByRole("heading", { name: "Getting to know you", level: 1 })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "How it works", level: 2 })).toBeVisible();
+    await expect(page.locator(".scene-drift")).toHaveCount(0);
+
+    await page.getByRole("radio", { name: "Step by step" }).click();
+    await expect(page.getByRole("heading", { name: "How it works" })).toHaveCount(0);
+    await page.getByRole("button", { name: "Next" }).click();
+    await expect(page.getByRole("heading", { name: "How it works", level: 1 })).toBeFocused();
+    await page.getByRole("button", { name: "Back" }).click();
+    await expect(page.getByRole("heading", { name: "Getting to know you", level: 1 })).toBeFocused();
+  });
+
+  test("Cinematic drifts; less motion keeps it still and says so", async ({ page }) => {
+    await setUp(page, { experience: "cinematic" });
+    await page.goto("/baseline");
+    await expect(page.locator(".scene-drift")).toHaveCount(1);
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(page.locator(".scene-drift")).toHaveCount(0);
+    await expect(page.getByText("Less motion is on, so scenes stay still.")).toBeVisible();
+  });
+
+  test("the scene layer is hidden from screen readers, and a failed picture leaves a finished page", async ({ page }) => {
+    await page.route("**/scenes/**", (route) => route.abort());
+    await page.goto("/");
+    await expect(page.getByRole("heading", { name: "First step." })).toBeVisible();
+    const layer = page.locator("main [aria-hidden].fixed");
+    await expect(layer).toHaveCount(1);
+    await expect(layer.locator("img")).toHaveCount(0);
+    expect(await layer.locator("div").first().evaluate((el) => getComputedStyle(el).backgroundImage)).toContain("gradient");
+    // The scene is described in words, in the content layer.
+    await page.getByText("Describe this scene").click();
+    await expect(page.getByText(/placeholder picture for now/)).toBeVisible();
+  });
+});
+
+test("focus mode hides the menu but keeps Settings", async ({ page }) => {
+  await setUp(page, { focusMode: true });
+  await page.goto("/baseline");
+  await expect(html(page)).toHaveAttribute("data-focus-mode", "true");
+  await expect(page.getByRole("link", { name: "Settings" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Today" })).toBeHidden();
+  await expect(page.getByRole("radio", { name: "Still" })).toBeHidden();
+});

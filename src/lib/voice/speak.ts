@@ -10,6 +10,19 @@ export const MAX_RATE = 1.4;
 
 type Item = { text: string; rate: number; done: () => void };
 
+/** The person's chosen voice (a voiceURI, "" for the device default) and pitch, used for every line. */
+const chosen = { voice: "", pitch: 1 };
+
+export function configureSpeech({ voice, pitch }: { voice: string; pitch: number }): void {
+  chosen.voice = voice;
+  chosen.pitch = Number.isFinite(pitch) ? Math.min(MAX_RATE, Math.max(MIN_RATE, pitch)) : 1;
+}
+
+/** The voices this device offers. Often empty until the browser fires "voiceschanged". */
+export function listVoices(): SpeechSynthesisVoice[] {
+  return canSpeak() ? (window.speechSynthesis.getVoices?.() ?? []) : [];
+}
+
 const queue: Item[] = [];
 const idleWaiters: (() => void)[] = [];
 const startListeners = new Set<() => void>();
@@ -70,7 +83,11 @@ function next() {
 
   const utterance = new SpeechSynthesisUtterance(item.text);
   utterance.rate = item.rate;
-  utterance.lang = "en";
+  utterance.pitch = chosen.pitch;
+  const voice = chosen.voice ? listVoices().find((v) => v.voiceURI === chosen.voice) : undefined;
+  // A chosen voice that this device no longer has falls back to the default, quietly.
+  if (voice) utterance.voice = voice;
+  utterance.lang = voice?.lang ?? "en";
 
   let settled = false;
   const settle = (advance: boolean) => {

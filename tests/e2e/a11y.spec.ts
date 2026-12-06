@@ -21,14 +21,35 @@ async function ready(page: Page) {
 }
 
 const SCREENS: { name: string; visit: (page: Page) => Promise<void> }[] = [
-  { name: "onboarding", visit: async (p) => { await p.goto("/onboarding"); await ready(p); } },
-  {
-    name: "onboarding example step",
-    visit: async (p) => {
-      await p.goto("/onboarding");
+  { name: "door", visit: async (p) => { await p.goto("/"); await expect(p.getByRole("button", { name: "Come in" })).toBeVisible(); } },
+  ...["Do you use a screen reader?", "How do you like to use First Step?", "How should First Step sound?", "Moving scenes or still ones?", "Soft sounds", "Make reading easy", "Hide everything but the task?", "You're all set"].map((heading, i) => ({
+    name: `setup: ${heading}`,
+    visit: async (p: Page) => {
+      await p.goto("/setup");
       await ready(p);
-      for (const b of ["Let's start", "Next", "Next", "Next"]) await p.getByRole("button", { name: b }).click();
-      await expect(p.getByRole("button", { name: "I'm ready" })).toBeVisible();
+      for (let n = 0; n < i; n++) {
+        const yes = p.getByRole("button", { name: /^(No|No, show everything|Next)$/ });
+        await yes.first().click();
+      }
+      await expect(p.getByRole("heading", { name: heading })).toBeVisible();
+    },
+  })),
+  { name: "baseline intro", visit: async (p) => { await p.goto("/baseline"); await expect(p.getByRole("button", { name: "Start" })).toBeVisible(); } },
+  {
+    name: "baseline question",
+    visit: async (p) => {
+      await p.goto("/baseline");
+      await p.getByRole("button", { name: "Start" }).click();
+      await expect(p.getByRole("button", { name: "I need a break" })).toBeVisible();
+    },
+  },
+  {
+    name: "baseline rest",
+    visit: async (p) => {
+      await p.goto("/baseline");
+      await p.getByRole("button", { name: "Start" }).click();
+      for (let n = 0; n < 3; n++) await p.getByRole("button", { name: "I'm not sure" }).click();
+      await expect(p.getByRole("heading", { name: "Time for a rest" })).toBeVisible();
     },
   },
   { name: "today", visit: async (p) => { await p.goto("/today"); await expect(p.getByRole("button", { name: "I did it" })).toBeVisible(); } },
