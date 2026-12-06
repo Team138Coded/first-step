@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { baselineBank, curriculumFor } from "@/data";
+import { ROOMS } from "@/experience/scenes";
 import { baselineProfile, baselineView } from "@/lib/engine/baseline";
 import { courseView, lessonsOf, type CourseView, type Note, type Outcome } from "@/lib/engine/course";
 import type { CourseLesson, Subject, TryItem } from "@/lib/engine/types";
@@ -170,7 +171,7 @@ export function CourseScreen({ subjectId }: { subjectId: string }) {
 
   return (
     <>
-      <SceneCard scene="hallway">
+      <SceneCard scene={ROOMS[subjectId] ?? "hallway"}>
         {view.kind === "start" && (
           <>
             <Eyebrow>

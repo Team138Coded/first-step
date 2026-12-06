@@ -45,3 +45,6 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 /playwright/.cache/
+
+# Full-size keyframe originals stay out of git; only the encoded WebPs are committed.
+/docs/look/originals/

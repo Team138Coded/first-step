@@ -230,7 +230,7 @@ test.describe("scene modes", () => {
     expect(await layer.locator("div").first().evaluate((el) => getComputedStyle(el).backgroundImage)).toContain("gradient");
     // The scene is described in words, in the content layer.
     await page.getByText("Describe this scene").click();
-    await expect(page.getByText(/placeholder picture for now/)).toBeVisible();
+    await expect(page.getByText(/^A quiet street at dawn./)).toBeVisible();
   });
 });
 

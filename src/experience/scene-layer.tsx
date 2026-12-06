@@ -28,7 +28,7 @@ export function SceneLayer({ scene, backdrop = false }: { scene: SceneId; backdr
           transition={{ duration: animate && !backdrop ? 0.8 : 0, ease: "easeInOut" }}
           style={{ background: SCENES[scene].tone }}
         >
-          <Poster scene={scene} className={cn(drift && "scene-drift", backdrop && "scale-110 blur-md")} />
+          <Poster scene={scene} backdrop={backdrop} className={cn(drift && "scene-drift", backdrop ? "scale-110 blur-md" : SCENES[scene].frame)} />
         </motion.div>
       </AnimatePresence>
       {/* A soft veil keeps the scene quiet behind the words. */}
@@ -37,11 +37,22 @@ export function SceneLayer({ scene, backdrop = false }: { scene: SceneId; backdr
   );
 }
 
-function Poster({ scene, className }: { scene: SceneId; className?: string }) {
+/** The still at the width the screen needs. A blurred backdrop only needs a tiny one. */
+function Poster({ scene, backdrop, className }: { scene: SceneId; backdrop: boolean; className?: string }) {
   const [failed, setFailed] = useState(false);
   if (failed) return null; // the tone underneath is the fallback
+  const base = SCENES[scene].image;
   return (
-    // eslint-disable-next-line @next/next/no-img-element -- a decorative still; next/image adds nothing for SVG placeholders
-    <img src={SCENES[scene].poster} alt="" onError={() => setFailed(true)} className={cn("size-full object-cover", className)} />
+    // eslint-disable-next-line @next/next/no-img-element -- pre-encoded WebPs in /public; the optimiser would only re-encode them
+    <img
+      src={backdrop ? `${base}-64.webp` : `${base}-960.webp`}
+      srcSet={backdrop ? undefined : `${base}-960.webp 960w, ${base}-1920.webp 1920w`}
+      sizes={backdrop ? undefined : "100vw"}
+      alt=""
+      decoding="async"
+      fetchPriority="low"
+      onError={() => setFailed(true)}
+      className={cn("size-full object-cover", className)}
+    />
   );
 }
