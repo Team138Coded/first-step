@@ -81,17 +81,23 @@ test("keyboard only: the door, setup, and the whole baseline shell", async ({ pa
   await expect(page.getByText("Nothing here is a test you can fail.")).toBeVisible();
   await activate(page, "Start");
 
-  // Three questions, then a rest. Every question says it is a sample.
-  for (let i = 0; i < 3; i++) {
-    await expect(page.getByText("Sample question")).toBeVisible();
-    await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
-    await expect(page.getByRole("button", { name: "I need a break" })).toBeVisible();
-    await page.keyboard.press("Tab");
-    await page.keyboard.press("Enter");
-    await page.waitForTimeout(250);
-  }
+  // Each domain starts in the middle. Every question says it is a sample.
+  const question = (name: RegExp) => expect(page.getByRole("heading", { level: 1, name })).toBeFocused();
+  await question(/^A bus leaves at 10 o'clock/);
+  await expect(page.getByText("Sample question")).toBeVisible();
+  await expect(page.getByRole("button", { name: "I need a break" })).toBeVisible();
+  await activate(page, "Quarter to 10");
+  // That fitted, so the next question is a step harder.
+  await question(/^You need to tidy your room/);
+  await activate(page, "I'm not sure");
+  // "Not sure" steps back down, to the gentler unseen question.
+  await question(/^It is morning/);
+  await activate(page, "Getting dressed");
+
+  // Two changes of direction end the domain. A rest after three answers.
   await expect(page.getByRole("heading", { name: "Time for a rest" })).toBeFocused();
   await activate(page, "Carry on");
+  await question(/^You keep losing your keys/);
 
   // A break keeps the place, and so does leaving and coming back.
   await activate(page, "I need a break");
@@ -100,15 +106,27 @@ test("keyboard only: the door, setup, and the whole baseline shell", async ({ pa
   await page.reload();
   await expect(page.getByRole("heading", { name: "Take your time" })).toBeVisible();
   await activate(page, "Carry on");
-  await activate(page, "I'm not sure");
-  await expect(page.getByRole("heading", { name: "That's all the questions for now" })).toBeFocused();
+  await question(/^You keep losing your keys/);
+
+  // "Not sure" all the way down ends each domain at its easiest question.
+  const done = page.getByRole("heading", { name: "That's all the questions for now" });
+  for (let i = 0; i < 40 && !(await done.isVisible()); i++) {
+    await activate(page, (await page.getByRole("heading", { name: "Time for a rest" }).isVisible()) ? "Carry on" : "I'm not sure");
+  }
+  await expect(done).toBeFocused();
 
   const baseline = await saved(page, "first-step-baseline");
-  expect(baseline.answers).toHaveLength(4);
-  expect(baseline.answers.at(-1).choice).toBe("notSure");
+  expect(baseline.answers).toHaveLength(3 + 3 * 6);
+  expect(baseline.answers.slice(0, 3)).toEqual([
+    { itemId: "sample-routines-3", choice: 1, by: "hand", heardAgain: false },
+    { itemId: "sample-routines-4", choice: "notSure", by: "hand", heardAgain: false },
+    { itemId: "sample-routines-2", choice: 1, by: "hand", heardAgain: false },
+  ]);
 
-  // Nothing on screen marks an answer right or wrong.
-  await expect(page.locator("main")).not.toContainText(/correct|wrong|score|%/i);
+  // Nothing on screen marks an answer right or wrong, and the profile stays out of sight.
+  await expect(page.locator("main")).not.toContainText(/correct|wrong|score|%|Starting out|Building|Confident|Ready to move on/i);
+  await activate(page, "Go to Today");
+  await expect(page).toHaveURL(/\/today$/);
 
   // Home now goes straight on to Today.
   await page.goto("/");
@@ -154,21 +172,26 @@ test("voice only: the door, setup, and the baseline shell", async ({ page }) => 
   await expect(page.getByRole("heading", { name: "How it works" })).toBeFocused();
   await say(page, "start");
 
-  await expect.poll(() => said(page)).toContainEqual(expect.stringMatching(/^You want to make a hot drink\./));
-  await say(page, "boil the water");
-  await say(page, "I'm not sure");
-  await say(page, "start");
+  await expect.poll(() => said(page)).toContainEqual(expect.stringMatching(/^A bus leaves at 10 o'clock\./));
+  await say(page, "quarter to ten");
+  await expect(page.getByRole("heading", { name: /^You need to tidy your room/ })).toBeVisible();
+  await say(page, "again");
+  await say(page, "pick up one thing from the floor");
+  await say(page, "post the letter");
+  // The hardest question fitted, so the domain ends there.
   await expect(page.getByRole("heading", { name: "Time for a rest" })).toBeVisible();
   await say(page, "carry on");
   await say(page, "I need a break");
   await expect(page.getByRole("heading", { name: "Take your time" })).toBeVisible();
   await say(page, "carry on");
-  // An answer that contains a repeat phrase is still the answer.
-  await say(page, "could you say that again");
-  await expect(page.getByRole("heading", { name: "That's all the questions for now" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^You keep losing your keys/ })).toBeVisible();
 
   const baseline = await saved(page, "first-step-baseline");
-  expect(baseline.answers.map((a: { choice: unknown }) => a.choice)).toEqual([0, "notSure", 0, 0]);
+  expect(baseline.answers).toEqual([
+    { itemId: "sample-routines-3", choice: 1, by: "voice", heardAgain: false },
+    { itemId: "sample-routines-4", choice: 2, by: "voice", heardAgain: true },
+    { itemId: "sample-routines-5", choice: 0, by: "voice", heardAgain: false },
+  ]);
 });
 
 test.describe("scene modes", () => {

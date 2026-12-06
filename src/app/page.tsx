@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";
 import { WelcomeScreen } from "@/components/welcome-screen";
-import { baselineItems } from "@/data";
+import { baselineBank } from "@/data";
 import { baselineView } from "@/lib/engine/baseline";
 import { useBaseline } from "@/lib/store/baseline";
 import { useSettings } from "@/lib/store/settings";
@@ -25,7 +25,7 @@ export default function Home() {
   useEffect(() => {
     if (!goOn || !baseline) return;
     if (demo) router.replace("/demo");
-    else router.replace(baselineView(baseline, baselineItems.length).kind === "done" ? "/today" : "/baseline");
+    else router.replace(baselineView(baseline, baselineBank).kind === "done" ? "/today" : "/baseline");
   }, [goOn, demo, baseline, router]);
 
   // Nothing until the browser knows who this is, so a returning learner never sees the door flash.

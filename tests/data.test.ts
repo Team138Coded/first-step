@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { findCycle } from "@/lib/engine/graph";
-import { baselineItems, tasks, topics } from "@/data";
+import { baselineDomains, baselineItems, tasks, topics } from "@/data";
 
 const FORMATS = ["story", "listen", "picture", "game"];
 
@@ -89,5 +89,25 @@ describe.each(baselineItems)("baseline item $id", (item) => {
 
   it("has a unique id", () => {
     expect(baselineItems.filter((x) => x.id === item.id)).toHaveLength(1);
+  });
+});
+
+describe("baseline item bank", () => {
+  it.each(baselineDomains)("$name has a question at every difficulty, so the baseline can move either way", ({ id }) => {
+    const here = baselineItems.filter((i) => i.domain === id);
+    expect(here.map((i) => i.difficulty).sort()).toEqual([1, 2, 3, 4, 5]);
+  });
+
+  it("puts every question in a known domain", () => {
+    const ids = baselineDomains.map((d) => d.id);
+    for (const i of baselineItems) expect(ids).toContain(i.domain);
+  });
+
+  it("is all marked sample until a specialist reviews it", () => {
+    for (const i of baselineItems) expect(i.status).toBe("sample");
+  });
+
+  it("doesn't always put the fitting answer in the same place", () => {
+    expect(new Set(baselineItems.map((i) => i.fits[0])).size).toBeGreaterThan(1);
   });
 });

@@ -23,7 +23,17 @@ let resumeListening = false;
  * - `say` speaks a line when read-aloud is on, or while the person is talking.
  * - `tell` also puts the line in a polite live region, for changes that don't move focus.
  */
-export function useScreenVoice({ line, actions, help }: { line: string; actions: VoiceAction[]; help: string }) {
+export function useScreenVoice({
+  line,
+  actions,
+  help,
+  onRepeat,
+}: {
+  line: string;
+  actions: VoiceAction[];
+  help: string;
+  onRepeat?: () => void; // the person asked to hear the line again
+}) {
   const [settings] = useSettings();
   const [spoken, setSpoken] = useState({ text: "", n: 0 });
   const loop = useVoiceLoop({ onHeard, onProblem: (message) => tell(message, true) });
@@ -78,7 +88,7 @@ export function useScreenVoice({ line, actions, help }: { line: string; actions:
   }
 
   function onHeard(alternatives: string[]) {
-    const all: VoiceAction[] = [{ say: STOP, run: stop }, { say: REPEAT, run: () => tell(line, true) }, ...actions];
+    const all: VoiceAction[] = [{ say: STOP, run: stop }, { say: REPEAT, run: () => (onRepeat?.(), tell(line, true)) }, ...actions];
     const hit = findSpoken(alternatives, all);
     if (hit) hit.run();
     else tell(help, true);

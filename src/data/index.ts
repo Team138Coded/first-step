@@ -1,5 +1,13 @@
+import type { Bank } from "@/lib/engine/baseline";
 import type { Check, Item, Task, Topic } from "@/lib/engine/types";
-import sampleItemsJson from "./items/sample.json";
+import communicationJson from "./items/communication.json";
+import digitalJson from "./items/digital.json";
+import domainsJson from "./items/domains.json";
+import emotionsJson from "./items/emotions.json";
+import focusJson from "./items/focus.json";
+import numbersJson from "./items/numbers.json";
+import readingJson from "./items/reading.json";
+import routinesJson from "./items/routines.json";
 import tasksJson from "./tasks.json";
 import topicsJson from "./topics.json";
 import warmupJson from "./warmup.json";
@@ -11,5 +19,13 @@ export const topics = topicsJson as Topic[];
 /** "Getting to know you": a few playful questions, one per subject. Never called a test. */
 export const warmup = warmupJson as (Check & { topicId: string })[];
 
-/** Baseline questions. SAMPLE ONLY: written to exercise the baseline shell, not reviewed by a specialist. */
-export const baselineItems = sampleItemsJson as Item[];
+/** The baseline's domains, in the order they are asked. The proposed set, not yet confirmed (open question Q13). */
+export const baselineDomains = domainsJson as { id: string; name: string }[];
+
+/**
+ * Baseline questions, five per domain at difficulties 1 to 5. SAMPLE ONLY: written to
+ * exercise the adaptive baseline, not reviewed by a specialist.
+ */
+export const baselineItems = [routinesJson, focusJson, readingJson, numbersJson, communicationJson, emotionsJson, digitalJson].flat() as Item[];
+
+export const baselineBank: Bank = { domains: baselineDomains.map((d) => d.id), items: baselineItems };

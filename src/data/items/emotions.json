@@ -1,0 +1,156 @@
+[
+  {
+    "id": "sample-emotions-1",
+    "status": "sample",
+    "domain": "emotions",
+    "skillId": "emotions-naming",
+    "difficulty": 1,
+    "type": "choose",
+    "prompt": {
+      "text": "Someone laughs at a joke. How might they feel?",
+      "spoken": "Someone laughs at a joke. How might they feel?"
+    },
+    "options": [
+      {
+        "text": "Happy",
+        "spoken": "Happy"
+      },
+      {
+        "text": "Sad",
+        "spoken": "Sad"
+      }
+    ],
+    "fits": [
+      0
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  },
+  {
+    "id": "sample-emotions-2",
+    "status": "sample",
+    "domain": "emotions",
+    "skillId": "emotions-naming",
+    "difficulty": 2,
+    "type": "choose",
+    "prompt": {
+      "text": "Your friend's dog is lost. Which word could fit how your friend feels?",
+      "spoken": "Your friend's dog is lost. Which word could fit how your friend feels?"
+    },
+    "options": [
+      {
+        "text": "Worried",
+        "spoken": "Worried"
+      },
+      {
+        "text": "Bored",
+        "spoken": "Bored"
+      },
+      {
+        "text": "Proud",
+        "spoken": "Proud"
+      }
+    ],
+    "fits": [
+      0
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  },
+  {
+    "id": "sample-emotions-3",
+    "status": "sample",
+    "domain": "emotions",
+    "skillId": "emotions-calming",
+    "difficulty": 3,
+    "type": "choose",
+    "prompt": {
+      "text": "You feel your heart beating fast before a big day. What is one thing you could try?",
+      "spoken": "You feel your heart beating fast before a big day. What is one thing you could try?"
+    },
+    "options": [
+      {
+        "text": "Sit somewhere calm for a minute",
+        "spoken": "Sit somewhere calm for a minute"
+      },
+      {
+        "text": "Rush to get everything done",
+        "spoken": "Rush to get everything done"
+      }
+    ],
+    "fits": [
+      0
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  },
+  {
+    "id": "sample-emotions-4",
+    "status": "sample",
+    "domain": "emotions",
+    "skillId": "emotions-change",
+    "difficulty": 4,
+    "type": "choose",
+    "prompt": {
+      "text": "Your plans change at the last minute. Which thought could help?",
+      "spoken": "Your plans change at the last minute. Which thought could help?"
+    },
+    "options": [
+      {
+        "text": "Everything is ruined",
+        "spoken": "Everything is ruined"
+      },
+      {
+        "text": "This is different, but I can manage",
+        "spoken": "This is different, but I can manage"
+      }
+    ],
+    "fits": [
+      1
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  },
+  {
+    "id": "sample-emotions-5",
+    "status": "sample",
+    "domain": "emotions",
+    "skillId": "emotions-naming",
+    "difficulty": 5,
+    "type": "choose",
+    "prompt": {
+      "text": "Someone says they're fine, but speaks very softly and turns away. What might be true?",
+      "spoken": "Someone says they're fine, but speaks very softly and turns away. What might be true?"
+    },
+    "options": [
+      {
+        "text": "They might not feel fine",
+        "spoken": "They might not feel fine"
+      },
+      {
+        "text": "They are sure to feel fine",
+        "spoken": "They are sure to feel fine"
+      }
+    ],
+    "fits": [
+      0
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  }
+]
