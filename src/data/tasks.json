@@ -4,6 +4,7 @@
     "name": "Make breakfast",
     "activity": "making breakfast",
     "doneLine": "That's breakfast done.",
+    "status": "sample",
     "steps": [
       {
         "id": "walk-to-kitchen",
@@ -76,6 +77,7 @@
     "name": "Brush teeth",
     "activity": "brushing teeth",
     "doneLine": "That's your teeth done.",
+    "status": "sample",
     "steps": [
       {
         "id": "go-to-bathroom",
@@ -134,6 +136,7 @@
     "name": "Get dressed",
     "activity": "getting dressed",
     "doneLine": "That's you dressed.",
+    "status": "sample",
     "steps": [
       {
         "id": "pick-clothes",
@@ -173,6 +176,65 @@
         "alt": "Pull on one sock, then the other",
         "ease": { "vague": 0, "physical": 3, "novel": 0, "sensory": 2 },
         "needs": ["trousers-on"]
+      }
+    ]
+  },
+  {
+    "id": "tidy",
+    "name": "Tidy a room",
+    "activity": "tidying a room",
+    "doneLine": "That's your room tidied.",
+    "status": "sample",
+    "steps": [
+      {
+        "id": "go-to-room",
+        "label": "Go to the room",
+        "alt": "Go into the room",
+        "ease": { "vague": 1, "physical": 2, "novel": 0, "sensory": 1 },
+        "needs": [],
+        "finer": [
+          { "id": "tidy-stand-up", "label": "Stand up", "alt": "Get up from where you are", "ease": { "vague": 0, "physical": 1, "novel": 0, "sensory": 0 } },
+          { "id": "tidy-one-step", "label": "Take one step toward the room", "alt": "Take one step", "ease": { "vague": 0, "physical": 1, "novel": 0, "sensory": 0 } }
+        ]
+      },
+      {
+        "id": "get-bag",
+        "label": "Get a bag for rubbish",
+        "alt": "Find a bag",
+        "ease": { "vague": 2, "physical": 2, "novel": 0, "sensory": 0 },
+        "needs": ["go-to-room"]
+      },
+      {
+        "id": "clothes-pile",
+        "label": "Put clothes in one pile",
+        "alt": "Gather the clothes together",
+        "ease": { "vague": 2, "physical": 3, "novel": 0, "sensory": 1 },
+        "needs": ["go-to-room"],
+        "finer": [
+          { "id": "tidy-one-clothes", "label": "Pick up one piece of clothing", "alt": "Pick up one thing to wear", "ease": { "vague": 0, "physical": 1, "novel": 0, "sensory": 1 } },
+          { "id": "tidy-drop-pile", "label": "Drop it in one spot", "alt": "Put it down in one place", "ease": { "vague": 1, "physical": 1, "novel": 0, "sensory": 0 } }
+        ]
+      },
+      {
+        "id": "rubbish-in-bag",
+        "label": "Put rubbish in the bag",
+        "alt": "Fill the bag with rubbish",
+        "ease": { "vague": 2, "physical": 3, "novel": 0, "sensory": 2 },
+        "needs": ["get-bag"]
+      },
+      {
+        "id": "clothes-away",
+        "label": "Put the pile of clothes away",
+        "alt": "Put the clothes where they live",
+        "ease": { "vague": 2, "physical": 3, "novel": 0, "sensory": 1 },
+        "needs": ["clothes-pile"]
+      },
+      {
+        "id": "clear-surface",
+        "label": "Clear one surface",
+        "alt": "Clear one table or shelf",
+        "ease": { "vague": 3, "physical": 3, "novel": 1, "sensory": 1 },
+        "needs": ["rubbish-in-bag"]
       }
     ]
   }

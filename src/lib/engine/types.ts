@@ -28,6 +28,7 @@ export type Task = {
   activity: string; // the task as an -ing phrase, for plain sentences: "making breakfast"
   doneLine: string; // the quiet line when the whole task is done
   steps: Step[]; // listed so every step comes after the steps it needs
+  status?: "sample" | "reviewed"; // tests/data.test.ts requires it on real tasks; sample until a specialist reviews the steps
 };
 
 export type Format = "story" | "listen" | "picture" | "game";

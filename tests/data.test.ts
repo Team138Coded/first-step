@@ -5,9 +5,17 @@ import { CHECKPOINT_ITEMS, lessonsOf } from "@/lib/engine/course";
 
 const FORMATS = ["story", "listen", "picture", "game"];
 
+it("has the three demo tasks (plus getting dressed, kept by the design call)", () => {
+  expect(tasks.map((t) => t.id)).toEqual(["breakfast", "teeth", "dressed", "tidy"]);
+});
+
 describe.each(tasks)("task $id", (task) => {
   const subSteps = task.steps.flatMap((s) => s.finer ?? []);
   const stepIds = task.steps.map((s) => s.id);
+
+  it("says plainly that it is sample content until reviewed", () => {
+    expect(["sample", "reviewed"]).toContain(task.status);
+  });
 
   it("has unique ids, including sub-steps", () => {
     const all = [...stepIds, ...subSteps.map((s) => s.id)];
