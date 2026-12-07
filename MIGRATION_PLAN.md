@@ -1,0 +1,50 @@
+# Migration plan
+
+Every existing part of the app, what happens to it, why, and which spec it answers to.
+Design: `docs/superpowers/specs/2026-12-07-first-step-restructure-design.md`.
+Verdicts: KEEP (as is), ADAPT (change in place), REPLACE (new code takes its job),
+DELETE (remove; only with the owner's OK). Updated at the end of every phase.
+
+| Part | Verdict | Reason | Spec | Phase |
+|---|---|---|---|---|
+| `src/lib/engine/graph.ts` | ADAPT → `src/core/dag.ts` | Has the ready set and a cycle check; needs Kahn validation, incremental in-degree frontier and a per-user overlay | ALG 1 | 2 |
+| `src/lib/engine/ease.ts` | ADAPT → `src/core/friction.ts` | Has the four features and even weights; needs per-user multipliers, normalised F in [0,1] and the dominant feature | ALG 2 | 2 |
+| `src/lib/engine/picker.ts` | REPLACE → `src/core/scheduler.ts` | Picks by ease plus a recent-start bonus; spec needs P_hat with R, H, K and a lazy max-heap | ALG 3 | 2 |
+| `src/lib/engine/smaller.ts` | ADAPT → `src/core/decay.ts` | Keeps authored finer steps; the 2-skip rule becomes the decayed score D with split and merge thresholds | ALG 4 | 2 |
+| `src/lib/engine/steady.ts` | ADAPT → `src/core/mvt.ts` | Already has a start level and a drop after missed days; rises every 3 steps in a row (several times a day), spec counts one success per task per day | ALG 5 | 2 |
+| `src/lib/engine/checkins.ts` | REPLACE scheduling → `src/core/csp.ts`; KEEP `timeInWords`, `checkinSentence` | Greedy single-day slots; spec needs AC-3 + backtracking over 7 days with both people's limits. The sentences are good plain words | ALG 6 | 2, 4 |
+| `src/lib/engine/today.ts` | ADAPT | The reducer and single-view rule stay; its choices come from `src/core` | ALG 3–5 | 2 |
+| `src/lib/engine/summary.ts` | KEEP | Plain sentences for Today and the caregiver; shows no numbers | PRODUCT | — |
+| `src/lib/engine/suggest.ts` | KEEP | Rule-based subject suggestions, one plain reason each | PRODUCT | — |
+| `src/lib/engine/demo.ts` | ADAPT | Simulated week built from the real rules; rerun on `src/core` for the demo and CLI | ALG 8 | 2 |
+| `src/lib/engine/baseline.ts` | REPLACE → concept-DAG diagnostic | Places by item difficulty per domain; spec needs KNOWN/UNKNOWN/UNRESOLVED over a concept graph with two-item confirmation | ALG 7 | 2, 5 |
+| `src/lib/engine/mastery.ts` | REPLACE | A hidden 0–1 number per topic; spec uses three knowledge states | ALG 7 | 2, 5 |
+| `src/lib/engine/recommend.ts`, `path.ts`, `learn.ts`, `course.ts` | ADAPT → `src/core/learning-path.ts` | Ready topics, formats, step-back and switch-the-way logic map to the fringe, the path order and lesson re-decomposition | ALG 7 | 2, 5 |
+| `src/lib/engine/types.ts` | ADAPT | Add f_amb, f_sens per step, MVT ladders, concept nodes | ALG 0 | 2 |
+| `src/lib/store/*` | KEEP | localStorage with shape checks at load (spec section 7 call) | PRODUCT data | — |
+| `src/lib/voice/*` | KEEP | Speech in and out, command matching, screen-reader aware | PRODUCT audio | — |
+| `src/lib/claude-lesson.ts`, `src/app/api/lesson` | ADAPT | Off by default behind a developer flag; sample lesson files are the source | spec 7 | 5 |
+| `src/app/globals.css` | REPLACE tokens | Kraft paper and indigo; becomes DESIGN section 3 tokens plus derived dark and high-contrast | DESIGN 3 | 3 |
+| `src/components/paper-stage.tsx`, `stage.tsx` | REPLACE | 3D paper stage (three.js) and its flat fallback; becomes the SVG dusk-tree scene | spec 6 | 3 |
+| `src/components/piece.tsx` | REPLACE | Hand-tilted paper pieces; becomes the plain white sheet and cards | spec 6 | 3 |
+| `src/components/scene-card.tsx` | ADAPT | Card over a blurred still; same idea over the SVG scene | spec 6 | 3 |
+| `src/components/welcome-screen.tsx` | ADAPT | "The door"; becomes Chapter 0, The Lowest Branch | spec 5 | 3 |
+| other `src/components/*` | ADAPT | Restyle to tokens; story words only in story moments | DESIGN 5, 10 | 3–6 |
+| `src/experience/scene-layer.tsx`, `scenes.ts` | REPLACE | Photographs and video loops; becomes SVG tree scenes | spec 6 | 3 |
+| `src/experience/story.tsx`, `mode.ts`, `use-experience.ts` | KEEP | Beat layout and modes; Movement maps Lively/Calm/Step onto them | DESIGN 9 | 3 |
+| `src/app/onboarding` | KEEP | Redirect to `/setup` for old links | — | — |
+| `src/app/design` | ADAPT | Style page of paper pieces; becomes the token and component page | DESIGN 3, 5 | 3 |
+| `src/app/*` other routes | ADAPT; add `/tasks` | Today, setup, settings, caregiver, learn, path, baseline, subjects, demo stay; Tasks tab is new | DESIGN 10 | 3–6 |
+| `src/data/tasks.json` | ADAPT | Add tidy a room, f_amb, f_sens, ladders; breakfast, teeth, dressed stay | spec 9a | 2 |
+| `src/data/lessons`, `items`, `curriculum` | KEEP | Maths end to end, English seeded; other subjects hidden from Learn, not deleted | spec 9a | 5 |
+| `public/scenes/*`, `public/clips/*`, `scripts/flash-check.mjs` | DELETE (owner OK needed) | Photographs and video do not fit the flat illustrated world | spec 6 | 6 |
+| `three`, `@react-three/fiber`, `@react-three/drei` | DELETE (owner OK needed) | Used only by `paper-stage.tsx` | spec 6 | 6 |
+| `docs/look/`, `docs/art-bible.md` | KEEP until Phase 6 review | Superseded by spec section 6; kept as history | — | 6 |
+
+## Baseline
+
+- Starting commit: `38a3dae` on `restructure`.
+- Golden traces added in `tests/characterization/` (Phase 1, Task 1): frozen data fixtures,
+  five traces, same output under four timezones.
+- Unit tests: 28 files, 542 passed (532 existing + 10 traces). `tsc --noEmit` clean.
+- Build, lint and e2e: recorded below at the end of Phase 1.
