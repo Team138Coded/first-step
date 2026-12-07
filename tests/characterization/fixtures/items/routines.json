@@ -1,0 +1,164 @@
+[
+  {
+    "id": "sample-routines-1",
+    "status": "sample",
+    "domain": "routines",
+    "skillId": "routines-sequencing",
+    "difficulty": 1,
+    "type": "choose",
+    "prompt": {
+      "text": "You want to make a hot drink. What do you do first?",
+      "spoken": "You want to make a hot drink. What do you do first?"
+    },
+    "options": [
+      {
+        "text": "Boil the water",
+        "spoken": "Boil the water"
+      },
+      {
+        "text": "Drink it",
+        "spoken": "Drink it"
+      }
+    ],
+    "fits": [
+      0
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  },
+  {
+    "id": "sample-routines-2",
+    "status": "sample",
+    "domain": "routines",
+    "skillId": "routines-sequencing",
+    "difficulty": 2,
+    "type": "choose",
+    "prompt": {
+      "text": "It is morning. What comes first: getting dressed, or putting on your shoes?",
+      "spoken": "It is morning. What comes first: getting dressed, or putting on your shoes?"
+    },
+    "options": [
+      {
+        "text": "Putting on shoes",
+        "spoken": "Putting on shoes"
+      },
+      {
+        "text": "Getting dressed",
+        "spoken": "Getting dressed"
+      }
+    ],
+    "fits": [
+      1
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  },
+  {
+    "id": "sample-routines-3",
+    "status": "sample",
+    "domain": "routines",
+    "skillId": "routines-time",
+    "difficulty": 3,
+    "type": "choose",
+    "prompt": {
+      "text": "A bus leaves at 10 o'clock. The walk to the stop takes 15 minutes. When should you leave home?",
+      "spoken": "A bus leaves at 10 o'clock. The walk to the stop takes 15 minutes. When should you leave home?"
+    },
+    "options": [
+      {
+        "text": "10 o'clock",
+        "spoken": "Ten o'clock"
+      },
+      {
+        "text": "Quarter to 10",
+        "spoken": "Quarter to ten"
+      },
+      {
+        "text": "Quarter past 10",
+        "spoken": "Quarter past ten"
+      }
+    ],
+    "fits": [
+      1
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  },
+  {
+    "id": "sample-routines-4",
+    "status": "sample",
+    "domain": "routines",
+    "skillId": "routines-breaking-down",
+    "difficulty": 4,
+    "type": "choose",
+    "prompt": {
+      "text": "You need to tidy your room, and it feels like a lot. What is a good first step?",
+      "spoken": "You need to tidy your room, and it feels like a lot. What is a good first step?"
+    },
+    "options": [
+      {
+        "text": "Tidy everything at once",
+        "spoken": "Tidy everything at once"
+      },
+      {
+        "text": "Leave it for another day",
+        "spoken": "Leave it for another day"
+      },
+      {
+        "text": "Pick up one thing from the floor",
+        "spoken": "Pick up one thing from the floor"
+      }
+    ],
+    "fits": [
+      2
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  },
+  {
+    "id": "sample-routines-5",
+    "status": "sample",
+    "domain": "routines",
+    "skillId": "routines-planning",
+    "difficulty": 5,
+    "type": "choose",
+    "prompt": {
+      "text": "You have three jobs today: post a letter, buy bread, and phone a friend at 5 o'clock. The post office shuts at noon. Which job do you do first?",
+      "spoken": "You have three jobs today: post a letter, buy bread, and phone a friend at 5 o'clock. The post office shuts at noon. Which job do you do first?"
+    },
+    "options": [
+      {
+        "text": "Post the letter",
+        "spoken": "Post the letter"
+      },
+      {
+        "text": "Phone your friend",
+        "spoken": "Phone your friend"
+      },
+      {
+        "text": "Buy bread",
+        "spoken": "Buy bread"
+      }
+    ],
+    "fits": [
+      0
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  }
+]

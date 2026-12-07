@@ -1,0 +1,160 @@
+[
+  {
+    "id": "sample-focus-1",
+    "status": "sample",
+    "domain": "focus",
+    "skillId": "focus-attention",
+    "difficulty": 1,
+    "type": "choose",
+    "prompt": {
+      "text": "You are reading, and the television is loud. What could help you focus?",
+      "spoken": "You are reading, and the television is loud. What could help you focus?"
+    },
+    "options": [
+      {
+        "text": "Turn the television up",
+        "spoken": "Turn the television up"
+      },
+      {
+        "text": "Turn the television down",
+        "spoken": "Turn the television down"
+      }
+    ],
+    "fits": [
+      1
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  },
+  {
+    "id": "sample-focus-2",
+    "status": "sample",
+    "domain": "focus",
+    "skillId": "focus-working-memory",
+    "difficulty": 2,
+    "type": "choose",
+    "prompt": {
+      "text": "Listen to three words: cup, door, tree. What was the second word?",
+      "spoken": "Listen to three words: cup, door, tree. What was the second word?"
+    },
+    "options": [
+      {
+        "text": "Door",
+        "spoken": "Door"
+      },
+      {
+        "text": "Cup",
+        "spoken": "Cup"
+      },
+      {
+        "text": "Tree",
+        "spoken": "Tree"
+      }
+    ],
+    "fits": [
+      0
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  },
+  {
+    "id": "sample-focus-3",
+    "status": "sample",
+    "domain": "focus",
+    "skillId": "focus-organising",
+    "difficulty": 3,
+    "type": "choose",
+    "prompt": {
+      "text": "You keep losing your keys. What could help?",
+      "spoken": "You keep losing your keys. What could help?"
+    },
+    "options": [
+      {
+        "text": "Buy new keys each time",
+        "spoken": "Buy new keys each time"
+      },
+      {
+        "text": "Keep them in the same place every time",
+        "spoken": "Keep them in the same place every time"
+      }
+    ],
+    "fits": [
+      1
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  },
+  {
+    "id": "sample-focus-4",
+    "status": "sample",
+    "domain": "focus",
+    "skillId": "focus-working-memory",
+    "difficulty": 4,
+    "type": "choose",
+    "prompt": {
+      "text": "You need four things from the shop: milk, bread, apples and soap. What could help you remember them?",
+      "spoken": "You need four things from the shop: milk, bread, apples and soap. What could help you remember them?"
+    },
+    "options": [
+      {
+        "text": "Write or record a list",
+        "spoken": "Write or record a list"
+      },
+      {
+        "text": "Say them once and move on",
+        "spoken": "Say them once and move on"
+      }
+    ],
+    "fits": [
+      0
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  },
+  {
+    "id": "sample-focus-5",
+    "status": "sample",
+    "domain": "focus",
+    "skillId": "focus-working-memory",
+    "difficulty": 5,
+    "type": "choose",
+    "prompt": {
+      "text": "Listen to four words: sun, map, bell, fish. Which list has the same words in reverse order?",
+      "spoken": "Listen to four words: sun, map, bell, fish. Which list has the same words in reverse order?"
+    },
+    "options": [
+      {
+        "text": "Fish, bell, map, sun",
+        "spoken": "Fish, bell, map, sun"
+      },
+      {
+        "text": "Sun, map, bell, fish",
+        "spoken": "Sun, map, bell, fish"
+      },
+      {
+        "text": "Fish, map, bell, sun",
+        "spoken": "Fish, map, bell, sun"
+      }
+    ],
+    "fits": [
+      0
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  }
+]

@@ -1,0 +1,637 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`baseline, golden trace > alternating 1`] = `
+{
+  "answers": [
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-routines-3",
+    },
+    {
+      "by": "hand",
+      "choice": "notSure",
+      "heardAgain": false,
+      "itemId": "sample-routines-2",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-routines-1",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-routines-4",
+    },
+    {
+      "by": "hand",
+      "choice": "notSure",
+      "heardAgain": false,
+      "itemId": "sample-focus-3",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-focus-2",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-focus-4",
+    },
+    {
+      "by": "hand",
+      "choice": "notSure",
+      "heardAgain": false,
+      "itemId": "sample-focus-5",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-reading-3",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-reading-4",
+    },
+    {
+      "by": "hand",
+      "choice": "notSure",
+      "heardAgain": false,
+      "itemId": "sample-reading-5",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-reading-2",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-numbers-3",
+    },
+    {
+      "by": "hand",
+      "choice": "notSure",
+      "heardAgain": false,
+      "itemId": "sample-numbers-4",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-numbers-2",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-numbers-1",
+    },
+    {
+      "by": "hand",
+      "choice": "notSure",
+      "heardAgain": false,
+      "itemId": "sample-communication-3",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-communication-2",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-communication-4",
+    },
+    {
+      "by": "hand",
+      "choice": "notSure",
+      "heardAgain": false,
+      "itemId": "sample-communication-5",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-emotions-3",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-emotions-4",
+    },
+    {
+      "by": "hand",
+      "choice": "notSure",
+      "heardAgain": false,
+      "itemId": "sample-emotions-2",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-emotions-1",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-digital-3",
+    },
+    {
+      "by": "hand",
+      "choice": "notSure",
+      "heardAgain": false,
+      "itemId": "sample-digital-2",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-digital-1",
+    },
+  ],
+  "profile": {
+    "domains": [
+      {
+        "domain": "routines",
+        "level": "starting",
+        "reason": "We'll begin with the first steps and build from there.",
+      },
+      {
+        "domain": "focus",
+        "level": "confident",
+        "reason": "You're comfortable with much of this, so we'll start a little further in.",
+      },
+      {
+        "domain": "reading",
+        "level": "confident",
+        "reason": "You're comfortable with much of this, so we'll start a little further in.",
+      },
+      {
+        "domain": "numbers",
+        "level": "building",
+        "reason": "Some of this is already familiar, so we'll build on that.",
+      },
+      {
+        "domain": "communication",
+        "level": "confident",
+        "reason": "You're comfortable with much of this, so we'll start a little further in.",
+      },
+      {
+        "domain": "emotions",
+        "level": "building",
+        "reason": "Some of this is already familiar, so we'll build on that.",
+      },
+      {
+        "domain": "digital",
+        "level": "starting",
+        "reason": "We'll begin with the first steps and build from there.",
+      },
+    ],
+    "observations": [],
+  },
+  "suggestions": [
+    {
+      "level": "building",
+      "reason": "Some of this is already familiar, so we'll build on that.",
+      "subjectId": "numbers",
+    },
+    {
+      "level": "building",
+      "reason": "Some of this is already familiar, so we'll build on that.",
+      "subjectId": "emotions",
+    },
+    {
+      "level": "confident",
+      "reason": "You're comfortable with much of this, so we'll start a little further in.",
+      "subjectId": "focus",
+    },
+  ],
+}
+`;
+
+exports[`baseline, golden trace > alwaysFirst 1`] = `
+{
+  "answers": [
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-routines-3",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-routines-2",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-routines-1",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-routines-4",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-focus-3",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-focus-2",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-focus-4",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-focus-5",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-reading-3",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-reading-4",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-reading-5",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-reading-2",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-numbers-3",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-numbers-4",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-numbers-2",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-numbers-1",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-communication-3",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-communication-2",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-communication-4",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-communication-5",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-emotions-3",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-emotions-4",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-emotions-2",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-digital-3",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-digital-2",
+    },
+    {
+      "by": "hand",
+      "choice": 0,
+      "heardAgain": false,
+      "itemId": "sample-digital-1",
+    },
+  ],
+  "profile": {
+    "domains": [
+      {
+        "domain": "routines",
+        "level": "starting",
+        "reason": "We'll begin with the first steps and build from there.",
+      },
+      {
+        "domain": "focus",
+        "level": "ready",
+        "reason": "You're already comfortable with this, so we'll start a step further on.",
+      },
+      {
+        "domain": "reading",
+        "level": "confident",
+        "reason": "You're comfortable with much of this, so we'll start a little further in.",
+      },
+      {
+        "domain": "numbers",
+        "level": "building",
+        "reason": "Some of this is already familiar, so we'll build on that.",
+      },
+      {
+        "domain": "communication",
+        "level": "confident",
+        "reason": "You're comfortable with much of this, so we'll start a little further in.",
+      },
+      {
+        "domain": "emotions",
+        "level": "building",
+        "reason": "Some of this is already familiar, so we'll build on that.",
+      },
+      {
+        "domain": "digital",
+        "level": "starting",
+        "reason": "We'll begin with the first steps and build from there.",
+      },
+    ],
+    "observations": [],
+  },
+  "suggestions": [
+    {
+      "level": "building",
+      "reason": "Some of this is already familiar, so we'll build on that.",
+      "subjectId": "numbers",
+    },
+    {
+      "level": "building",
+      "reason": "Some of this is already familiar, so we'll build on that.",
+      "subjectId": "emotions",
+    },
+    {
+      "level": "confident",
+      "reason": "You're comfortable with much of this, so we'll start a little further in.",
+      "subjectId": "reading",
+    },
+  ],
+}
+`;
+
+exports[`baseline, golden trace > alwaysNotSure 1`] = `
+{
+  "answers": [
+    {
+      "by": "hand",
+      "choice": "notSure",
+      "heardAgain": false,
+      "itemId": "sample-routines-3",
+    },
+    {
+      "by": "hand",
+      "choice": "notSure",
+      "heardAgain": false,
+      "itemId": "sample-routines-2",
+    },
+    {
+      "by": "hand",
+      "choice": "notSure",
+      "heardAgain": false,
+      "itemId": "sample-routines-1",
+    },
+    {
+      "by": "hand",
+      "choice": "notSure",
+      "heardAgain": false,
+      "itemId": "sample-focus-3",
+    },
+    {
+      "by": "hand",
+      "choice": "notSure",
+      "heardAgain": false,
+      "itemId": "sample-focus-2",
+    },
+    {
+      "by": "hand",
+      "choice": "notSure",
+      "heardAgain": false,
+      "itemId": "sample-focus-1",
+    },
+    {
+      "by": "hand",
+      "choice": "notSure",
+      "heardAgain": false,
+      "itemId": "sample-reading-3",
+    },
+    {
+      "by": "hand",
+      "choice": "notSure",
+      "heardAgain": false,
+      "itemId": "sample-reading-2",
+    },
+    {
+      "by": "hand",
+      "choice": "notSure",
+      "heardAgain": false,
+      "itemId": "sample-reading-1",
+    },
+    {
+      "by": "hand",
+      "choice": "notSure",
+      "heardAgain": false,
+      "itemId": "sample-numbers-3",
+    },
+    {
+      "by": "hand",
+      "choice": "notSure",
+      "heardAgain": false,
+      "itemId": "sample-numbers-2",
+    },
+    {
+      "by": "hand",
+      "choice": "notSure",
+      "heardAgain": false,
+      "itemId": "sample-numbers-1",
+    },
+    {
+      "by": "hand",
+      "choice": "notSure",
+      "heardAgain": false,
+      "itemId": "sample-communication-3",
+    },
+    {
+      "by": "hand",
+      "choice": "notSure",
+      "heardAgain": false,
+      "itemId": "sample-communication-2",
+    },
+    {
+      "by": "hand",
+      "choice": "notSure",
+      "heardAgain": false,
+      "itemId": "sample-communication-1",
+    },
+    {
+      "by": "hand",
+      "choice": "notSure",
+      "heardAgain": false,
+      "itemId": "sample-emotions-3",
+    },
+    {
+      "by": "hand",
+      "choice": "notSure",
+      "heardAgain": false,
+      "itemId": "sample-emotions-2",
+    },
+    {
+      "by": "hand",
+      "choice": "notSure",
+      "heardAgain": false,
+      "itemId": "sample-emotions-1",
+    },
+    {
+      "by": "hand",
+      "choice": "notSure",
+      "heardAgain": false,
+      "itemId": "sample-digital-3",
+    },
+    {
+      "by": "hand",
+      "choice": "notSure",
+      "heardAgain": false,
+      "itemId": "sample-digital-2",
+    },
+    {
+      "by": "hand",
+      "choice": "notSure",
+      "heardAgain": false,
+      "itemId": "sample-digital-1",
+    },
+  ],
+  "profile": {
+    "domains": [
+      {
+        "domain": "routines",
+        "level": "starting",
+        "reason": "We'll begin with the first steps and build from there.",
+      },
+      {
+        "domain": "focus",
+        "level": "starting",
+        "reason": "We'll begin with the first steps and build from there.",
+      },
+      {
+        "domain": "reading",
+        "level": "starting",
+        "reason": "We'll begin with the first steps and build from there.",
+      },
+      {
+        "domain": "numbers",
+        "level": "starting",
+        "reason": "We'll begin with the first steps and build from there.",
+      },
+      {
+        "domain": "communication",
+        "level": "starting",
+        "reason": "We'll begin with the first steps and build from there.",
+      },
+      {
+        "domain": "emotions",
+        "level": "starting",
+        "reason": "We'll begin with the first steps and build from there.",
+      },
+      {
+        "domain": "digital",
+        "level": "starting",
+        "reason": "We'll begin with the first steps and build from there.",
+      },
+    ],
+    "observations": [],
+  },
+  "suggestions": [
+    {
+      "level": "starting",
+      "reason": "We'll begin with the first steps and build from there.",
+      "subjectId": "routines",
+    },
+    {
+      "level": "starting",
+      "reason": "We'll begin with the first steps and build from there.",
+      "subjectId": "focus",
+    },
+    {
+      "level": "starting",
+      "reason": "We'll begin with the first steps and build from there.",
+      "subjectId": "reading",
+    },
+  ],
+}
+`;

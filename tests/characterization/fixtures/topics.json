@@ -1,0 +1,19 @@
+[
+  { "id": "animal-names", "name": "Animal names", "subject": "animals", "needs": [], "related": [], "difficulty": 1, "formats": ["story", "listen", "picture", "game"] },
+  { "id": "where-animals-live", "name": "Where animals live", "subject": "animals", "needs": ["animal-names"], "related": [], "difficulty": 1, "formats": ["story", "listen", "picture"] },
+  { "id": "what-animals-eat", "name": "What animals eat", "subject": "animals", "needs": ["animal-names"], "related": [], "difficulty": 2, "formats": ["story", "listen", "picture"] },
+  { "id": "habitats", "name": "Habitats", "subject": "animals", "needs": ["where-animals-live"], "related": ["seasons"], "difficulty": 2, "formats": ["story", "listen", "picture"] },
+  { "id": "food-chains", "name": "Food chains", "subject": "animals", "needs": ["what-animals-eat", "habitats"], "related": ["water-cycle"], "difficulty": 3, "formats": ["story", "listen", "picture"] },
+
+  { "id": "counting-to-10", "name": "Counting to ten", "subject": "numbers", "needs": [], "related": [], "difficulty": 1, "formats": ["story", "listen", "picture", "game"] },
+  { "id": "counting-to-100", "name": "Counting to a hundred", "subject": "numbers", "needs": ["counting-to-10"], "related": [], "difficulty": 2, "formats": ["story", "listen", "picture"] },
+  { "id": "adding-small-numbers", "name": "Adding small numbers", "subject": "numbers", "needs": ["counting-to-10"], "related": [], "difficulty": 2, "formats": ["story", "listen", "picture", "game"] },
+  { "id": "telling-time", "name": "Telling time", "subject": "numbers", "needs": ["counting-to-100"], "related": ["seasons"], "difficulty": 3, "formats": ["story", "listen", "picture"] },
+  { "id": "money-basics", "name": "Money basics", "subject": "numbers", "needs": ["counting-to-100", "adding-small-numbers"], "related": [], "difficulty": 3, "formats": ["story", "listen", "picture", "game"] },
+
+  { "id": "sun-and-rain", "name": "Sun and rain", "subject": "weather", "needs": [], "related": [], "difficulty": 1, "formats": ["story", "listen", "picture"] },
+  { "id": "clouds", "name": "Clouds", "subject": "weather", "needs": [], "related": [], "difficulty": 1, "formats": ["story", "listen", "picture"] },
+  { "id": "seasons", "name": "Seasons", "subject": "weather", "needs": [], "related": ["habitats", "telling-time"], "difficulty": 2, "formats": ["story", "listen", "picture"] },
+  { "id": "weather-and-clothes", "name": "Weather and clothes", "subject": "weather", "needs": ["seasons"], "related": [], "difficulty": 2, "formats": ["story", "listen", "picture"] },
+  { "id": "water-cycle", "name": "The water cycle", "subject": "weather", "needs": ["clouds"], "related": ["food-chains"], "difficulty": 3, "formats": ["story", "listen", "picture"] }
+]

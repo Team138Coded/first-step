@@ -1,0 +1,164 @@
+[
+  {
+    "id": "sample-digital-1",
+    "status": "sample",
+    "domain": "digital",
+    "skillId": "digital-devices",
+    "difficulty": 1,
+    "type": "choose",
+    "prompt": {
+      "text": "You want to phone someone. What do you need to know?",
+      "spoken": "You want to phone someone. What do you need to know?"
+    },
+    "options": [
+      {
+        "text": "Their birthday",
+        "spoken": "Their birthday"
+      },
+      {
+        "text": "Their phone number",
+        "spoken": "Their phone number"
+      }
+    ],
+    "fits": [
+      1
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  },
+  {
+    "id": "sample-digital-2",
+    "status": "sample",
+    "domain": "digital",
+    "skillId": "digital-safety",
+    "difficulty": 2,
+    "type": "choose",
+    "prompt": {
+      "text": "A website asks you to make a password. Which one is safer?",
+      "spoken": "A website asks you to make a password. Which one is safer?"
+    },
+    "options": [
+      {
+        "text": "Your name",
+        "spoken": "Your name"
+      },
+      {
+        "text": "1234",
+        "spoken": "One two three four"
+      },
+      {
+        "text": "A long phrase only you know",
+        "spoken": "A long phrase only you know"
+      }
+    ],
+    "fits": [
+      2
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  },
+  {
+    "id": "sample-digital-3",
+    "status": "sample",
+    "domain": "digital",
+    "skillId": "digital-safety",
+    "difficulty": 3,
+    "type": "choose",
+    "prompt": {
+      "text": "A message says you won a prize and asks for your bank details. What could you do?",
+      "spoken": "A message says you won a prize and asks for your bank details. What could you do?"
+    },
+    "options": [
+      {
+        "text": "Send your details",
+        "spoken": "Send your details"
+      },
+      {
+        "text": "Don't reply, and tell someone you trust",
+        "spoken": "Don't reply, and tell someone you trust"
+      }
+    ],
+    "fits": [
+      1
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  },
+  {
+    "id": "sample-digital-4",
+    "status": "sample",
+    "domain": "digital",
+    "skillId": "digital-devices",
+    "difficulty": 4,
+    "type": "choose",
+    "prompt": {
+      "text": "What does a screen reader do?",
+      "spoken": "What does a screen reader do?"
+    },
+    "options": [
+      {
+        "text": "Makes the screen brighter",
+        "spoken": "Makes the screen brighter"
+      },
+      {
+        "text": "Reads out what is on the screen",
+        "spoken": "Reads out what is on the screen"
+      },
+      {
+        "text": "Cleans the screen",
+        "spoken": "Cleans the screen"
+      }
+    ],
+    "fits": [
+      1
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  },
+  {
+    "id": "sample-digital-5",
+    "status": "sample",
+    "domain": "digital",
+    "skillId": "digital-internet",
+    "difficulty": 5,
+    "type": "choose",
+    "prompt": {
+      "text": "You want to find the bus times for Saturday. Which search would work best?",
+      "spoken": "You want to find the bus times for Saturday. Which search would work best?"
+    },
+    "options": [
+      {
+        "text": "Bus",
+        "spoken": "Bus"
+      },
+      {
+        "text": "When",
+        "spoken": "When"
+      },
+      {
+        "text": "Bus times Saturday",
+        "spoken": "Bus times Saturday"
+      }
+    ],
+    "fits": [
+      2
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  }
+]

@@ -1,0 +1,156 @@
+[
+  {
+    "id": "sample-communication-1",
+    "status": "sample",
+    "domain": "communication",
+    "skillId": "communication-asking",
+    "difficulty": 1,
+    "type": "choose",
+    "prompt": {
+      "text": "You didn't hear what someone said. What could you say?",
+      "spoken": "You didn't hear what someone said. What could you say?"
+    },
+    "options": [
+      {
+        "text": "Goodbye",
+        "spoken": "Goodbye"
+      },
+      {
+        "text": "Could you say that again?",
+        "spoken": "Could you say that again?"
+      }
+    ],
+    "fits": [
+      1
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  },
+  {
+    "id": "sample-communication-2",
+    "status": "sample",
+    "domain": "communication",
+    "skillId": "communication-asking",
+    "difficulty": 2,
+    "type": "choose",
+    "prompt": {
+      "text": "You can't find something in a shop. Who could you ask?",
+      "spoken": "You can't find something in a shop. Who could you ask?"
+    },
+    "options": [
+      {
+        "text": "Someone who works there",
+        "spoken": "Someone who works there"
+      },
+      {
+        "text": "Nobody",
+        "spoken": "Nobody"
+      }
+    ],
+    "fits": [
+      0
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  },
+  {
+    "id": "sample-communication-3",
+    "status": "sample",
+    "domain": "communication",
+    "skillId": "communication-conversation",
+    "difficulty": 3,
+    "type": "choose",
+    "prompt": {
+      "text": "A friend tells you their news. What shows you are listening?",
+      "spoken": "A friend tells you their news. What shows you are listening?"
+    },
+    "options": [
+      {
+        "text": "Talk about something else",
+        "spoken": "Talk about something else"
+      },
+      {
+        "text": "Ask a question about it",
+        "spoken": "Ask a question about it"
+      }
+    ],
+    "fits": [
+      1
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  },
+  {
+    "id": "sample-communication-4",
+    "status": "sample",
+    "domain": "communication",
+    "skillId": "communication-boundaries",
+    "difficulty": 4,
+    "type": "choose",
+    "prompt": {
+      "text": "Someone asks to borrow something you don't want to lend. What could you say?",
+      "spoken": "Someone asks to borrow something you don't want to lend. What could you say?"
+    },
+    "options": [
+      {
+        "text": "No, sorry, I need it",
+        "spoken": "No, sorry, I need it"
+      },
+      {
+        "text": "Say yes anyway",
+        "spoken": "Say yes anyway"
+      }
+    ],
+    "fits": [
+      0
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  },
+  {
+    "id": "sample-communication-5",
+    "status": "sample",
+    "domain": "communication",
+    "skillId": "communication-conversation",
+    "difficulty": 5,
+    "type": "choose",
+    "prompt": {
+      "text": "Two people are talking in a group, and you want to join in. What is a good way?",
+      "spoken": "Two people are talking in a group, and you want to join in. What is a good way?"
+    },
+    "options": [
+      {
+        "text": "Talk over them",
+        "spoken": "Talk over them"
+      },
+      {
+        "text": "Walk away",
+        "spoken": "Walk away"
+      },
+      {
+        "text": "Wait for a gap, then speak",
+        "spoken": "Wait for a gap, then speak"
+      }
+    ],
+    "fits": [
+      2
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  }
+]

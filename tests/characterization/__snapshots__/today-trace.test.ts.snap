@@ -1,0 +1,7742 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Today reducer, golden trace > matches the recorded trace 1`] = `
+[
+  {
+    "action": "open",
+    "day": "2026-01-05",
+    "state": {
+      "current": {
+        "stepId": "nightclothes-off",
+        "taskId": "dressed",
+      },
+      "day": "2026-01-05",
+      "done": {
+        "dressed": [],
+      },
+      "finishedToday": [],
+      "lastStarted": {},
+      "skips": {},
+      "steady": {
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-05",
+          "level": 0,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": true,
+      "kind": "step",
+      "task": "dressed",
+      "text": "Take off your nightclothes",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-05",
+    "state": {
+      "current": {
+        "stepId": "pick-clothes",
+        "taskId": "dressed",
+      },
+      "day": "2026-01-05",
+      "done": {
+        "dressed": [
+          "nightclothes-off",
+        ],
+      },
+      "finishedToday": [],
+      "history": {
+        "dressed": [
+          "2026-01-05",
+        ],
+      },
+      "lastStarted": {
+        "dressed": "2026-01-05",
+      },
+      "skips": {},
+      "steady": {
+        "dressed": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-05",
+          "level": 0,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "dressed",
+      "text": "Pick out today's clothes",
+    },
+  },
+  {
+    "action": "notNow",
+    "day": "2026-01-05",
+    "state": {
+      "current": {
+        "stepId": "walk-to-kitchen",
+        "taskId": "breakfast",
+      },
+      "day": "2026-01-05",
+      "done": {
+        "breakfast": [],
+        "dressed": [
+          "nightclothes-off",
+        ],
+      },
+      "finishedToday": [],
+      "history": {
+        "dressed": [
+          "2026-01-05",
+        ],
+      },
+      "lastStarted": {
+        "dressed": "2026-01-05",
+      },
+      "skips": {
+        "pick-clothes": 1,
+      },
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-05",
+          "level": 0,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-05",
+          "level": 0,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": true,
+      "kind": "step",
+      "task": "breakfast",
+      "text": "Walk to the kitchen",
+    },
+  },
+  {
+    "action": "notNow",
+    "day": "2026-01-05",
+    "state": {
+      "current": {
+        "stepId": "pick-clothes",
+        "taskId": "dressed",
+      },
+      "day": "2026-01-05",
+      "done": {
+        "breakfast": [],
+        "dressed": [
+          "nightclothes-off",
+        ],
+      },
+      "finishedToday": [],
+      "history": {
+        "dressed": [
+          "2026-01-05",
+        ],
+      },
+      "lastStarted": {
+        "dressed": "2026-01-05",
+      },
+      "skips": {
+        "pick-clothes": 1,
+        "walk-to-kitchen": 1,
+      },
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-05",
+          "level": 0,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-05",
+          "level": 0,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "dressed",
+      "text": "Pick out today's clothes",
+    },
+  },
+  {
+    "action": "smaller",
+    "day": "2026-01-05",
+    "state": {
+      "current": {
+        "finerIndex": 0,
+        "reworded": false,
+        "stepId": "pick-clothes",
+        "taskId": "dressed",
+      },
+      "day": "2026-01-05",
+      "done": {
+        "breakfast": [],
+        "dressed": [
+          "nightclothes-off",
+        ],
+      },
+      "finishedToday": [],
+      "history": {
+        "dressed": [
+          "2026-01-05",
+        ],
+      },
+      "lastStarted": {
+        "dressed": "2026-01-05",
+      },
+      "skips": {
+        "pick-clothes": 1,
+        "walk-to-kitchen": 1,
+      },
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-05",
+          "level": 0,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-05",
+          "level": 0,
+          "smallerInARow": 1,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "dressed",
+      "text": "Pick one top",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-05",
+    "state": {
+      "current": {
+        "finerIndex": 1,
+        "reworded": false,
+        "stepId": "pick-clothes",
+        "taskId": "dressed",
+      },
+      "day": "2026-01-05",
+      "done": {
+        "breakfast": [],
+        "dressed": [
+          "nightclothes-off",
+        ],
+      },
+      "finishedToday": [],
+      "history": {
+        "dressed": [
+          "2026-01-05",
+        ],
+      },
+      "lastStarted": {
+        "dressed": "2026-01-05",
+      },
+      "skips": {
+        "pick-clothes": 1,
+        "walk-to-kitchen": 1,
+      },
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-05",
+          "level": 0,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-05",
+          "level": 0,
+          "smallerInARow": 1,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "dressed",
+      "text": "Pick one pair of trousers",
+    },
+  },
+  {
+    "action": "again",
+    "day": "2026-01-05",
+    "state": {
+      "current": {
+        "finerIndex": 1,
+        "reworded": true,
+        "stepId": "pick-clothes",
+        "taskId": "dressed",
+      },
+      "day": "2026-01-05",
+      "done": {
+        "breakfast": [],
+        "dressed": [
+          "nightclothes-off",
+        ],
+      },
+      "finishedToday": [],
+      "history": {
+        "dressed": [
+          "2026-01-05",
+        ],
+      },
+      "lastStarted": {
+        "dressed": "2026-01-05",
+      },
+      "skips": {
+        "pick-clothes": 1,
+        "walk-to-kitchen": 1,
+      },
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-05",
+          "level": 0,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-05",
+          "level": 0,
+          "smallerInARow": 1,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "dressed",
+      "text": "Choose some trousers",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-05",
+    "state": {
+      "current": {
+        "stepId": "top-on",
+        "taskId": "dressed",
+      },
+      "day": "2026-01-05",
+      "done": {
+        "breakfast": [],
+        "dressed": [
+          "nightclothes-off",
+          "pick-clothes",
+        ],
+      },
+      "finishedToday": [],
+      "history": {
+        "dressed": [
+          "2026-01-05",
+        ],
+      },
+      "lastStarted": {
+        "dressed": "2026-01-05",
+      },
+      "skips": {
+        "walk-to-kitchen": 1,
+      },
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-05",
+          "level": 0,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-05",
+          "level": 0,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "dressed",
+      "text": "Put on your top",
+    },
+  },
+  {
+    "action": "open",
+    "day": "2026-01-06",
+    "state": {
+      "current": {
+        "stepId": "nightclothes-off",
+        "taskId": "dressed",
+      },
+      "day": "2026-01-06",
+      "done": {
+        "dressed": [],
+      },
+      "finished": undefined,
+      "finishedToday": [],
+      "history": {
+        "dressed": [
+          "2026-01-05",
+        ],
+      },
+      "lastStarted": {
+        "dressed": "2026-01-05",
+      },
+      "skips": {
+        "walk-to-kitchen": 1,
+      },
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-05",
+          "level": 0,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-06",
+          "level": 0,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": true,
+      "kind": "step",
+      "task": "dressed",
+      "text": "Take off your nightclothes",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-06",
+    "state": {
+      "current": {
+        "stepId": "pick-clothes",
+        "taskId": "dressed",
+      },
+      "day": "2026-01-06",
+      "done": {
+        "dressed": [
+          "nightclothes-off",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [],
+      "history": {
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+        ],
+      },
+      "lastStarted": {
+        "dressed": "2026-01-06",
+      },
+      "skips": {
+        "walk-to-kitchen": 1,
+      },
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-05",
+          "level": 0,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-06",
+          "level": 0,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "dressed",
+      "text": "Pick out today's clothes",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-06",
+    "state": {
+      "current": {
+        "stepId": "top-on",
+        "taskId": "dressed",
+      },
+      "day": "2026-01-06",
+      "done": {
+        "dressed": [
+          "nightclothes-off",
+          "pick-clothes",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [],
+      "history": {
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+        ],
+      },
+      "lastStarted": {
+        "dressed": "2026-01-06",
+      },
+      "skips": {
+        "walk-to-kitchen": 1,
+      },
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-05",
+          "level": 0,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 1,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "dressed",
+      "text": "Put on your top",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-06",
+    "state": {
+      "current": {
+        "stepId": "trousers-on",
+        "taskId": "dressed",
+      },
+      "day": "2026-01-06",
+      "done": {
+        "dressed": [
+          "nightclothes-off",
+          "pick-clothes",
+          "top-on",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [],
+      "history": {
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+        ],
+      },
+      "lastStarted": {
+        "dressed": "2026-01-06",
+      },
+      "skips": {
+        "walk-to-kitchen": 1,
+      },
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-05",
+          "level": 0,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-06",
+          "level": 1,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "dressed",
+      "text": "Put on your trousers",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-06",
+    "state": {
+      "current": {
+        "stepId": "socks-on",
+        "taskId": "dressed",
+      },
+      "day": "2026-01-06",
+      "done": {
+        "dressed": [
+          "nightclothes-off",
+          "pick-clothes",
+          "top-on",
+          "trousers-on",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [],
+      "history": {
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+        ],
+      },
+      "lastStarted": {
+        "dressed": "2026-01-06",
+      },
+      "skips": {
+        "walk-to-kitchen": 1,
+      },
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-05",
+          "level": 0,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-06",
+          "level": 1,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "dressed",
+      "text": "Put on your socks",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-06",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-06",
+      "done": {
+        "dressed": [
+          "nightclothes-off",
+          "pick-clothes",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+      },
+      "finished": "dressed",
+      "finishedToday": [
+        "dressed",
+      ],
+      "history": {
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+        ],
+      },
+      "lastStarted": {
+        "dressed": "2026-01-06",
+      },
+      "skips": {
+        "walk-to-kitchen": 1,
+      },
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-05",
+          "level": 0,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "finished",
+      "line": "That's you dressed.",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-06",
+    "state": {
+      "current": {
+        "stepId": "walk-to-kitchen",
+        "taskId": "breakfast",
+      },
+      "day": "2026-01-06",
+      "done": {
+        "breakfast": [],
+        "dressed": [
+          "nightclothes-off",
+          "pick-clothes",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "dressed",
+      ],
+      "history": {
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+        ],
+      },
+      "lastStarted": {
+        "dressed": "2026-01-06",
+      },
+      "skips": {
+        "walk-to-kitchen": 1,
+      },
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 0,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": true,
+      "kind": "step",
+      "task": "breakfast",
+      "text": "Walk to the kitchen",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-06",
+    "state": {
+      "current": {
+        "stepId": "open-fridge",
+        "taskId": "breakfast",
+      },
+      "day": "2026-01-06",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+        ],
+        "dressed": [
+          "nightclothes-off",
+          "pick-clothes",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "dressed",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-06",
+        "dressed": "2026-01-06",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-06",
+          "level": 0,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "breakfast",
+      "text": "Open the fridge",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-06",
+    "state": {
+      "current": {
+        "stepId": "get-bowl",
+        "taskId": "breakfast",
+      },
+      "day": "2026-01-06",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+        ],
+        "dressed": [
+          "nightclothes-off",
+          "pick-clothes",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "dressed",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-06",
+        "dressed": "2026-01-06",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-06",
+          "level": 0,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "breakfast",
+      "text": "Get a bowl",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-06",
+    "state": {
+      "current": {
+        "stepId": "take-out-milk",
+        "taskId": "breakfast",
+      },
+      "day": "2026-01-06",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+        ],
+        "dressed": [
+          "nightclothes-off",
+          "pick-clothes",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "dressed",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-06",
+        "dressed": "2026-01-06",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 1,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "breakfast",
+      "text": "Take out the milk",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-06",
+    "state": {
+      "current": {
+        "stepId": "pour-cereal",
+        "taskId": "breakfast",
+      },
+      "day": "2026-01-06",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+          "take-out-milk",
+        ],
+        "dressed": [
+          "nightclothes-off",
+          "pick-clothes",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "dressed",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-06",
+        "dressed": "2026-01-06",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-06",
+          "level": 1,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "breakfast",
+      "text": "Pour cereal into the bowl",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-06",
+    "state": {
+      "current": {
+        "stepId": "pour-milk",
+        "taskId": "breakfast",
+      },
+      "day": "2026-01-06",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+          "take-out-milk",
+          "pour-cereal",
+        ],
+        "dressed": [
+          "nightclothes-off",
+          "pick-clothes",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "dressed",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-06",
+        "dressed": "2026-01-06",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-06",
+          "level": 1,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "breakfast",
+      "text": "Pour in the milk",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-06",
+    "state": {
+      "current": {
+        "stepId": "sit-and-eat",
+        "taskId": "breakfast",
+      },
+      "day": "2026-01-06",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+          "take-out-milk",
+          "pour-cereal",
+          "pour-milk",
+        ],
+        "dressed": [
+          "nightclothes-off",
+          "pick-clothes",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "dressed",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-06",
+        "dressed": "2026-01-06",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "breakfast",
+      "text": "Sit down and eat",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-06",
+    "state": {
+      "current": {
+        "stepId": "bowl-in-sink",
+        "taskId": "breakfast",
+      },
+      "day": "2026-01-06",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+          "take-out-milk",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+        ],
+        "dressed": [
+          "nightclothes-off",
+          "pick-clothes",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "dressed",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-06",
+        "dressed": "2026-01-06",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "breakfast",
+      "text": "Put the bowl in the sink",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-06",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-06",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+          "take-out-milk",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "nightclothes-off",
+          "pick-clothes",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+      },
+      "finished": "breakfast",
+      "finishedToday": [
+        "dressed",
+        "breakfast",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-06",
+        "dressed": "2026-01-06",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "finished",
+      "line": "That's breakfast done.",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-06",
+    "state": {
+      "current": {
+        "stepId": "go-to-bathroom",
+        "taskId": "teeth",
+      },
+      "day": "2026-01-06",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+          "take-out-milk",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "nightclothes-off",
+          "pick-clothes",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "dressed",
+        "breakfast",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-06",
+        "dressed": "2026-01-06",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 0,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": true,
+      "kind": "step",
+      "task": "teeth",
+      "text": "Go to the bathroom",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-06",
+    "state": {
+      "current": {
+        "stepId": "pick-up-toothbrush",
+        "taskId": "teeth",
+      },
+      "day": "2026-01-06",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+          "take-out-milk",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "nightclothes-off",
+          "pick-clothes",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "dressed",
+        "breakfast",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+        ],
+        "teeth": [
+          "2026-01-06",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-06",
+        "dressed": "2026-01-06",
+        "teeth": "2026-01-06",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-06",
+          "level": 0,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "teeth",
+      "text": "Pick up your toothbrush",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-06",
+    "state": {
+      "current": {
+        "stepId": "add-toothpaste",
+        "taskId": "teeth",
+      },
+      "day": "2026-01-06",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+          "take-out-milk",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "nightclothes-off",
+          "pick-clothes",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "dressed",
+        "breakfast",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+        ],
+        "teeth": [
+          "2026-01-06",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-06",
+        "dressed": "2026-01-06",
+        "teeth": "2026-01-06",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-06",
+          "level": 0,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "teeth",
+      "text": "Put a small dab of toothpaste on it",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-06",
+    "state": {
+      "current": {
+        "stepId": "brush",
+        "taskId": "teeth",
+      },
+      "day": "2026-01-06",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+          "take-out-milk",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "nightclothes-off",
+          "pick-clothes",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "dressed",
+        "breakfast",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+        ],
+        "teeth": [
+          "2026-01-06",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-06",
+        "dressed": "2026-01-06",
+        "teeth": "2026-01-06",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 1,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "teeth",
+      "text": "Brush for the length of one song",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-06",
+    "state": {
+      "current": {
+        "stepId": "rinse",
+        "taskId": "teeth",
+      },
+      "day": "2026-01-06",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+          "take-out-milk",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "nightclothes-off",
+          "pick-clothes",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "dressed",
+        "breakfast",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+        ],
+        "teeth": [
+          "2026-01-06",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-06",
+        "dressed": "2026-01-06",
+        "teeth": "2026-01-06",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-06",
+          "level": 1,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "teeth",
+      "text": "Rinse your mouth",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-06",
+    "state": {
+      "current": {
+        "stepId": "toothbrush-back",
+        "taskId": "teeth",
+      },
+      "day": "2026-01-06",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+          "take-out-milk",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "nightclothes-off",
+          "pick-clothes",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "dressed",
+        "breakfast",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+        ],
+        "teeth": [
+          "2026-01-06",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-06",
+        "dressed": "2026-01-06",
+        "teeth": "2026-01-06",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-06",
+          "level": 1,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "teeth",
+      "text": "Put the toothbrush back",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-06",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-06",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+          "take-out-milk",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "nightclothes-off",
+          "pick-clothes",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+          "toothbrush-back",
+        ],
+      },
+      "finished": "teeth",
+      "finishedToday": [
+        "dressed",
+        "breakfast",
+        "teeth",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+        ],
+        "teeth": [
+          "2026-01-06",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-06",
+        "dressed": "2026-01-06",
+        "teeth": "2026-01-06",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "finished",
+      "line": "That's your teeth done.",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-06",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-06",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+          "take-out-milk",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "nightclothes-off",
+          "pick-clothes",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+          "toothbrush-back",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "dressed",
+        "breakfast",
+        "teeth",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+        ],
+        "teeth": [
+          "2026-01-06",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-06",
+        "dressed": "2026-01-06",
+        "teeth": "2026-01-06",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "allDone",
+    },
+  },
+  {
+    "action": "open",
+    "day": "2026-01-07",
+    "state": {
+      "current": {
+        "stepId": "get-bowl",
+        "taskId": "breakfast",
+      },
+      "day": "2026-01-07",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+        ],
+        "teeth": [
+          "2026-01-06",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-06",
+        "dressed": "2026-01-06",
+        "teeth": "2026-01-06",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-07",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": true,
+      "kind": "step",
+      "task": "breakfast",
+      "text": "Get a bowl",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-07",
+    "state": {
+      "current": {
+        "stepId": "take-out-milk",
+        "taskId": "breakfast",
+      },
+      "day": "2026-01-07",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+        ],
+        "teeth": [
+          "2026-01-06",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-07",
+        "dressed": "2026-01-06",
+        "teeth": "2026-01-06",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "breakfast",
+      "text": "Take out the milk",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-07",
+    "state": {
+      "current": {
+        "stepId": "pour-cereal",
+        "taskId": "breakfast",
+      },
+      "day": "2026-01-07",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+          "take-out-milk",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+        ],
+        "teeth": [
+          "2026-01-06",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-07",
+        "dressed": "2026-01-06",
+        "teeth": "2026-01-06",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "breakfast",
+      "text": "Pour cereal into the bowl",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-07",
+    "state": {
+      "current": {
+        "stepId": "pour-milk",
+        "taskId": "breakfast",
+      },
+      "day": "2026-01-07",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+          "take-out-milk",
+          "pour-cereal",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+        ],
+        "teeth": [
+          "2026-01-06",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-07",
+        "dressed": "2026-01-06",
+        "teeth": "2026-01-06",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "breakfast",
+      "text": "Pour in the milk",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-07",
+    "state": {
+      "current": {
+        "stepId": "sit-and-eat",
+        "taskId": "breakfast",
+      },
+      "day": "2026-01-07",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+          "take-out-milk",
+          "pour-cereal",
+          "pour-milk",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+        ],
+        "teeth": [
+          "2026-01-06",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-07",
+        "dressed": "2026-01-06",
+        "teeth": "2026-01-06",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-07",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "breakfast",
+      "text": "Sit down and eat",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-07",
+    "state": {
+      "current": {
+        "stepId": "bowl-in-sink",
+        "taskId": "breakfast",
+      },
+      "day": "2026-01-07",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+          "take-out-milk",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+        ],
+        "teeth": [
+          "2026-01-06",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-07",
+        "dressed": "2026-01-06",
+        "teeth": "2026-01-06",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-07",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "breakfast",
+      "text": "Put the bowl in the sink",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-07",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-07",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+          "take-out-milk",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+      },
+      "finished": "breakfast",
+      "finishedToday": [
+        "breakfast",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+        ],
+        "teeth": [
+          "2026-01-06",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-07",
+        "dressed": "2026-01-06",
+        "teeth": "2026-01-06",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-07",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "finished",
+      "line": "That's breakfast done.",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-07",
+    "state": {
+      "current": {
+        "stepId": "top-on",
+        "taskId": "dressed",
+      },
+      "day": "2026-01-07",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+          "take-out-milk",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+        ],
+        "teeth": [
+          "2026-01-06",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-07",
+        "dressed": "2026-01-06",
+        "teeth": "2026-01-06",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-07",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-07",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": true,
+      "kind": "step",
+      "task": "dressed",
+      "text": "Put on your top",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-07",
+    "state": {
+      "current": {
+        "stepId": "trousers-on",
+        "taskId": "dressed",
+      },
+      "day": "2026-01-07",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+          "take-out-milk",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "teeth": [
+          "2026-01-06",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-07",
+        "dressed": "2026-01-07",
+        "teeth": "2026-01-06",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-07",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-07",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "dressed",
+      "text": "Put on your trousers",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-07",
+    "state": {
+      "current": {
+        "stepId": "socks-on",
+        "taskId": "dressed",
+      },
+      "day": "2026-01-07",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+          "take-out-milk",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "teeth": [
+          "2026-01-06",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-07",
+        "dressed": "2026-01-07",
+        "teeth": "2026-01-06",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-07",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-07",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "dressed",
+      "text": "Put on your socks",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-07",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-07",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+          "take-out-milk",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+      },
+      "finished": "dressed",
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "teeth": [
+          "2026-01-06",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-07",
+        "dressed": "2026-01-07",
+        "teeth": "2026-01-06",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-07",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-06",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "finished",
+      "line": "That's you dressed.",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-07",
+    "state": {
+      "current": {
+        "stepId": "add-toothpaste",
+        "taskId": "teeth",
+      },
+      "day": "2026-01-07",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+          "take-out-milk",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "teeth": [
+          "2026-01-06",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-07",
+        "dressed": "2026-01-07",
+        "teeth": "2026-01-06",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-07",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-07",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": true,
+      "kind": "step",
+      "task": "teeth",
+      "text": "Put a small dab of toothpaste on it",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-07",
+    "state": {
+      "current": {
+        "stepId": "brush",
+        "taskId": "teeth",
+      },
+      "day": "2026-01-07",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+          "take-out-milk",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-07",
+        "dressed": "2026-01-07",
+        "teeth": "2026-01-07",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-07",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-07",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "teeth",
+      "text": "Brush for the length of one song",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-07",
+    "state": {
+      "current": {
+        "stepId": "rinse",
+        "taskId": "teeth",
+      },
+      "day": "2026-01-07",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+          "take-out-milk",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-07",
+        "dressed": "2026-01-07",
+        "teeth": "2026-01-07",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-07",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-07",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "teeth",
+      "text": "Rinse your mouth",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-07",
+    "state": {
+      "current": {
+        "stepId": "toothbrush-back",
+        "taskId": "teeth",
+      },
+      "day": "2026-01-07",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+          "take-out-milk",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-07",
+        "dressed": "2026-01-07",
+        "teeth": "2026-01-07",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-07",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "teeth",
+      "text": "Put the toothbrush back",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-07",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-07",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+          "take-out-milk",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+          "toothbrush-back",
+        ],
+      },
+      "finished": "teeth",
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+        "teeth",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-07",
+        "dressed": "2026-01-07",
+        "teeth": "2026-01-07",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-07",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "finished",
+      "line": "That's your teeth done.",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-07",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-07",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+          "take-out-milk",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+          "toothbrush-back",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+        "teeth",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-07",
+        "dressed": "2026-01-07",
+        "teeth": "2026-01-07",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-07",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "allDone",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-07",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-07",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+          "take-out-milk",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+          "toothbrush-back",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+        "teeth",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-07",
+        "dressed": "2026-01-07",
+        "teeth": "2026-01-07",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-07",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "allDone",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-07",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-07",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+          "take-out-milk",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+          "toothbrush-back",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+        "teeth",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-07",
+        "dressed": "2026-01-07",
+        "teeth": "2026-01-07",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-07",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "allDone",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-07",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-07",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+          "take-out-milk",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+          "toothbrush-back",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+        "teeth",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-07",
+        "dressed": "2026-01-07",
+        "teeth": "2026-01-07",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-07",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "allDone",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-07",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-07",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+          "take-out-milk",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+          "toothbrush-back",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+        "teeth",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-07",
+        "dressed": "2026-01-07",
+        "teeth": "2026-01-07",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-07",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "allDone",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-07",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-07",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+          "take-out-milk",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+          "toothbrush-back",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+        "teeth",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-07",
+        "dressed": "2026-01-07",
+        "teeth": "2026-01-07",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-07",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "allDone",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-07",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-07",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "get-bowl",
+          "take-out-milk",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+          "toothbrush-back",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+        "teeth",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-07",
+        "dressed": "2026-01-07",
+        "teeth": "2026-01-07",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-07",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "allDone",
+    },
+  },
+  {
+    "action": "open",
+    "day": "2026-01-08",
+    "state": {
+      "current": {
+        "stepId": "pour-cereal",
+        "taskId": "breakfast",
+      },
+      "day": "2026-01-08",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-07",
+        "dressed": "2026-01-07",
+        "teeth": "2026-01-07",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-08",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": true,
+      "kind": "step",
+      "task": "breakfast",
+      "text": "Pour cereal into the bowl",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-08",
+    "state": {
+      "current": {
+        "stepId": "pour-milk",
+        "taskId": "breakfast",
+      },
+      "day": "2026-01-08",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-08",
+        "dressed": "2026-01-07",
+        "teeth": "2026-01-07",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-08",
+          "level": 5,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "breakfast",
+      "text": "Pour in the milk",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-08",
+    "state": {
+      "current": {
+        "stepId": "sit-and-eat",
+        "taskId": "breakfast",
+      },
+      "day": "2026-01-08",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-08",
+        "dressed": "2026-01-07",
+        "teeth": "2026-01-07",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-08",
+          "level": 5,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "breakfast",
+      "text": "Sit down and eat",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-08",
+    "state": {
+      "current": {
+        "stepId": "bowl-in-sink",
+        "taskId": "breakfast",
+      },
+      "day": "2026-01-08",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-08",
+        "dressed": "2026-01-07",
+        "teeth": "2026-01-07",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-08",
+          "level": 5,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "breakfast",
+      "text": "Put the bowl in the sink",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-08",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-08",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+      },
+      "finished": "breakfast",
+      "finishedToday": [
+        "breakfast",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-08",
+        "dressed": "2026-01-07",
+        "teeth": "2026-01-07",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-08",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "finished",
+      "line": "That's breakfast done.",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-08",
+    "state": {
+      "current": {
+        "stepId": "trousers-on",
+        "taskId": "dressed",
+      },
+      "day": "2026-01-08",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-08",
+        "dressed": "2026-01-07",
+        "teeth": "2026-01-07",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-08",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-08",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": true,
+      "kind": "step",
+      "task": "dressed",
+      "text": "Put on your trousers",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-08",
+    "state": {
+      "current": {
+        "stepId": "socks-on",
+        "taskId": "dressed",
+      },
+      "day": "2026-01-08",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-08",
+        "dressed": "2026-01-08",
+        "teeth": "2026-01-07",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-08",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-08",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "dressed",
+      "text": "Put on your socks",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-08",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-08",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+      },
+      "finished": "dressed",
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-08",
+        "dressed": "2026-01-08",
+        "teeth": "2026-01-07",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-08",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-08",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-07",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "finished",
+      "line": "That's you dressed.",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-08",
+    "state": {
+      "current": {
+        "stepId": "brush",
+        "taskId": "teeth",
+      },
+      "day": "2026-01-08",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-08",
+        "dressed": "2026-01-08",
+        "teeth": "2026-01-07",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-08",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-08",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-08",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": true,
+      "kind": "step",
+      "task": "teeth",
+      "text": "Brush for the length of one song",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-08",
+    "state": {
+      "current": {
+        "stepId": "rinse",
+        "taskId": "teeth",
+      },
+      "day": "2026-01-08",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-08",
+        "dressed": "2026-01-08",
+        "teeth": "2026-01-08",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-08",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-08",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-08",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "teeth",
+      "text": "Rinse your mouth",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-08",
+    "state": {
+      "current": {
+        "stepId": "toothbrush-back",
+        "taskId": "teeth",
+      },
+      "day": "2026-01-08",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-08",
+        "dressed": "2026-01-08",
+        "teeth": "2026-01-08",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-08",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-08",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-08",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "teeth",
+      "text": "Put the toothbrush back",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-08",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-08",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+          "toothbrush-back",
+        ],
+      },
+      "finished": "teeth",
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+        "teeth",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-08",
+        "dressed": "2026-01-08",
+        "teeth": "2026-01-08",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-08",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-08",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-08",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "finished",
+      "line": "That's your teeth done.",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-08",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-08",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+          "toothbrush-back",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+        "teeth",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-08",
+        "dressed": "2026-01-08",
+        "teeth": "2026-01-08",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-08",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-08",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-08",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "allDone",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-08",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-08",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+          "toothbrush-back",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+        "teeth",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-08",
+        "dressed": "2026-01-08",
+        "teeth": "2026-01-08",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-08",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-08",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-08",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "allDone",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-08",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-08",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+          "toothbrush-back",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+        "teeth",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-08",
+        "dressed": "2026-01-08",
+        "teeth": "2026-01-08",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-08",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-08",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-08",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "allDone",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-08",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-08",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+          "toothbrush-back",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+        "teeth",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-08",
+        "dressed": "2026-01-08",
+        "teeth": "2026-01-08",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-08",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-08",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-08",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "allDone",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-08",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-08",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+          "toothbrush-back",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+        "teeth",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-08",
+        "dressed": "2026-01-08",
+        "teeth": "2026-01-08",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-08",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-08",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-08",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "allDone",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-08",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-08",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+          "toothbrush-back",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+        "teeth",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-08",
+        "dressed": "2026-01-08",
+        "teeth": "2026-01-08",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-08",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-08",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-08",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "allDone",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-08",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-08",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+          "toothbrush-back",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+        "teeth",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-08",
+        "dressed": "2026-01-08",
+        "teeth": "2026-01-08",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-08",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-08",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-08",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "allDone",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-08",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-08",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+          "toothbrush-back",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+        "teeth",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-08",
+        "dressed": "2026-01-08",
+        "teeth": "2026-01-08",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-08",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-08",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-08",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "allDone",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-08",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-08",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+          "toothbrush-back",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+        "teeth",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-08",
+        "dressed": "2026-01-08",
+        "teeth": "2026-01-08",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-08",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-08",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-08",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "allDone",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-08",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-08",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+          "toothbrush-back",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+        "teeth",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-08",
+        "dressed": "2026-01-08",
+        "teeth": "2026-01-08",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-08",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-08",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-08",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "allDone",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-08",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-08",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+          "toothbrush-back",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+        "teeth",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-08",
+        "dressed": "2026-01-08",
+        "teeth": "2026-01-08",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-08",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-08",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-08",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "allDone",
+    },
+  },
+  {
+    "action": "open",
+    "day": "2026-01-12",
+    "state": {
+      "current": {
+        "stepId": "pour-milk",
+        "taskId": "breakfast",
+      },
+      "day": "2026-01-12",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-08",
+        "dressed": "2026-01-08",
+        "teeth": "2026-01-08",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 5,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-08",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-08",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": true,
+      "kind": "step",
+      "task": "breakfast",
+      "text": "Pour in the milk",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-12",
+    "state": {
+      "current": {
+        "stepId": "sit-and-eat",
+        "taskId": "breakfast",
+      },
+      "day": "2026-01-12",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-12",
+        "dressed": "2026-01-08",
+        "teeth": "2026-01-08",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-12",
+          "level": 5,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-08",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-08",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "breakfast",
+      "text": "Sit down and eat",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-12",
+    "state": {
+      "current": {
+        "stepId": "bowl-in-sink",
+        "taskId": "breakfast",
+      },
+      "day": "2026-01-12",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-12",
+        "dressed": "2026-01-08",
+        "teeth": "2026-01-08",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-12",
+          "level": 5,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-08",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-08",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "breakfast",
+      "text": "Put the bowl in the sink",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-12",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-12",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+      },
+      "finished": "breakfast",
+      "finishedToday": [
+        "breakfast",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-12",
+        "dressed": "2026-01-08",
+        "teeth": "2026-01-08",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-08",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-08",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "finished",
+      "line": "That's breakfast done.",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-12",
+    "state": {
+      "current": {
+        "stepId": "top-on",
+        "taskId": "dressed",
+      },
+      "day": "2026-01-12",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-12",
+        "dressed": "2026-01-08",
+        "teeth": "2026-01-08",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-08",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": true,
+      "kind": "step",
+      "task": "dressed",
+      "text": "Put on your top",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-12",
+    "state": {
+      "current": {
+        "stepId": "trousers-on",
+        "taskId": "dressed",
+      },
+      "day": "2026-01-12",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-12",
+        "dressed": "2026-01-12",
+        "teeth": "2026-01-08",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-12",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-08",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "dressed",
+      "text": "Put on your trousers",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-12",
+    "state": {
+      "current": {
+        "stepId": "socks-on",
+        "taskId": "dressed",
+      },
+      "day": "2026-01-12",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-12",
+        "dressed": "2026-01-12",
+        "teeth": "2026-01-08",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-12",
+          "level": 2,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-08",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "dressed",
+      "text": "Put on your socks",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-12",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-12",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+      },
+      "finished": "dressed",
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-12",
+        "dressed": "2026-01-12",
+        "teeth": "2026-01-08",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-08",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "finished",
+      "line": "That's you dressed.",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-12",
+    "state": {
+      "current": {
+        "stepId": "brush",
+        "taskId": "teeth",
+      },
+      "day": "2026-01-12",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-12",
+        "dressed": "2026-01-12",
+        "teeth": "2026-01-08",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": true,
+      "kind": "step",
+      "task": "teeth",
+      "text": "Brush for the length of one song",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-12",
+    "state": {
+      "current": {
+        "stepId": "rinse",
+        "taskId": "teeth",
+      },
+      "day": "2026-01-12",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-12",
+        "dressed": "2026-01-12",
+        "teeth": "2026-01-12",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 1,
+          "lastActive": "2026-01-12",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "teeth",
+      "text": "Rinse your mouth",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-12",
+    "state": {
+      "current": {
+        "stepId": "toothbrush-back",
+        "taskId": "teeth",
+      },
+      "day": "2026-01-12",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-12",
+        "dressed": "2026-01-12",
+        "teeth": "2026-01-12",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 2,
+          "lastActive": "2026-01-12",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "first": false,
+      "kind": "step",
+      "task": "teeth",
+      "text": "Put the toothbrush back",
+    },
+  },
+  {
+    "action": "done",
+    "day": "2026-01-12",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-12",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+          "toothbrush-back",
+        ],
+      },
+      "finished": "teeth",
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+        "teeth",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-12",
+        "dressed": "2026-01-12",
+        "teeth": "2026-01-12",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "finished",
+      "line": "That's your teeth done.",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-12",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-12",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+          "toothbrush-back",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+        "teeth",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-12",
+        "dressed": "2026-01-12",
+        "teeth": "2026-01-12",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "allDone",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-12",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-12",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+          "toothbrush-back",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+        "teeth",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-12",
+        "dressed": "2026-01-12",
+        "teeth": "2026-01-12",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "allDone",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-12",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-12",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+          "toothbrush-back",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+        "teeth",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-12",
+        "dressed": "2026-01-12",
+        "teeth": "2026-01-12",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "allDone",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-12",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-12",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+          "toothbrush-back",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+        "teeth",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-12",
+        "dressed": "2026-01-12",
+        "teeth": "2026-01-12",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "allDone",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-12",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-12",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+          "toothbrush-back",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+        "teeth",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-12",
+        "dressed": "2026-01-12",
+        "teeth": "2026-01-12",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "allDone",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-12",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-12",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+          "toothbrush-back",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+        "teeth",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-12",
+        "dressed": "2026-01-12",
+        "teeth": "2026-01-12",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "allDone",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-12",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-12",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+          "toothbrush-back",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+        "teeth",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-12",
+        "dressed": "2026-01-12",
+        "teeth": "2026-01-12",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "allDone",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-12",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-12",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+          "toothbrush-back",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+        "teeth",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-12",
+        "dressed": "2026-01-12",
+        "teeth": "2026-01-12",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "allDone",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-12",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-12",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+          "toothbrush-back",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+        "teeth",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-12",
+        "dressed": "2026-01-12",
+        "teeth": "2026-01-12",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "allDone",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-12",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-12",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+          "toothbrush-back",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+        "teeth",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-12",
+        "dressed": "2026-01-12",
+        "teeth": "2026-01-12",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "allDone",
+    },
+  },
+  {
+    "action": "start",
+    "day": "2026-01-12",
+    "state": {
+      "current": undefined,
+      "day": "2026-01-12",
+      "done": {
+        "breakfast": [
+          "walk-to-kitchen",
+          "open-fridge",
+          "take-out-milk",
+          "get-bowl",
+          "pour-cereal",
+          "pour-milk",
+          "sit-and-eat",
+          "bowl-in-sink",
+        ],
+        "dressed": [
+          "pick-clothes",
+          "nightclothes-off",
+          "top-on",
+          "trousers-on",
+          "socks-on",
+        ],
+        "teeth": [
+          "go-to-bathroom",
+          "pick-up-toothbrush",
+          "add-toothpaste",
+          "brush",
+          "rinse",
+          "toothbrush-back",
+        ],
+      },
+      "finished": undefined,
+      "finishedToday": [
+        "breakfast",
+        "dressed",
+        "teeth",
+      ],
+      "history": {
+        "breakfast": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "dressed": [
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+        "teeth": [
+          "2026-01-06",
+          "2026-01-07",
+          "2026-01-08",
+          "2026-01-12",
+        ],
+      },
+      "lastStarted": {
+        "breakfast": "2026-01-12",
+        "dressed": "2026-01-12",
+        "teeth": "2026-01-12",
+      },
+      "skips": {},
+      "steady": {
+        "breakfast": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 6,
+          "smallerInARow": 0,
+        },
+        "dressed": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 3,
+          "smallerInARow": 0,
+        },
+        "teeth": {
+          "doneInARow": 0,
+          "lastActive": "2026-01-12",
+          "level": 4,
+          "smallerInARow": 0,
+        },
+      },
+      "version": 1,
+    },
+    "view": {
+      "kind": "allDone",
+    },
+  },
+]
+`;

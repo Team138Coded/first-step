@@ -1,0 +1,30 @@
+[
+  {
+    "id": "routines",
+    "name": "Everyday routines and planning"
+  },
+  {
+    "id": "focus",
+    "name": "Focus and executive skills"
+  },
+  {
+    "id": "reading",
+    "name": "Reading and language"
+  },
+  {
+    "id": "numbers",
+    "name": "Numbers and money"
+  },
+  {
+    "id": "communication",
+    "name": "Communication and social skills"
+  },
+  {
+    "id": "emotions",
+    "name": "Emotions and regulation"
+  },
+  {
+    "id": "digital",
+    "name": "Digital skills"
+  }
+]

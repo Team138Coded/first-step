@@ -1,0 +1,124 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`demo week matches the recorded frames 1`] = `
+[
+  {
+    "day": "Monday",
+    "formats": {},
+    "line": "First Step offers Sam one small first step, not a list.",
+    "marks": [],
+    "mastery": {},
+    "step": "Walk to the kitchen",
+  },
+  {
+    "day": "Monday",
+    "formats": {},
+    "line": "Sam says "not now". First Step offers something else, with no comment.",
+    "marks": [],
+    "mastery": {},
+    "step": "Go to the bathroom",
+  },
+  {
+    "day": "Tuesday",
+    "formats": {},
+    "line": ""Walk to the kitchen" still feels big, so Sam skips it again.",
+    "marks": [],
+    "mastery": {},
+    "step": "Go to the bathroom",
+  },
+  {
+    "day": "Wednesday",
+    "formats": {},
+    "line": "Skipped twice, so it comes back smaller: "Stand up".",
+    "marks": [
+      "smaller",
+    ],
+    "mastery": {},
+    "step": "Stand up",
+  },
+  {
+    "day": "Wednesday",
+    "formats": {},
+    "line": "Sam does three steps in a row. Next time, breakfast starts a little further along.",
+    "marks": [
+      "rise",
+    ],
+    "mastery": {},
+    "step": "Take out the milk",
+  },
+  {
+    "day": "Thursday",
+    "formats": {},
+    "line": "Breakfast now starts at "Open the fridge". It trusts the walk to the kitchen comes easily now.",
+    "marks": [],
+    "mastery": {},
+    "step": "Open the fridge",
+  },
+  {
+    "day": "Thursday",
+    "formats": {
+      "listen": 2,
+    },
+    "line": "In Learn, four small ideas about animal names. One answer didn't fit, so it got a simpler way. No marks.",
+    "marks": [],
+    "mastery": {
+      "animal-names": 0.52890625,
+    },
+    "step": "Open the fridge",
+  },
+  {
+    "day": "Friday",
+    "formats": {
+      "listen": 4,
+    },
+    "line": "Another lesson, and Sam now knows animal names well. See Sam's path below.",
+    "marks": [
+      "comfortable",
+    ],
+    "mastery": {
+      "animal-names": 0.8509429931640625,
+    },
+    "step": "Open the fridge",
+  },
+  {
+    "day": "Friday",
+    "formats": {
+      "listen": 4,
+    },
+    "line": "A new piece appears on Sam's path: where animals live. It offers: "Since you know animal names well, want to see where animals live?"",
+    "marks": [
+      "newSubject",
+    ],
+    "mastery": {
+      "animal-names": 0.8509429931640625,
+    },
+    "step": "Open the fridge",
+  },
+  {
+    "day": "Monday",
+    "formats": {
+      "listen": 4,
+    },
+    "line": "A few quiet days. No guilt: today starts one step smaller, at "Walk to the kitchen".",
+    "marks": [
+      "drop",
+    ],
+    "mastery": {
+      "animal-names": 0.8509429931640625,
+    },
+    "step": "Walk to the kitchen",
+  },
+  {
+    "day": "Monday",
+    "formats": {
+      "listen": 4,
+    },
+    "line": "That's First Step: one small step at a time, rules you can read, and no scores anywhere.",
+    "marks": [],
+    "mastery": {
+      "animal-names": 0.8509429931640625,
+    },
+    "step": "Walk to the kitchen",
+  },
+]
+`;

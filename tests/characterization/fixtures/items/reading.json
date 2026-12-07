@@ -1,0 +1,164 @@
+[
+  {
+    "id": "sample-reading-1",
+    "status": "sample",
+    "domain": "reading",
+    "skillId": "reading-vocabulary",
+    "difficulty": 1,
+    "type": "choose",
+    "prompt": {
+      "text": "Which word means the same as begin?",
+      "spoken": "Which word means the same as begin?"
+    },
+    "options": [
+      {
+        "text": "Finish",
+        "spoken": "Finish"
+      },
+      {
+        "text": "Start",
+        "spoken": "Start"
+      }
+    ],
+    "fits": [
+      1
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  },
+  {
+    "id": "sample-reading-2",
+    "status": "sample",
+    "domain": "reading",
+    "skillId": "reading-comprehension",
+    "difficulty": 2,
+    "type": "choose",
+    "prompt": {
+      "text": "Sam put on a coat because it was cold. Why did Sam put on a coat?",
+      "spoken": "Sam put on a coat because it was cold. Why did Sam put on a coat?"
+    },
+    "options": [
+      {
+        "text": "It was raining",
+        "spoken": "It was raining"
+      },
+      {
+        "text": "Sam was going to bed",
+        "spoken": "Sam was going to bed"
+      },
+      {
+        "text": "It was cold",
+        "spoken": "It was cold"
+      }
+    ],
+    "fits": [
+      2
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  },
+  {
+    "id": "sample-reading-3",
+    "status": "sample",
+    "domain": "reading",
+    "skillId": "reading-vocabulary",
+    "difficulty": 3,
+    "type": "choose",
+    "prompt": {
+      "text": "Which word means the opposite of quiet?",
+      "spoken": "Which word means the opposite of quiet?"
+    },
+    "options": [
+      {
+        "text": "Loud",
+        "spoken": "Loud"
+      },
+      {
+        "text": "Calm",
+        "spoken": "Calm"
+      },
+      {
+        "text": "Soft",
+        "spoken": "Soft"
+      }
+    ],
+    "fits": [
+      0
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  },
+  {
+    "id": "sample-reading-4",
+    "status": "sample",
+    "domain": "reading",
+    "skillId": "reading-listening",
+    "difficulty": 4,
+    "type": "choose",
+    "prompt": {
+      "text": "The shop opens at nine, but on Sundays it opens at ten. It is Sunday. When does the shop open?",
+      "spoken": "The shop opens at nine, but on Sundays it opens at ten. It is Sunday. When does the shop open?"
+    },
+    "options": [
+      {
+        "text": "Ten",
+        "spoken": "Ten"
+      },
+      {
+        "text": "Nine",
+        "spoken": "Nine"
+      }
+    ],
+    "fits": [
+      0
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  },
+  {
+    "id": "sample-reading-5",
+    "status": "sample",
+    "domain": "reading",
+    "skillId": "reading-comprehension",
+    "difficulty": 5,
+    "type": "choose",
+    "prompt": {
+      "text": "Maya was so tired that the stairs felt like a mountain. What does this mean?",
+      "spoken": "Maya was so tired that the stairs felt like a mountain. What does this mean?"
+    },
+    "options": [
+      {
+        "text": "Maya lives on a mountain",
+        "spoken": "Maya lives on a mountain"
+      },
+      {
+        "text": "The stairs were very tall",
+        "spoken": "The stairs were very tall"
+      },
+      {
+        "text": "Climbing the stairs felt very hard",
+        "spoken": "Climbing the stairs felt very hard"
+      }
+    ],
+    "fits": [
+      2
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  }
+]

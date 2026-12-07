@@ -1,0 +1,168 @@
+[
+  {
+    "id": "sample-numbers-1",
+    "status": "sample",
+    "domain": "numbers",
+    "skillId": "numbers-counting",
+    "difficulty": 1,
+    "type": "choose",
+    "prompt": {
+      "text": "What is two and one more?",
+      "spoken": "What is two and one more?"
+    },
+    "options": [
+      {
+        "text": "Two",
+        "spoken": "Two"
+      },
+      {
+        "text": "Three",
+        "spoken": "Three"
+      }
+    ],
+    "fits": [
+      1
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  },
+  {
+    "id": "sample-numbers-2",
+    "status": "sample",
+    "domain": "numbers",
+    "skillId": "numbers-counting",
+    "difficulty": 2,
+    "type": "choose",
+    "prompt": {
+      "text": "You have five coins. You spend two. How many coins are left?",
+      "spoken": "You have five coins. You spend two. How many coins are left?"
+    },
+    "options": [
+      {
+        "text": "Seven",
+        "spoken": "Seven"
+      },
+      {
+        "text": "Two",
+        "spoken": "Two"
+      },
+      {
+        "text": "Three",
+        "spoken": "Three"
+      }
+    ],
+    "fits": [
+      2
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  },
+  {
+    "id": "sample-numbers-3",
+    "status": "sample",
+    "domain": "numbers",
+    "skillId": "numbers-daily-maths",
+    "difficulty": 3,
+    "type": "choose",
+    "prompt": {
+      "text": "A drink costs 3 coins and a snack costs 4 coins. How many coins for both?",
+      "spoken": "A drink costs 3 coins and a snack costs 4 coins. How many coins for both?"
+    },
+    "options": [
+      {
+        "text": "Seven",
+        "spoken": "Seven"
+      },
+      {
+        "text": "Twelve",
+        "spoken": "Twelve"
+      },
+      {
+        "text": "One",
+        "spoken": "One"
+      }
+    ],
+    "fits": [
+      0
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  },
+  {
+    "id": "sample-numbers-4",
+    "status": "sample",
+    "domain": "numbers",
+    "skillId": "numbers-budgeting",
+    "difficulty": 4,
+    "type": "choose",
+    "prompt": {
+      "text": "You have 20 coins for 5 days. You want to spend the same each day. How many coins is that each day?",
+      "spoken": "You have 20 coins for 5 days. You want to spend the same each day. How many coins is that each day?"
+    },
+    "options": [
+      {
+        "text": "Five",
+        "spoken": "Five"
+      },
+      {
+        "text": "Four",
+        "spoken": "Four"
+      },
+      {
+        "text": "Fifteen",
+        "spoken": "Fifteen"
+      }
+    ],
+    "fits": [
+      1
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  },
+  {
+    "id": "sample-numbers-5",
+    "status": "sample",
+    "domain": "numbers",
+    "skillId": "numbers-measuring",
+    "difficulty": 5,
+    "type": "choose",
+    "prompt": {
+      "text": "A recipe for 2 people needs 3 eggs. How many eggs do you need for 4 people?",
+      "spoken": "A recipe for 2 people needs 3 eggs. How many eggs do you need for 4 people?"
+    },
+    "options": [
+      {
+        "text": "Five",
+        "spoken": "Five"
+      },
+      {
+        "text": "Seven",
+        "spoken": "Seven"
+      },
+      {
+        "text": "Six",
+        "spoken": "Six"
+      }
+    ],
+    "fits": [
+      2
+    ],
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "sightFree": true
+  }
+]

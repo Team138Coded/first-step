@@ -1,0 +1,29 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`check-in schedule, golden trace > noOverlap 1`] = `
+{
+  "sentence": "No time fits both windows yet. A longer window or a shorter gap would help.",
+  "times": [],
+}
+`;
+
+exports[`check-in schedule, golden trace > normal 1`] = `
+{
+  "sentence": "Check-ins could be at nine in the morning, half past ten in the morning and noon.",
+  "times": [
+    540,
+    630,
+    720,
+  ],
+}
+`;
+
+exports[`check-in schedule, golden trace > tight 1`] = `
+{
+  "sentence": "Check-ins could be at nine in the morning and four in the afternoon.",
+  "times": [
+    540,
+    960,
+  ],
+}
+`;
