@@ -1,67 +1,56 @@
-# CLAUDE.md
+# First Step: project rules for Claude Code
 
-You are building **First Step**, a voice-first web app that helps people who struggle to start things (ADHD, autism, intellectual disabilities, blindness or low vision). It is an open-source portfolio project that the author wants to be genuinely good and genuinely useful, not a demo. Build it with care.
+## Files and which wins (read all four before any work)
+1. ALGORITHMS.md: the full project brief (from the course proposal) and the algorithm specs.
+2. PRODUCT.md: behaviour, modes, accessibility, build phases.
+3. DESIGN.md: theme, components, screens, audio, and the required story. Visual and narrative only.
+If two files disagree, the earlier one wins. Items marked CONFIRM are decided by the owners:
+ask, never guess. No other document is needed.
 
-Read these first, in order: `PRODUCT.md` (what and why), `DESIGN.md` (how it looks and sounds), `BUILD_PLAN.md` (the order of work).
+## What this is
+A Design & Analysis of Algorithms course project: an audio-first task-initiation assistant
+(break tasks into tiny steps, surface the easiest first, adapt over time) plus a learning
+add-on (no-marks baseline, then adaptive, progressively harder courses). It needs a working
+prototype for a semester demo and evidence (tests, complexity, benchmarks) for a report.
 
-## The one-line test
+## Existing code: preserve what works
+- A working app may already exist in this folder. Do not start from scratch.
+- Never delete, rewrite or move working code without my approval. Prefer small edits and adapting
+  what is there over replacing it. Work on the git branch `restructure`, commit in small steps,
+  and never touch the main branch.
+- Before changing any existing behaviour, write characterization tests that capture what it does
+  now. After the change, they must still pass unless I approved a behaviour change.
+- Keep a MIGRATION_PLAN.md table: each existing file or feature, its verdict (KEEP, ADAPT, REPLACE,
+  DELETE), the reason, and the spec it maps to. Update it as you go.
+- If existing code already implements an algorithm, map it to ALGORITHMS.md, keep what matches,
+  fix what differs, and add what is missing.
 
-Every decision should make it easier for a person to take **one small step without feeling judged**. If a feature adds pressure, clutter, or a score, cut it.
+## Rules
+- Core algorithms live in src/core/ as a pure TypeScript library with no UI imports, with unit
+  tests, documented complexity and a CLI demo. Build and test them before the UI.
+- Core logic is deterministic and rule-based. No machine learning in the core.
+- Audio-first, never audio-only. Voice is default; text and touch are always available.
+- If a screen reader is running, do not auto-speak with the app's own voice.
+- Motivate and encourage; never punish or lock out. A broken streak lowers the entry point
+  kindly and is never shown as a loss.
+- The learning baseline has no marks. Show only plain words, never scores.
+- The story in DESIGN.md is required and must appear in the product at the moments listed
+  there. Functional screens stay literal and plain; the story never hides instructions.
+- Use the exact tokens, contrast rules and components in DESIGN.md. No ad-hoc colours.
+- No medical, medication or safety-critical instructions in the prototype.
+- No clinical, educational or neuroscience claims in UI or copy.
+- All task steps, lessons, concept graphs and story text are clearly marked sample content until
+  a specialist or teacher reviews them.
+- Never spend image, video or generation credits without my explicit approval of the exact batch.
 
-## Hard rules (never break these)
+## Skills (if installed)
+Use ui-ux-pro-max for design-system and component craft, taste-skill as a critique pass on each
+finished screen, and humanizer on copy YOU write (never on copy I supply). DESIGN.md wins over
+any skill default (fonts, palette, layouts, card grids, gradients). If a skill is not available,
+say so and continue; never pretend to have used it.
 
-1. **No scores, percentages, grades, timers, countdowns, red colors, or failure states shown to the learner or task user.** Ever. Internal numbers exist, but they stay internal. The caregiver view is the only place trends appear.
-2. **One thing on screen at a time.** Never show a long list to the person doing the task or lesson.
-3. **Voice first, never voice only.** Every action works by voice, by touch, and by keyboard.
-4. **Works with zero setup.** The app must run fully without an API key, using hand-written fallback lessons. The Claude API only improves lesson wording.
-5. **Decisions are rule-based and readable.** All adaptation logic lives in `src/lib/engine` as pure TypeScript with unit tests. The LLM never decides what the user sees next. It only writes lesson text.
-6. **No guilt copy.** Never write "you missed", "you failed", "streak lost", or "try harder". See the voice section in `DESIGN.md`.
-7. **Accessibility is the floor, not polish.** Screen reader announcements, visible focus, 48px minimum targets, AAA contrast for text where possible, `prefers-reduced-motion` respected, text scaling to 200% without breaking.
-8. **Privacy by default.** Data stays in the browser (localStorage). No analytics, no tracking. The API route sends only topic, level, and format, never personal data.
-
-## Stack
-
-- Next.js (App Router) + TypeScript (strict)
-- Tailwind CSS with design tokens from `DESIGN.md` as CSS variables
-- Radix UI primitives (via shadcn/ui if useful) for accessible behavior, restyled to match `DESIGN.md`
-- Motion (framer-motion) for the few animations that matter
-- Web Speech API: `speechSynthesis` for speaking, `SpeechRecognition` for listening (feature-detect, always provide fallback)
-- Vitest for engine tests, Playwright for one end-to-end smoke test and screenshots
-- Claude API through a Next.js route handler (`app/api/lesson/route.ts`), key from `ANTHROPIC_API_KEY`, with cached results and fallback
-
-## Structure
-
-```
-src/
-  app/            routes: /, /today, /learn, /path, /caregiver, /settings, /onboarding, api/lesson
-  components/     UI (stone, voice-button, step-card, lesson-card, path-map, ...)
-  lib/engine/     pure logic: graph.ts, ease.ts, picker.ts, smaller.ts, steady.ts, mastery.ts, recommend.ts, checkins.ts
-  lib/voice/      speak.ts, listen.ts, commands.ts
-  lib/store/      localStorage-backed state (zustand or a small custom store)
-  data/           tasks.json, topics.json, lessons/*.json
-tests/            engine unit tests + e2e
-docs/             screenshots, notes
-```
-
-## How to work
-
-- **Plan before coding.** For each phase in `BUILD_PLAN.md`, write a short plan, then build, then verify.
-- **Use design skills.** If the `frontend-design` skill (or other installed design skills such as Impeccable or a taste/UI-polish skill) is available, use it for every UI phase and follow `DESIGN.md` where they overlap. `DESIGN.md` wins on any conflict, because it was written for this subject.
-- **Look at what you build.** Run the dev server, take Playwright screenshots at 390px and 1280px, in light and dark mode, and critique them against `DESIGN.md`. Fix before moving on.
-- **Test the engine first.** Write the engine and its tests before any UI that depends on it.
-- **Commit small** with clear messages after each working step.
-- **Do not add features** that aren't in `PRODUCT.md`. If you think something is missing, add it to a `IDEAS.md` file and move on.
-- **Ask before** adding new dependencies beyond the stack above.
-
-## Definition of done
-
-- `npm run build` and `npm test` pass with no warnings
-- The whole app works offline-from-the-API (no key) and with a key
-- Complete a task and a lesson using only voice, only keyboard, and only a screen reader (VoiceOver or NVDA) without getting stuck
-- Lighthouse accessibility score of 100 on every route
-- Demo mode shows adaptation within two minutes
-- README has real screenshots, and the repo has an MIT license
-
-## Anti-goals
-
-No gamification, leaderboards, points, badges, confetti, mascots, or childish styling. The people using this are often adults. The tone is warm, calm, and respectful.
+## Working method
+- Plan first and wait for my approval, then build one phase at a time and stop after each.
+- Before reporting done: run build, lint and tests, and state exactly what you verified.
+- After each UI phase: screenshots at 375 and 1280 px, a contrast report, and keyboard and
+  screen-reader checks, as DESIGN.md section 13 says.

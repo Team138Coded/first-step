@@ -200,7 +200,7 @@ test.describe("scene modes", () => {
     await page.goto("/baseline");
     await expect(page.getByRole("heading", { name: "Getting to know you", level: 1 })).toBeVisible();
     await expect(page.getByRole("heading", { name: "How it works", level: 2 })).toBeVisible();
-    await expect(page.locator(".scene-drift")).toHaveCount(0);
+    await expect(page.locator(".scene-drift, video")).toHaveCount(0);
 
     await page.getByRole("radio", { name: "Step by step" }).click();
     await expect(page.getByRole("heading", { name: "How it works" })).toHaveCount(0);
@@ -210,14 +210,24 @@ test.describe("scene modes", () => {
     await expect(page.getByRole("heading", { name: "Getting to know you", level: 1 })).toBeFocused();
   });
 
-  test("Cinematic drifts; less motion keeps it still and says so", async ({ page }) => {
+  test("Cinematic plays the scene's muted loop; less motion keeps it still and says so", async ({ page }) => {
     await setUp(page, { experience: "cinematic" });
     await page.goto("/baseline");
-    await expect(page.locator(".scene-drift")).toHaveCount(1);
+    const clip = page.locator("[aria-hidden] video");
+    await expect(clip).toHaveCount(1);
+    expect(await clip.evaluate((v: HTMLVideoElement) => v.muted && v.loop)).toBe(true);
 
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await expect(page.locator(".scene-drift")).toHaveCount(0);
+    await expect(page.locator(".scene-drift, video")).toHaveCount(0);
     await expect(page.getByText("Less motion is on, so scenes stay still.")).toBeVisible();
+  });
+
+  test("a clip that fails to load leaves the still in place", async ({ page }) => {
+    await page.route("**/clips/**", (route) => route.abort());
+    await setUp(page, { experience: "cinematic" });
+    await page.goto("/baseline");
+    await expect(page.locator("video")).toHaveCount(0);
+    await expect(page.locator("[aria-hidden] img")).toHaveCount(1);
   });
 
   test("the scene layer is hidden from screen readers, and a failed picture leaves a finished page", async ({ page }) => {
