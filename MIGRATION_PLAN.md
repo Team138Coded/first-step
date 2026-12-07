@@ -47,4 +47,10 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
 - Golden traces added in `tests/characterization/` (Phase 1, Task 1): frozen data fixtures,
   five traces, same output under four timezones.
 - Unit tests: 28 files, 542 passed (532 existing + 10 traces). `tsc --noEmit` clean.
-- Build, lint and e2e: recorded below at the end of Phase 1.
+- `npm run build`: passes. `npm run lint`: 0 errors.
+- e2e (`playwright.chrome.config.ts`, mobile + desktop): 238 passed, 2 failed, both on desktop,
+  both present before any Phase 2 change:
+  - `learn.spec.ts:81` "a reply that doesn't fit says 'Let's look at it another way'": strict-mode
+    violation, the line appears twice on the page.
+  - `setup-baseline.spec.ts:36` "keyboard only: the door, setup, and the whole baseline shell":
+    30 s timeout in `page.evaluate`.
