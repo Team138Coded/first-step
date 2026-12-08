@@ -30,7 +30,8 @@ export default function Home() {
   useEffect(() => {
     if (!goOn || !baseline || !courses || !story) return;
     if (demo) router.replace("/demo");
-    else if (!story.firstHop) router.replace("/first-hop");
+    // Chapter 1 comes straight after setup, before the baseline starts; skippable, never repeated.
+    else if (!story.firstHop && !baseline.started) router.replace("/first-hop");
     else if (baselineView(baseline, baselineBank).kind !== "done") router.replace("/baseline");
     else router.replace(courses.chosen[0] ? `/learn/${courses.chosen[0]}` : "/subjects");
   }, [goOn, demo, baseline, courses, story, router]);

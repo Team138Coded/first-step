@@ -22,7 +22,8 @@ export function Shell({ children }: { children: ReactNode }) {
         </Link>
       </header>
       <DemoEntry />
-      <main id="main" tabIndex={-1} className="flex flex-1 flex-col outline-none">
+      {/* Main scrolls on its own, so the tab bar below it never covers a button. */}
+      <main id="main" tabIndex={-1} className="flex min-h-0 flex-1 flex-col overflow-y-auto outline-none">
         {children}
       </main>
       <NavLinks />

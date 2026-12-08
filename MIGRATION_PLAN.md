@@ -24,17 +24,23 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
 | `src/lib/store/*` | KEEP | localStorage with shape checks at load (spec section 7 call) | PRODUCT data | — |
 | `src/lib/voice/*` | KEEP | Speech in and out, command matching, screen-reader aware | PRODUCT audio | — |
 | `src/lib/claude-lesson.ts`, `src/app/api/lesson` | ADAPT | Off by default behind a developer flag; sample lesson files are the source | spec 7 | 5 |
-| `src/app/globals.css` | REPLACE tokens | Kraft paper and indigo; becomes DESIGN section 3 tokens plus derived dark and high-contrast | DESIGN 3 | 3 |
-| `src/components/paper-stage.tsx`, `stage.tsx` | REPLACE | 3D paper stage (three.js) and its flat fallback; becomes the SVG dusk-tree scene | spec 6 | 3 |
-| `src/components/piece.tsx` | REPLACE | Hand-tilted paper pieces; becomes the plain white sheet and cards | spec 6 | 3 |
+| `src/app/globals.css` | REPLACE tokens (done) | DESIGN 3 tokens in light, dark and high contrast; old names alias the new ones until every screen is rebuilt. `scripts/contrast.ts` checks 45 pairs | DESIGN 3 | 3 |
+| `src/components/paper-stage.tsx`, `stage.tsx` | REPLACE (in progress) | Today, Setup and the first hop now use `dusk-scene.tsx` + `wren.tsx`. Still used by demo, learn and path; those move in Phases 5-6, then DELETE with owner OK | spec 6 | 3-6 |
+| `src/components/piece.tsx` | REPLACE (in progress) | Today uses the white sheet now; demo, learn and path still use pieces | spec 6 | 3-6 |
 | `src/components/scene-card.tsx` | ADAPT | Card over a blurred still; same idea over the SVG scene | spec 6 | 3 |
 | `src/components/welcome-screen.tsx` | ADAPT | "The door"; becomes Chapter 0, The Lowest Branch | spec 5 | 3 |
 | other `src/components/*` | ADAPT | Restyle to tokens; story words only in story moments | DESIGN 5, 10 | 3–6 |
-| `src/experience/scene-layer.tsx`, `scenes.ts` | REPLACE | Photographs and video loops; becomes SVG tree scenes | spec 6 | 3 |
+| `src/experience/scene-layer.tsx`, `scenes.ts` | REPLACE (in progress) | Setup no longer uses it; the welcome door and story beats still do | spec 6 | 3-6 |
 | `src/experience/story.tsx`, `mode.ts`, `use-experience.ts` | KEEP | Beat layout and modes; Movement maps Lively/Calm/Step onto them | DESIGN 9 | 3 |
 | `src/app/onboarding` | KEEP | Redirect to `/setup` for old links | — | — |
 | `src/app/design` | ADAPT | Style page of paper pieces; becomes the token and component page | DESIGN 3, 5 | 3 |
-| `src/app/*` other routes | ADAPT; add `/tasks` | Today, setup, settings, caregiver, learn, path, baseline, subjects, demo stay; Tasks tab is new | DESIGN 10 | 3–6 |
+| `src/app/*` other routes | ADAPT; add `/tasks` (done) | Today, setup, settings, caregiver, learn, path, baseline, subjects, demo stay. New: `/tasks`, `/more`, `/help`, `/story`, `/first-hop` | DESIGN 10 | 3–6 |
+| `src/components/nav-links.tsx`, `shell.tsx` | ADAPT (done) | Header links became the bottom tab bar: Today, Tasks, Learn, Path, More | DESIGN 5 | 3 |
+| `src/components/today-screen.tsx` | ADAPT (done) | Same reducer and voice loop; now the dusk scene and white sheet, Step n of m, Repeat, Help, Why this step?, job complete, story moments | DESIGN 10.2-10.5 | 3 |
+| `src/components/setup-screen.tsx` | ADAPT (done) | Same steps plus "How should Wren talk?" (tone, reading, story); framed as Chapter 0; ends at the first little job | DESIGN 7.5, 9 | 3 |
+| `src/components/button.tsx` | ADAPT (done) | 56px, 20px radius, full width on phones, accent primary | DESIGN 5 | 3 |
+| `src/lib/voice/commands.ts` | ADAPT (done) | Adds help, why, start and pause | PRODUCT voice | 3 |
+| `src/lib/store/settings.ts` | ADAPT (done) | Adds tone, reading and story | DESIGN 9 | 3 |
 | `src/data/tasks.json` | ADAPT (done) | Added "Tidy a room" and `status: "sample"` on every task. f_amb and f_sens are the authored `vague` and `sensory` ratings; ladders default to step order. Breakfast, teeth (the morning hygiene routine), dressed stay | spec 9a | 2 |
 | `src/data/lessons`, `items`, `curriculum` | KEEP | Maths end to end, English seeded; other subjects hidden from Learn, not deleted | spec 9a | 5 |
 | `public/scenes/*`, `public/clips/*`, `scripts/flash-check.mjs` | DELETE (owner OK needed) | Photographs and video do not fit the flat illustrated world | spec 6 | 6 |
@@ -63,3 +69,11 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
   the golden traces moved to the spec rules in the same commit as the wiring. Two more course
   traces pin the checkpoint path (Phase 1 review finding).
 - `npm run core:bench` results and every bound are in `COMPLEXITY.md`.
+
+## Phase 3 results
+
+- Wren and the dusk scene are SVG drawn from tokens (`wren.tsx`, `dusk-scene.tsx`); placeholder art.
+- Today, the first little job (Chapter 1), Setup as Chapter 0, Tasks, More, Help and the Story gallery.
+- Story moments (`src/data/story.ts`, sample content; `src/lib/engine/story.ts`, tested): panel,
+  narration, one line, Skip, Play again, Read the words; On / Light / Off.
+- `npm run contrast` prints the contrast report (`docs/contrast-report.md`).

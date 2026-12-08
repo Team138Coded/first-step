@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { seedFinishedBaseline } from "./seed";
 
-const ROUTES = ["/", "/setup", "/baseline", "/subjects", "/learn/routines", "/today", "/learn", "/path", "/settings", "/caregiver", "/demo", "/design"];
+const ROUTES = ["/", "/setup", "/baseline", "/subjects", "/learn/routines", "/today", "/learn", "/path", "/settings", "/caregiver", "/demo", "/design", "/tasks", "/more", "/help", "/story", "/first-hop"];
 /** Routes that open only once the baseline is done. */
 const AFTER_BASELINE = ["/subjects", "/learn/routines"];
 
@@ -110,6 +110,7 @@ for (const route of ROUTES) {
     await ready(page);
     await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
     await page.waitForTimeout(200);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    // Main scrolls on its own, so check it as well as the page.
+    expect(await page.evaluate(() => Math.max(document.documentElement.scrollWidth, document.getElementById("main")!.scrollWidth))).toBeLessThanOrEqual(320);
   });
 }

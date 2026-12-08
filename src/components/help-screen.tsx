@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export const SAYINGS: [string, string][] = [
   ["Done", "I did it. Go to the next small thing."],
   ["Make it smaller", "Break this step into smaller ones."],
@@ -24,6 +26,9 @@ export function HelpScreen() {
         ))}
       </dl>
       <p className="mt-4">Nothing here can be failed. You can stop at any time, and come back when you like.</p>
+      <Link href="/today" className="mt-4 inline-flex min-h-12 items-center font-bold text-accent underline decoration-2 underline-offset-4">
+        Back to Today
+      </Link>
     </div>
   );
 }

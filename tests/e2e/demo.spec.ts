@@ -33,9 +33,9 @@ test("the demo shows a week of adaptation, one quiet line at a time", async ({ p
 
   const at = (text: string) => seen.findIndex((l) => l.includes(text));
   // The four changes the demo exists to show, in order.
-  expect(at("comes back smaller")).toBeGreaterThan(-1);
-  expect(at("three steps in a row")).toBeGreaterThan(at("comes back smaller"));
-  expect(at("knows animal names well")).toBeGreaterThan(at("three steps in a row"));
+  expect(at("comes back in smaller pieces")).toBeGreaterThan(-1);
+  expect(at("three days in a row")).toBeGreaterThan(at("comes back in smaller pieces"));
+  expect(at("knows animal names well")).toBeGreaterThan(at("three days in a row"));
   expect(at("A new piece appears")).toBeGreaterThan(at("knows animal names well"));
   expect(at("No guilt")).toBeGreaterThan(at("A new piece appears"));
 

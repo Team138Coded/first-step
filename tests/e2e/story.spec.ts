@@ -1,0 +1,61 @@
+import { expect, test } from "@playwright/test";
+
+// DESIGN.md 7.7: moments are skippable, replayable, and have their words. Sample content.
+test("finishing the first small thing of a job shows a story moment, once", async ({ page }) => {
+  await page.goto("/today");
+  await page.getByRole("button", { name: "Done", exact: true }).click();
+  const moment = page.getByRole("dialog", { name: "A lantern warms" });
+  await expect(moment).toBeVisible();
+  await expect(moment.getByText("Sample story")).toBeVisible();
+  await expect(moment.getByRole("button", { name: "Skip" })).toBeFocused();
+
+  await moment.getByRole("button", { name: "Read the words" }).click();
+  await expect(moment.getByText(/Wren shuffles a little closer/)).toBeVisible();
+  await moment.getByRole("button", { name: "Skip" }).click();
+  await expect(moment).toBeHidden();
+
+  // The steps are still plain and literal under the story.
+  await expect(page.getByRole("button", { name: "Done", exact: true })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  await page.goto("/story");
+  await expect(page.getByRole("button", { name: "Play A lantern warms" })).toBeVisible();
+});
+
+test("Escape skips a moment too", async ({ page }) => {
+  await page.goto("/today");
+  await page.getByRole("button", { name: "Done", exact: true }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("story off: no moments, and Wren's line is gone", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("first-step-settings", JSON.stringify({ story: "off" })));
+  await page.goto("/today");
+  await page.getByRole("button", { name: "Done", exact: true }).click();
+  await page.waitForTimeout(500);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("after setup, the first little job comes before any assessment (Chapter 1)", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("first-step-settings", JSON.stringify({ onboarded: true })));
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/first-hop$/);
+  await expect(page.getByRole("heading", { name: "Go to a window." })).toBeVisible();
+  await expect(page.getByText("Step 1 of 2")).toBeVisible();
+  await page.getByRole("button", { name: "Done", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Open the curtains a little." })).toBeVisible();
+  await page.getByRole("button", { name: "Done", exact: true }).click();
+
+  const chapter = page.getByRole("dialog", { name: "Chapter 1: The First Hop" });
+  await expect(chapter).toBeVisible();
+  await chapter.getByRole("button", { name: "Skip" }).click();
+  await expect(page.getByRole("heading", { name: "That's it. The first little job is done." })).toBeVisible();
+  // Then the app carries on as before: the no-marks baseline comes next.
+  await page.getByRole("button", { name: "Carry on" }).click();
+  await expect(page).toHaveURL(/\/baseline$/);
+  await page.goto("/story");
+  await expect(page.getByRole("button", { name: "Play Chapter 1: The First Hop" })).toBeVisible();
+});

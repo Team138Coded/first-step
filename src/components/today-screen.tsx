@@ -2,8 +2,9 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { tasks } from "@/data";
+import { MOMENTS } from "@/data/story";
 import { due, levelChange, momentAfter, showMoment } from "@/lib/engine/story";
 import { view, type TodayAction, type TodayView } from "@/lib/engine/today";
 import { useLessMotion, useSettings } from "@/lib/store/settings";
@@ -41,8 +42,8 @@ function announce(action: TodayAction, v: TodayView): string {
 
 /** Wren's line in the scene (story layer; the sheet below says everything plainly). */
 function wrenLine(v: TodayView | undefined, enough: boolean): [string, WrenMood] {
-  const evening = new Date().getHours() >= 20;
   if (!v) return ["Nobody is in a hurry here.", "calm"];
+  const evening = new Date().getHours() >= 20;
   if (enough || v.kind === "allDone") return ["Every lantern you lit today stays lit.", evening ? "sleepy" : "calm"];
   if (v.kind === "finished") return ["Look. A lantern just came on. That was you.", "cheering"];
   if (v.kind === "rest") return ["Nobody is in a hurry here.", "calm"];
@@ -61,25 +62,26 @@ export function TodayScreen() {
   const lastAnswerAt = useRef(-Infinity); // so a first tap right after load always counts
   const focusPending = useRef(false);
   const readOnOpen = useRef(false);
-  const primaryRef = useRef<HTMLButtonElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
   const canTalk = useCanListen();
   const voice = useVoiceLoop({ onHeard, onProblem: (message) => tell(message, true) });
   // The app voice speaks by itself only when it is on and no screen reader is in use.
   const autoSpeak = settings.speak && !settings.screenReader;
 
-  const day = localDay();
+  // Only read the clock in the browser: the server render has no saved state.
+  const day = state ? localDay() : "";
   // Saved state from an earlier day waits for openToday to roll it over.
   const v = state && state.day === day ? view(state, tasks) : undefined;
   // One lantern per small thing ever done. Lanterns never go out.
   const lit = state ? Object.values(state.practice).reduce((a, b) => a + b, 0) : 0;
 
-  // When the buttons change (a task ends, or a step comes back), keep focus on the new primary action.
-  useEffect(() => {
-    if (!focusPending.current) return;
+  // When the buttons change (a task ends, or a step comes back), focus the new primary action
+  // as it mounts: the old one fades out first, so an effect would run too early.
+  const primaryRef = useCallback((el: HTMLButtonElement | null) => {
+    if (!el || !focusPending.current) return;
     focusPending.current = false;
-    (primaryRef.current ?? sheetRef.current)?.focus();
-  });
+    el.focus();
+  }, []);
 
   // Clear the announcement once it has been read, so browsing the page doesn't meet it twice.
   useEffect(() => {
@@ -137,6 +139,15 @@ export function TodayScreen() {
   function onHeard(alternatives: string[]) {
     const command = parseCommand(alternatives);
     if (!v) return;
+    // A story moment is open: "again" plays it again, anything else skips it.
+    if (log?.showing) {
+      if (command === "again") {
+        const m = MOMENTS[log.showing];
+        return void speak(settings.reading === "easy" ? m.easy : m.narration, { rate: settings.rate });
+      }
+      updateLog((l) => ({ ...l, showing: undefined }));
+      return tell(announce("start", v), true);
+    }
     if (!command) return tell("Try saying done, smaller, not now, or help.", true);
     if (command === "stop") {
       voice.stop();
@@ -277,7 +288,7 @@ function Step({
   v: Extract<TodayView, { kind: "step" }>;
   why: boolean;
   help: boolean;
-  primaryRef: React.RefObject<HTMLButtonElement | null>;
+  primaryRef: React.Ref<HTMLButtonElement>;
   onAnswer: (a: TodayAction) => void;
   onWhy: () => void;
   onHelp: () => void;

@@ -27,7 +27,7 @@ export function NavLinks() {
   const path = usePathname();
   if (NO_NAV.includes(path)) return null;
   return (
-    <nav aria-label="Main" className="sticky bottom-0 z-30 border-t-2 border-ink/15 bg-card pb-[env(safe-area-inset-bottom)] shadow-[0_-2px_10px_var(--shadow-ink)]">
+    <nav aria-label="Main" className="relative z-30 shrink-0 border-t-2 border-ink/15 bg-card pb-[env(safe-area-inset-bottom)] shadow-[0_-2px_10px_var(--shadow-ink)]">
       <ul className="mx-auto flex max-w-page">
         {TABS.map(({ href, label, icon, also = [] }) => {
           const here = path === href || also.some((p) => path.startsWith(p));
@@ -38,7 +38,7 @@ export function NavLinks() {
                 aria-current={here ? "page" : undefined}
                 className="flex min-h-16 flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-label font-bold text-ink"
               >
-                <span aria-hidden className={cn("flex h-8 w-14 items-center justify-center rounded-[var(--radius-pill)]", here && "bg-lavender")}>
+                <span aria-hidden className={cn("flex h-8 w-full max-w-14 items-center justify-center rounded-[var(--radius-pill)]", here && "bg-lavender")}>
                   <svg viewBox="0 0 24 24" className="h-6 w-6" focusable="false">
                     {icon}
                   </svg>

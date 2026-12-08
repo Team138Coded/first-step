@@ -23,7 +23,7 @@ async function ready(page: Page) {
 
 const SCREENS: { name: string; visit: (page: Page) => Promise<void> }[] = [
   { name: "door", visit: async (p) => { await p.goto("/"); await expect(p.getByRole("button", { name: "Come in" })).toBeVisible(); } },
-  ...["Do you use a screen reader?", "How do you like to use First Step?", "How should First Step sound?", "Moving scenes or still ones?", "Soft sounds", "Make reading easy", "Hide everything but the task?", "You're all set"].map((heading, i) => ({
+  ...["Do you use a screen reader?", "How do you like to use First Step?", "How should First Step sound?", "Moving scenes or still ones?", "Soft sounds", "Make reading easy", "How should Wren talk?", "Hide everything but the task?", "You're all set"].map((heading, i) => ({
     name: `setup: ${heading}`,
     visit: async (p: Page) => {
       await p.goto("/setup");
@@ -77,7 +77,28 @@ const SCREENS: { name: string; visit: (page: Page) => Promise<void> }[] = [
       await expect(p.getByText("Next time: What comes first.")).toBeVisible();
     },
   },
-  { name: "today", visit: async (p) => { await p.goto("/today"); await expect(p.getByRole("button", { name: "I did it" })).toBeVisible(); } },
+  { name: "today", visit: async (p) => { await p.goto("/today"); await expect(p.getByRole("button", { name: "Done", exact: true })).toBeVisible(); } },
+  {
+    name: "today with why and help open",
+    visit: async (p) => {
+      await p.goto("/today");
+      await p.getByRole("button", { name: "Why this step?" }).click();
+      await p.getByRole("button", { name: "Help", exact: true }).click();
+      await expect(p.getByRole("heading", { name: "What you can do" })).toBeVisible();
+    },
+  },
+  {
+    name: "story moment",
+    visit: async (p) => {
+      await p.goto("/today");
+      await p.getByRole("button", { name: "Done", exact: true }).click();
+      await expect(p.getByRole("dialog", { name: "A lantern warms" })).toBeVisible();
+    },
+  },
+  { name: "first little job", visit: async (p) => { await p.goto("/first-hop"); await expect(p.getByRole("heading", { name: "Go to a window." })).toBeVisible(); } },
+  { name: "tasks", visit: async (p) => { await p.goto("/tasks"); await expect(p.getByRole("heading", { name: "Your tasks" })).toBeVisible(); } },
+  { name: "more", visit: async (p) => { await p.goto("/more"); await expect(p.getByRole("link", { name: /Story gallery/ })).toBeVisible(); } },
+  { name: "help", visit: async (p) => { await p.goto("/help"); await expect(p.getByRole("heading", { name: "Help" })).toBeVisible(); } },
   { name: "learn warm-up", visit: async (p) => { await p.goto("/learn"); await expect(p.getByRole("button", { name: "Skip these" })).toBeVisible(); } },
   {
     name: "learn idea and check",

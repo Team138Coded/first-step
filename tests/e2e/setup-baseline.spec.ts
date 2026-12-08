@@ -67,10 +67,17 @@ test("keyboard only: the door, setup, and the whole baseline shell", async ({ pa
   await expect(html(page)).toHaveAttribute("data-text-size", "larger");
   await activate(page, "Next");
 
+  await expect(page.getByRole("heading", { name: "How should Wren talk?" })).toBeFocused();
+  await activate(page, "Next");
+
   await expect(page.getByRole("heading", { name: "Hide everything but the task?" })).toBeFocused();
   await activate(page, "No, show everything");
   await expect(page.getByRole("heading", { name: "You're all set" })).toBeFocused();
   await activate(page, "Carry on");
+
+  // Chapter 1: one tiny real job first. It can be skipped; then the baseline, as before.
+  await expect(page).toHaveURL(/\/first-hop$/);
+  await activate(page, "Skip this for now");
 
   // Saved as chosen; sound stays off until turned on.
   await expect(page).toHaveURL(/\/baseline$/);
@@ -162,7 +169,20 @@ test("voice only: the door, setup, and the baseline shell", async ({ page }) => 
   await say(page, "banana");
   await expect.poll(() => said(page)).toContain("Try saying next or back. Or say again to hear the question.");
   await say(page, "next");
+  await expect(page.getByRole("heading", { name: "How should Wren talk?" })).toBeVisible();
+  await say(page, "easy read");
+  await expect.poll(() => said(page)).toContain("Reading: Easy Read.");
+  await say(page, "next");
   await say(page, "no");
+  await say(page, "carry on");
+
+  // The first little job, by voice, then its chapter moment, then the baseline.
+  await expect(page).toHaveURL(/\/first-hop$/);
+  await say(page, "done");
+  await say(page, "done");
+  await expect(page.getByRole("dialog", { name: "Chapter 1: The First Hop" })).toBeVisible();
+  await say(page, "skip");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
   await say(page, "carry on");
   await expect(page).toHaveURL(/\/baseline$/);
 
@@ -244,11 +264,12 @@ test.describe("scene modes", () => {
   });
 });
 
-test("focus mode hides the menu but keeps Settings", async ({ page }) => {
+test("focus mode hides the menu but keeps More, where Settings is", async ({ page }) => {
   await setUp(page, { focusMode: true });
   await page.goto("/baseline");
   await expect(html(page)).toHaveAttribute("data-focus-mode", "true");
-  await expect(page.getByRole("link", { name: "Settings" })).toBeVisible();
+  // Settings lives under More, which stays.
+  await expect(page.getByRole("link", { name: "More" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Today" })).toBeHidden();
   await expect(page.getByRole("radio", { name: "Still" })).toBeHidden();
 });

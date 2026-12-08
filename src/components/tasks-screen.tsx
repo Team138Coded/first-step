@@ -13,7 +13,7 @@ const FILLS = ["bg-peach", "bg-mint", "bg-sky", "bg-blush", "bg-lavender"];
  */
 export function TasksScreen() {
   const state = useTodaySnapshot();
-  const today = state?.day === localDay() ? state : undefined;
+  const today = state && state.day === localDay() ? state : undefined;
   return (
     <div className="mx-auto w-full max-w-page px-5 py-6 sm:px-0">
       <h1 className="text-heading font-bold">Your tasks</h1>

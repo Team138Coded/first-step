@@ -330,7 +330,7 @@ export function SetupScreen() {
 
           {step === "wren" && (
             <>
-              <p>Wren is the small bird in the story. These change how the story talks, never the steps.</p>
+              <p>Wren is the small bird in the story. These change how the story talks. The steps stay the same.</p>
               <Labelled label="How Wren talks">
                 <ChoiceGroup label="How Wren talks" value={settings.tone} options={TONES} onChange={(v) => update({ tone: v })} />
               </Labelled>

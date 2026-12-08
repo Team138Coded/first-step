@@ -8,15 +8,18 @@ import { useLessMotion, useSettings } from "@/lib/store/settings";
 import { useStory } from "@/lib/store/story";
 import { localDay } from "@/lib/store/today";
 import { chime } from "@/lib/voice/chime";
-import { cancelSpeech, speak } from "@/lib/voice/speak";
+import { useScreenVoice } from "@/lib/voice/screen-voice";
+import { useCanListen } from "@/lib/voice/use-voice";
 import { Announcer } from "./announcer";
 import { Button } from "./button";
 import { DuskScene } from "./dusk-scene";
 import { StoryMoment } from "./story-moment";
+import { VoiceButton } from "./voice-button";
 
 /**
  * Chapter 1, The First Hop (DESIGN.md 7.5): one tiny real job in two small steps, before
- * any assessment. The first lantern lights. Then Today. It can be skipped; nothing locks.
+ * any assessment. The first lantern lights, then the app carries on as before (home picks
+ * the next screen). It can be skipped; nothing locks. Voice works throughout.
  */
 export function FirstHopScreen() {
   const router = useRouter();
@@ -24,37 +27,48 @@ export function FirstHopScreen() {
   const [log, updateLog] = useStory();
   const reduce = useLessMotion();
   const [done, setDone] = useState(0);
-  const [said, setSaid] = useState("");
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const autoSpeak = settings.speak && !settings.screenReader;
+  const moved = useRef(false);
+  const canTalk = useCanListen();
   const finished = done >= FIRST_HOP.steps.length;
   const text = FIRST_HOP.steps[Math.min(done, FIRST_HOP.steps.length - 1)];
+  const showing = log?.showing === "chapter-1";
+  const closeMoment = () => updateLog((l) => ({ ...l, showing: undefined }));
 
+  const line = showing
+    ? "A story moment. Say skip to carry on."
+    : finished
+      ? "That's it. The first little job is done. Say carry on."
+      : `${done === 0 ? `${FIRST_HOP.intro} ` : ""}${text} Say done when it's done, or skip.`;
+  const voice = useScreenVoice({
+    line,
+    help: finished ? "Try saying carry on." : "Try saying done, or skip.",
+    actions: [
+      { say: ["done", "i did it", "next", "finished"], run: () => (showing ? closeMoment() : finished ? leave() : stepDone()) },
+      { say: ["skip", "skip it", "not now", "carry on", "go on", "close"], run: () => (showing ? closeMoment() : leave()) },
+    ],
+  });
+
+  // Each new step: focus it, so a screen reader reads it, and say it when read-aloud is on.
+  const sayLine = voice.say;
   useEffect(() => {
-    if (autoSpeak) void speak(`${FIRST_HOP.intro} ${FIRST_HOP.steps[0]}`, { rate: settings.rate });
-    return () => cancelSpeech();
-    // Once, on arrival.
+    if (moved.current) headingRef.current?.focus();
+    if (!showing) sayLine(line);
+    // Only when the step changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [done]);
 
   function leave() {
     updateLog((l) => ({ ...l, firstHop: true, showing: undefined }));
-    router.push("/today");
+    router.push("/");
   }
 
   function stepDone() {
     if (settings.chime) chime(settings.volume);
-    const n = done + 1;
-    setDone(n);
-    headingRef.current?.focus();
-    if (n < FIRST_HOP.steps.length) {
-      const line = `Next: ${FIRST_HOP.steps[n]}`;
-      setSaid(line);
-      if (autoSpeak) void speak(line, { rate: settings.rate });
-      return;
-    }
+    moved.current = true;
+    setDone(done + 1);
+    if (done + 1 < FIRST_HOP.steps.length) return;
     const day = localDay();
-    setSaid("That's it. The first little job is done.");
     if (log && due(log, "chapter-1", day, settings.story)) updateLog((l) => ({ ...showMoment(l, "chapter-1", day), firstHop: true }));
     else updateLog((l) => ({ ...l, firstHop: true }));
   }
@@ -77,7 +91,7 @@ export function FirstHopScreen() {
               </h1>
               <div>
                 <Button variant="primary" onClick={leave}>
-                  Go to Today
+                  Carry on
                 </Button>
               </div>
             </>
@@ -101,10 +115,15 @@ export function FirstHopScreen() {
               </div>
             </>
           )}
+          {canTalk && (
+            <div className="flex justify-end">
+              <VoiceButton listening={voice.listening} onClick={voice.toggle} />
+            </div>
+          )}
         </div>
       </div>
-      <Announcer text={said} />
-      {log?.showing === "chapter-1" && <StoryMoment id="chapter-1" onClose={() => updateLog((l) => ({ ...l, showing: undefined }))} />}
+      <Announcer text={voice.spoken} />
+      {showing && <StoryMoment id="chapter-1" onClose={closeMoment} />}
     </div>
   );
 }

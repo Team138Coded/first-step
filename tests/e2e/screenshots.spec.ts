@@ -1,0 +1,71 @@
+import { expect, test, type Page } from "@playwright/test";
+
+/*
+ * The DESIGN.md 13 review gate: each Phase 3 screen at 375 and 1280 px, in light, dark and
+ * high contrast. Off by default; run with SHOTS=1. Files go to docs/screenshots/phase-3/.
+ */
+test.skip(!process.env.SHOTS, "screenshots run only with SHOTS=1");
+test.describe.configure({ mode: "serial" });
+
+const MODES = [
+  { name: "light", settings: { theme: "light" } },
+  { name: "dark", settings: { theme: "dark" } },
+  { name: "hc", settings: { contrast: "more" } },
+] as const;
+
+const SCREENS: { name: string; go: (p: Page) => Promise<void> }[] = [
+  { name: "setup-chapter0", go: async (p) => { await p.goto("/setup"); await expect(p.getByRole("heading", { name: "Do you use a screen reader?" })).toBeVisible(); } },
+  { name: "first-hop", go: async (p) => { await p.goto("/first-hop"); await expect(p.getByRole("heading", { name: "Go to a window." })).toBeVisible(); } },
+  { name: "today-step", go: async (p) => { await p.goto("/today"); await expect(p.getByRole("button", { name: "Done", exact: true })).toBeVisible(); } },
+  {
+    name: "today-why-help",
+    go: async (p) => {
+      await p.goto("/today");
+      await p.getByRole("button", { name: "Why this step?" }).click();
+      await p.getByRole("button", { name: "Help", exact: true }).click();
+    },
+  },
+  {
+    name: "story-moment",
+    go: async (p) => {
+      await p.goto("/today");
+      await p.getByRole("button", { name: "Done", exact: true }).click();
+      await expect(p.getByRole("dialog")).toBeVisible();
+    },
+  },
+  {
+    name: "job-complete",
+    go: async (p) => {
+      await p.addInitScript(() => {
+        const s = JSON.parse(localStorage.getItem("first-step-settings") || "{}");
+        localStorage.setItem("first-step-settings", JSON.stringify({ ...s, story: "light" }));
+      });
+      await p.goto("/today");
+      const done = p.getByRole("button", { name: "Done", exact: true });
+      for (let i = 0; i < 12 && (await done.isVisible()); i++) {
+        await done.click();
+        await p.waitForTimeout(450);
+      }
+      await expect(p.getByRole("button", { name: "Another small thing" })).toBeVisible();
+    },
+  },
+  { name: "tasks", go: async (p) => { await p.goto("/tasks"); await expect(p.getByRole("heading", { name: "Your tasks" })).toBeVisible(); } },
+  { name: "more", go: async (p) => { await p.goto("/more"); await expect(p.getByRole("heading", { name: "More" })).toBeVisible(); } },
+];
+
+for (const width of [375, 1280]) {
+  for (const mode of MODES) {
+    for (const screen of SCREENS) {
+      test(`${screen.name} ${width} ${mode.name}`, async ({ page }) => {
+        await page.setViewportSize({ width, height: width === 375 ? 812 : 900 });
+        await page.addInitScript((s) => {
+          if (!localStorage.getItem("first-step-settings")) localStorage.setItem("first-step-settings", JSON.stringify({ motion: "less", ...s }));
+          if ("theme" in s) localStorage.setItem("first-step-theme", s.theme as string);
+        }, mode.settings);
+        await screen.go(page);
+        await page.waitForTimeout(500);
+        await page.screenshot({ path: `docs/screenshots/phase-3/${screen.name}-${width}-${mode.name}.png`, fullPage: true });
+      });
+    }
+  }
+}

@@ -40,14 +40,20 @@ test("caregiver view: a PIN, then plain sentences with not a single number", asy
     localStorage.setItem(
       "first-step-today",
       JSON.stringify({
-        version: 1,
+        version: 2,
         day: day(0),
         done: {},
         finishedToday: [],
-        steady: { breakfast: { level: 1, doneInARow: 0, smallerInARow: 0 } },
-        skips: { "pour-cereal": 2 },
         lastStarted: { breakfast: day(0), teeth: day(2) },
         history: { breakfast: [day(5), day(4), day(3), day(1), day(0)], teeth: [day(4), day(2)] },
+        // Breakfast starts one step further in; "Pour cereal" is shown as smaller steps.
+        mvt: { breakfast: { level: 2, sigma: 0, fails: 0, lastSuccess: day(0) } },
+        splits: { breakfast: ["pour-cereal"] },
+        decay: {},
+        skips: {},
+        outcomes: {},
+        hours: {},
+        practice: {},
       }),
     );
     localStorage.setItem(
