@@ -114,7 +114,7 @@ export function act(
 }
 
 export type TodayView =
-  | { kind: "step"; task: Task; text: string; why: string; first: boolean; key: string; shapeIndex: number }
+  | { kind: "step"; task: Task; text: string; why: string; first: boolean; key: string; shapeIndex: number; place: number; of: number }
   | { kind: "finished"; line: string }
   | { kind: "rest" }
   | { kind: "allDone" };
@@ -135,6 +135,9 @@ export function view(s: TodayState, tasks: readonly Task[]): TodayView {
       key: `${task.id}/${node.id}`,
       // Changes with every new piece, so two in a row never share an outline.
       shapeIndex: (s.done[task.id] ?? []).length + piece,
+      // "Step 3 of 7": where this step sits in the person's own version of the task.
+      place: (s.done[task.id] ?? []).filter((id) => nodes.some((n) => n.id === id)).length + 1,
+      of: nodes.length,
     };
   }
   const finished = s.finished && tasks.find((t) => t.id === s.finished);

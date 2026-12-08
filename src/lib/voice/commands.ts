@@ -1,17 +1,21 @@
 /*
- * Voice commands from DESIGN.md, with the natural ways people say them.
+ * Voice commands from PRODUCT.md (start, done, next, repeat, make it smaller, not now, help,
+ * pause, stop) plus "why", with the natural ways people say them.
  * Pure text matching: no network, no model. First match wins, in the order below,
  * so "not now" is never read as "now" and "make it smaller" never as "make it".
  */
 
-export type VoiceCommand = "stop" | "notNow" | "smaller" | "again" | "readIt" | "done";
+export type VoiceCommand = "stop" | "notNow" | "smaller" | "help" | "why" | "again" | "readIt" | "start" | "done";
 
 const PHRASES: [VoiceCommand, string[]][] = [
-  ["stop", ["stop", "stop listening", "be quiet", "quiet", "shh", "cancel", "that's enough"]],
+  ["stop", ["stop", "stop listening", "pause", "be quiet", "quiet", "shh", "cancel", "that's enough"]],
   ["notNow", ["not now", "not right now", "later", "maybe later", "skip", "skip it", "something else"]],
   ["smaller", ["smaller", "make it smaller", "too hard", "too big", "that's hard", "it's hard", "easier", "i can't", "i cannot"]],
+  ["help", ["help", "help me", "what can i say", "what do i say"]],
+  ["why", ["why", "why this step", "why this one", "why that"]],
   ["again", ["again", "say it again", "say that again", "another way", "repeat", "simpler", "what", "pardon", "i don't understand"]],
   ["readIt", ["read it", "read it to me", "read", "what's the step", "what's my step", "where am i"]],
+  ["start", ["start", "begin", "let's go", "let's start"]],
   ["done", ["done", "i did it", "did it", "i've done it", "i'm done", "all done", "finished", "next", "next step"]],
 ];
 

@@ -16,6 +16,9 @@ export type Experience = "cinematic" | "calm" | "step";
 export type InputWay = "touch" | "voice" | "keyboard" | "switch";
 export type Volume = "quiet" | "medium" | "louder";
 export type Spacing = "usual" | "wide";
+export type Tone = "younger" | "grown"; // DESIGN 9: same world, different voice
+export type Reading = "standard" | "easy"; // Easy Read: very short sentences, one idea each
+export type StorySetting = "on" | "light" | "off"; // light: chapter moments only
 
 export const INPUT_WAYS: readonly InputWay[] = ["touch", "voice", "keyboard", "switch"];
 export type CheckinPlan = { caregiver: Window; routine: Window; gap: number; max: number };
@@ -34,6 +37,9 @@ export type Settings = {
   experience: Experience; // how the story scenes behave: moving, still, or step by step
   spacing: Spacing; // extra space between letters, words, and lines
   focusMode: boolean; // hide everything but the task
+  tone: Tone;
+  reading: Reading;
+  story: StorySetting;
   textSize: TextSize;
   contrast: Contrast;
   motion: MotionSetting; // auto follows the device; less always uses the gentle crossfade
@@ -58,6 +64,9 @@ export const DEFAULT_SETTINGS: Settings = {
   experience: "calm",
   spacing: "usual",
   focusMode: false,
+  tone: "grown",
+  reading: "standard",
+  story: "on",
   textSize: "usual",
   contrast: "usual",
   motion: "auto",
@@ -99,6 +108,9 @@ function read(saved: unknown): Settings {
     experience: oneOf(s.experience, ["cinematic", "calm", "step"] as const, d.experience),
     spacing: oneOf(s.spacing, ["usual", "wide"] as const, d.spacing),
     focusMode: typeof s.focusMode === "boolean" ? s.focusMode : d.focusMode,
+    tone: oneOf(s.tone, ["younger", "grown"] as const, d.tone),
+    reading: oneOf(s.reading, ["standard", "easy"] as const, d.reading),
+    story: oneOf(s.story, ["on", "light", "off"] as const, d.story),
     textSize: oneOf(s.textSize, ["usual", "large", "larger"] as const, d.textSize),
     contrast: oneOf(s.contrast, ["usual", "more"] as const, d.contrast),
     motion: oneOf(s.motion, ["auto", "less"] as const, d.motion),

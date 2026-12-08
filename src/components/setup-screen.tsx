@@ -2,24 +2,30 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { SceneLayer } from "@/experience/scene-layer";
 import { optionPhrases } from "@/lib/voice/commands";
-import { INPUT_WAYS, type InputWay, type Settings, useSettings } from "@/lib/store/settings";
+import { INPUT_WAYS, type InputWay, type Settings, useLessMotion, useSettings } from "@/lib/store/settings";
 import { buzz, chime } from "@/lib/voice/chime";
 import { MAX_RATE, MIN_RATE, speak } from "@/lib/voice/speak";
 import { useScreenVoice, type VoiceAction } from "@/lib/voice/screen-voice";
+import { markSeen } from "@/lib/engine/story";
+import { useStory } from "@/lib/store/story";
+import { localDay } from "@/lib/store/today";
 import { useCanListen, useCanSpeak } from "@/lib/voice/use-voice";
 import { Announcer } from "./announcer";
 import { Button } from "./button";
 import { ChoiceGroup } from "./choice-group";
+import { DuskScene } from "./dusk-scene";
 import {
   CONTRASTS,
   Check,
   MOTIONS,
+  READINGS,
   SCENE_MODES,
+  STORIES,
   SPACINGS,
   SceneChoice,
   TEXT_SIZES,
+  TONES,
   VOLUMES,
   VoiceSelect,
   WordSlider,
@@ -28,7 +34,7 @@ import {
 } from "./pref-controls";
 import { VoiceButton } from "./voice-button";
 
-const STEPS = ["reader", "input", "speech", "scenes", "sound", "reading", "focus", "done"] as const;
+const STEPS = ["reader", "input", "speech", "scenes", "sound", "reading", "wren", "focus", "done"] as const;
 type Step = (typeof STEPS)[number];
 
 const HEADINGS: Record<Step, string> = {
@@ -38,6 +44,7 @@ const HEADINGS: Record<Step, string> = {
   scenes: "Moving scenes or still ones?",
   sound: "Soft sounds",
   reading: "Make reading easy",
+  wren: "How should Wren talk?",
   focus: "Hide everything but the task?",
   done: "You're all set",
 };
@@ -50,6 +57,7 @@ const LINES: Record<Step, string> = {
   scenes: "Moving scenes or still ones? Say moving, still, or step by step. Then say next.",
   sound: "Soft sounds. Say sounds on or sounds off. Then say next.",
   reading: "Make reading easy. Say larger text, more space, or more contrast. Then say next.",
+  wren: "How should Wren talk? Say grown or younger, standard or easy read, and story on, light, or off. Then say next.",
   focus: "Hide everything but the task? Say yes or no.",
   done: "You're all set. You can change any of this in Settings. Say carry on.",
 };
@@ -61,13 +69,16 @@ const nudge = (v: number, by: number) => Math.round(Math.min(MAX_RATE, Math.max(
 /**
  * Setup, before anything else: how the person likes to use the app, one question per
  * screen. Every choice is saved as it's made and can be changed later in Settings.
- * The door scene sits behind, so choosing Moving or Still previews it live.
+ * Framed as Chapter 0 (DESIGN.md 7.5): Wren on the lowest branch above a plain sheet,
+ * so choosing Moving or Still previews it live. The setup labels stay literal.
  */
 export function SetupScreen() {
   const [settings, update] = useSettings();
+  const [, updateLog] = useStory();
   const router = useRouter();
   const canTalk = useCanListen();
   const voiceOut = useCanSpeak();
+  const lessMotion = useLessMotion();
   const [step, setStep] = useState<Step>("reader");
   const headingRef = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
@@ -82,7 +93,9 @@ export function SetupScreen() {
 
   function finish() {
     update({ onboarded: true });
-    router.push("/baseline");
+    updateLog((l) => markSeen(l, "chapter-0", localDay()));
+    // Chapter 1: one tiny real job before any assessment.
+    router.push("/first-hop");
   }
 
   function setReader(uses: boolean) {
@@ -157,6 +170,13 @@ export function SetupScreen() {
           { say: ["buzz off"], run: () => change({ haptics: false }, "Buzz is off.") },
         ]
       : []),
+    ...(step === "wren"
+      ? [
+          ...TONES.map((t) => ({ say: optionPhrases(t.label), run: () => change({ tone: t.value }, `Wren talks: ${t.label}.`) })),
+          ...READINGS.map((r) => ({ say: optionPhrases(r.label), run: () => change({ reading: r.value }, `Reading: ${r.label}.`) })),
+          ...STORIES.map((o) => ({ say: [`story ${o.label.toLowerCase()}`], run: () => change({ story: o.value }, `The story: ${o.label}.`) })),
+        ]
+      : []),
     ...(step === "reading"
       ? [
           { say: ["larger text", "larger", "bigger"], run: () => change({ textSize: settings.textSize === "usual" ? "large" : "larger" }, "Text is larger.") },
@@ -179,12 +199,17 @@ export function SetupScreen() {
   }, [step, say]);
 
   return (
-    <div className="relative flex flex-1 flex-col px-6 py-8 sm:px-12">
-      <SceneLayer scene="door" />
-      <div className="mx-auto w-full max-w-prose rounded-xl bg-sheet px-6 py-8 text-ink sm:px-10">
+    <div className="flex flex-1 flex-col">
+      <DuskScene
+        mood={step === "done" ? "cheering" : "calm"}
+        idle={!lessMotion && settings.experience === "cinematic"}
+        bubble={settings.story === "off" ? undefined : step === "reader" ? "Hello. I'm Wren. I can't fly yet. Nobody is in a hurry here." : "Let's get you comfortable on the branch."}
+      />
+      <div className="relative z-10 -mt-5 flex-1 rounded-t-[var(--radius-lg)] bg-card px-5 py-8 text-ink shadow-[0_-4px_16px_var(--shadow-ink)] sm:px-10">
+      <div className="mx-auto w-full max-w-prose">
         <div aria-hidden className="mb-6 flex gap-2">
           {STEPS.map((s, i) => (
-            <span key={s} className={`size-3 rounded-full border-2 border-ink-soft ${i <= index ? "bg-ink-soft" : ""}`} />
+            <span key={s} className={`size-3 rounded-full border-2 border-ink-muted ${i <= index ? "bg-ink-muted" : ""}`} />
           ))}
         </div>
         <h1 ref={headingRef} tabIndex={-1} className="text-heading font-bold outline-none">
@@ -234,7 +259,7 @@ export function SetupScreen() {
                   <Button onClick={() => void speak("This is how I sound.", { rate: settings.rate })}>Hear it</Button>
                 </div>
               ) : (
-                <p className="text-ink-soft">This browser can&apos;t speak. Everything is written on screen too.</p>
+                <p className="text-ink-muted">This browser can&apos;t speak. Everything is written on screen too.</p>
               )}
               <NextBack onNext={next} onBack={back} />
             </>
@@ -242,7 +267,7 @@ export function SetupScreen() {
 
           {step === "scenes" && (
             <>
-              <p>The picture behind this box shows your choice. Moving scenes drift slowly. Still scenes never move. Step by step uses Next and Back buttons instead of scrolling.</p>
+              <p>The picture above shows your choice. Moving scenes drift slowly. Still scenes never move. Step by step uses Next and Back buttons instead of scrolling.</p>
               <SceneChoice />
               <Labelled label="Motion">
                 <ChoiceGroup label="Motion" value={settings.motion} options={MOTIONS} onChange={(v) => update({ motion: v })} />
@@ -303,6 +328,23 @@ export function SetupScreen() {
             </>
           )}
 
+          {step === "wren" && (
+            <>
+              <p>Wren is the small bird in the story. These change how the story talks, never the steps.</p>
+              <Labelled label="How Wren talks">
+                <ChoiceGroup label="How Wren talks" value={settings.tone} options={TONES} onChange={(v) => update({ tone: v })} />
+              </Labelled>
+              <Labelled label="Reading">
+                <ChoiceGroup label="Reading" value={settings.reading} options={READINGS} onChange={(v) => update({ reading: v })} />
+              </Labelled>
+              <Labelled label="The story">
+                <ChoiceGroup label="The story" value={settings.story} options={STORIES} onChange={(v) => update({ story: v })} />
+              </Labelled>
+              <p className="text-ink-muted">Light keeps only the chapters. Off hides the story; everything still works.</p>
+              <NextBack onNext={next} onBack={back} />
+            </>
+          )}
+
           {step === "focus" && (
             <>
               <p>Focus mode hides the menu and extras, so only the task is on screen. Settings stays reachable.</p>
@@ -334,6 +376,7 @@ export function SetupScreen() {
             </div>
           )}
         </div>
+      </div>
       </div>
       <Announcer text={voice.spoken} />
     </div>

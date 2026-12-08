@@ -24,6 +24,14 @@ describe("matchCommand", () => {
     ["skip", "notNow"],
     ["stop", "stop"],
     ["Stop listening", "stop"],
+    ["pause", "stop"],
+    ["help", "help"],
+    ["What can I say?", "help"],
+    ["why this step", "why"],
+    ["Why?", "why"],
+    ["start", "start"],
+    ["Let's go", "start"],
+    ["help me make it smaller", "smaller"],
   ])("hears %j as %s", (heard, command) => {
     expect(matchCommand(heard)).toBe(command);
   });

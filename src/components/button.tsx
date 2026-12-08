@@ -7,8 +7,9 @@ type ButtonProps = ComponentProps<"button"> & {
 };
 
 /**
- * Every button: 56px tall (48px quiet), bold 20px text. The primary one is filled;
- * secondary has a solid edge; quiet is underlined text. Each reads without colour.
+ * Every button (DESIGN.md 5): 56px tall, 20px radius, full width on phones. Primary is
+ * accent fill with white text; secondary is white with an ink outline; quiet is underlined
+ * text. Each reads without colour.
  */
 export function Button({ variant = "secondary", className, type = "button", ...props }: ButtonProps) {
   return (
@@ -17,10 +18,10 @@ export function Button({ variant = "secondary", className, type = "button", ...p
       className={cn(
         "inline-flex max-w-full items-center justify-center text-body font-bold text-balance",
         variant === "quiet"
-          ? "min-h-12 min-w-12 text-fold-deep underline decoration-2 underline-offset-4 hover:decoration-[3px]"
-          : "min-h-14 min-w-12 rounded-lg px-8 py-2 transition-colors duration-150 ease-out",
-        variant === "primary" && "bg-fold text-on-fold hover:bg-fold-deep",
-        variant === "secondary" && "border-2 border-ink bg-sheet text-ink hover:bg-paper hover:text-on-paper",
+          ? "min-h-12 min-w-12 px-2 text-accent underline decoration-2 underline-offset-4 hover:decoration-[3px]"
+          : "min-h-14 w-full rounded-[20px] px-8 py-2 transition-[background-color,box-shadow] duration-150 ease-out sm:w-auto",
+        variant === "primary" && "bg-accent text-on-accent shadow-[0_2px_8px_var(--shadow-ink)] hover:shadow-[0_4px_14px_var(--shadow-ink)]",
+        variant === "secondary" && "border-2 border-ink bg-card text-ink hover:bg-lavender",
         className,
       )}
       {...props}

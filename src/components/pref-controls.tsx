@@ -6,8 +6,11 @@ import {
   type Contrast,
   type Experience,
   type MotionSetting,
+  type Reading,
   type Spacing,
+  type StorySetting,
   type TextSize,
+  type Tone,
   type Volume,
   useSettings,
 } from "@/lib/store/settings";
@@ -54,6 +57,23 @@ export const MOTIONS = [
   { value: "auto", label: "Follow my device" },
   { value: "less", label: "Less motion" },
 ] as const satisfies readonly { value: MotionSetting; label: string }[];
+
+/** DESIGN.md 9: the adaptation settings. Same world for everyone; only the voice changes. */
+export const TONES = [
+  { value: "grown", label: "Grown" },
+  { value: "younger", label: "Younger" },
+] as const satisfies readonly { value: Tone; label: string }[];
+
+export const READINGS = [
+  { value: "standard", label: "Standard" },
+  { value: "easy", label: "Easy Read" },
+] as const satisfies readonly { value: Reading; label: string }[];
+
+export const STORIES = [
+  { value: "on", label: "On" },
+  { value: "light", label: "Light" },
+  { value: "off", label: "Off" },
+] as const satisfies readonly { value: StorySetting; label: string }[];
 
 export const VOLUMES = [
   { value: "quiet", label: "Quiet" },

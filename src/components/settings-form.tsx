@@ -7,7 +7,7 @@ import { buzz, chime } from "@/lib/voice/chime";
 import { speak } from "@/lib/voice/speak";
 import { useCanSpeak } from "@/lib/voice/use-voice";
 import { ChoiceGroup } from "./choice-group";
-import { CONTRASTS, Check, MOTIONS, SPACINGS, SceneChoice, TEXT_SIZES, VOLUMES, VoiceSelect, WordSlider, pitchWords, speedWords } from "./pref-controls";
+import { CONTRASTS, Check, MOTIONS, READINGS, SPACINGS, STORIES, SceneChoice, TEXT_SIZES, TONES, VOLUMES, VoiceSelect, WordSlider, pitchWords, speedWords } from "./pref-controls";
 import { Button } from "./button";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -126,6 +126,18 @@ export function SettingsForm({ idPrefix = "settings" }: { idPrefix?: string }) {
         <Check id={id("focus")} label="Focus mode: hide everything but the task" checked={settings.focusMode} onChange={(on) => update({ focusMode: on })} />
         <Row label="Colours" hint="Auto follows your device. Light and dark stay as you set them.">
           <ThemeToggle />
+        </Row>
+      </Section>
+
+      <Section id={id("story")} title="Wren and the story">
+        <Row label="How Wren talks">
+          <ChoiceGroup label="How Wren talks" value={settings.tone} options={TONES} onChange={(v) => update({ tone: v })} />
+        </Row>
+        <Row label="Reading" hint="Easy Read uses very short sentences, one idea each.">
+          <ChoiceGroup label="Reading" value={settings.reading} options={READINGS} onChange={(v) => update({ reading: v })} />
+        </Row>
+        <Row label="The story" hint="Light keeps only the chapters. Off hides the story; everything still works.">
+          <ChoiceGroup label="The story" value={settings.story} options={STORIES} onChange={(v) => update({ story: v })} />
         </Row>
       </Section>
 

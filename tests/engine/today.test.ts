@@ -54,6 +54,16 @@ describe("a full pass through Make breakfast", () => {
     expect(view(run(s, ["done"]), breakfast)).toMatchObject({ first: false });
   });
 
+  it("counts the step's place in this person's version of the task, smaller steps included", () => {
+    const s = openToday(undefined, breakfast, DAY);
+    expect(view(s, breakfast)).toMatchObject({ place: 1, of: 8 });
+    expect(view(run(s, ["done"]), breakfast)).toMatchObject({ place: 2, of: 8 });
+    // Splitting "Go to the kitchen" into its smaller steps adds them to the count.
+    const split = view(run(s, ["smaller"]), breakfast);
+    expect(split.kind === "step" && split.of).toBeGreaterThan(8);
+    expect(split).toMatchObject({ place: 1 });
+  });
+
   it("says why in one plain sentence, with no numbers", () => {
     const v = view(openToday(undefined, breakfast, DAY), breakfast);
     expect(v.kind === "step" && v.why).toMatch(/^It is the easiest thing to start right now\./);

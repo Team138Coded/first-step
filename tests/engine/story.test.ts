@@ -1,0 +1,66 @@
+import { describe, expect, it } from "vitest";
+import { tasks } from "@/data";
+import { MOMENTS } from "@/data/story";
+import { FRESH_STORY, due, levelChange, markSeen, momentAfter } from "@/lib/engine/story";
+import { act, openToday } from "@/lib/engine/today";
+
+const DAY = "2026-11-29";
+const breakfast = tasks.filter((t) => t.id === "breakfast");
+
+describe("story setting", () => {
+  it("On shows every moment, Light only chapters, Off nothing", () => {
+    expect(due(FRESH_STORY, "smaller", DAY, "on")).toBe(true);
+    expect(due(FRESH_STORY, "smaller", DAY, "light")).toBe(false);
+    expect(due(FRESH_STORY, "chapter-1", DAY, "light")).toBe(true);
+    expect(due(FRESH_STORY, "chapter-1", DAY, "off")).toBe(false);
+  });
+
+  it("shows a chapter once ever and a moment at most once a day", () => {
+    const log = markSeen(markSeen(FRESH_STORY, "chapter-1", DAY), "smaller", DAY);
+    expect(due(log, "chapter-1", "2026-12-25", "on")).toBe(false);
+    expect(due(log, "smaller", DAY, "on")).toBe(false);
+    expect(due(log, "smaller", "2026-11-30", "on")).toBe(true);
+  });
+});
+
+describe("moments on Today", () => {
+  const s = openToday(undefined, breakfast, DAY);
+  it("finishing the first step of a job", () => {
+    expect(momentAfter(s, act(s, "done", breakfast, DAY), "done")).toBe("first-step");
+  });
+  it("nothing for a later step", () => {
+    const s1 = act(s, "done", breakfast, DAY);
+    expect(momentAfter(s1, act(s1, "done", breakfast, DAY), "done")).toBeUndefined();
+  });
+  it("finishing a job", () => {
+    let prev = s;
+    let next = s;
+    while (next.current) [prev, next] = [next, act(next, "done", breakfast, DAY)];
+    expect(momentAfter(prev, next, "done")).toBe("job-done");
+  });
+  it("making a step smaller", () => {
+    expect(momentAfter(s, act(s, "smaller", breakfast, DAY), "smaller")).toBe("smaller");
+  });
+});
+
+describe("level changes", () => {
+  const at = (level: number) => ({ ...openToday(undefined, breakfast, DAY), mvt: { breakfast: { level, streak: 0, misses: 0 } } }) as never;
+  it("the first level up is Chapter 2; later ones are a plain level up", () => {
+    const log = { ...FRESH_STORY, levels: { breakfast: 1 } };
+    expect(levelChange(log, at(2)).moment).toBe("chapter-2");
+    expect(levelChange(markSeen(log, "chapter-2", DAY), at(2)).moment).toBe("level-up");
+  });
+  it("a level down is a kind reset, never shown as a loss", () => {
+    expect(levelChange({ ...FRESH_STORY, levels: { breakfast: 2 } }, at(1)).moment).toBe("kind-reset");
+    expect(MOMENTS["kind-reset"].line).not.toMatch(/lost|miss|fail|broke/i);
+  });
+  it("a task seen for the first time is no change", () => {
+    expect(levelChange(FRESH_STORY, at(2))).toEqual({ moment: undefined, levels: { breakfast: 2 } });
+  });
+});
+
+describe("story copy", () => {
+  it("is plain words: no scores, no 'wrong'", () => {
+    for (const m of Object.values(MOMENTS)) expect(`${m.line} ${m.narration} ${m.easy}`).not.toMatch(/\d|wrong|score|points/i);
+  });
+});
