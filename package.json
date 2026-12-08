@@ -11,7 +11,9 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "lighthouse": "node scripts/lighthouse.mjs",
-    "screenshots": "node scripts/screenshots.mjs"
+    "screenshots": "node scripts/screenshots.mjs",
+    "core:demo": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/core-demo.ts",
+    "core:bench": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/core-bench.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",

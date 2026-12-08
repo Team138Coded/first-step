@@ -88,15 +88,15 @@ export function learningPath(g: ConceptGraph, k: KnowledgeState): string[] {
   const ids = new Set(todo.map((c) => c.id));
   const indeg = new Map(todo.map((c) => [c.id, c.needs.filter((p) => ids.has(p)).length]));
   const diff = new Map(todo.map((c) => [c.id, c.difficulty]));
-  const needs = new Map(todo.map((c) => [c.id, new Set(c.needs)]));
+  const succ = new Map(todo.map((c) => [c.id, [] as string[]])); // direct successors still to learn
+  for (const c of todo) for (const p of c.needs) succ.get(p)?.push(c.id);
   const heap = new MinHeap<string>((a, b) => diff.get(a)! - diff.get(b)! || (a < b ? -1 : a > b ? 1 : 0));
   for (const c of todo) if (indeg.get(c.id) === 0) heap.push(c.id);
   const out: string[] = [];
   while (heap.size) {
     const id = heap.pop()!;
     out.push(id);
-    for (const d of g.desc.get(id)!) {
-      if (!needs.get(d)?.has(id)) continue; // only direct successors still to learn
+    for (const d of succ.get(id)!) {
       const n = indeg.get(d)! - 1;
       indeg.set(d, n);
       if (n === 0) heap.push(d);

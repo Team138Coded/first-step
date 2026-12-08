@@ -109,7 +109,8 @@ export function ancestors(nodes: readonly DagNode[], id: string): Set<string> {
  * Replace node `id` with a finer sub-DAG (ALGORITHMS.md section 4, rewiring rule):
  * predecessors of `id` feed the sub-DAG's sources, and successors of `id` wait on its sinks.
  * `sub` lists the new nodes with needs among themselves only. Never mutates the input.
- * O(|sub| + edges touching id). Throws if the result has a cycle.
+ * The rewiring touches only |sub| + the edges at `id`; copying the list and re-checking for
+ * cycles makes the call O(V + E) overall. Throws if the result has a cycle.
  */
 export function split<T extends DagNode>(nodes: readonly T[], id: string, sub: readonly T[]): T[] {
   const target = nodes.find((n) => n.id === id);

@@ -200,7 +200,7 @@ function smaller(s: TodayState, tasks: readonly Task[], clock: Clock): TodayStat
 function notNow(s: TodayState, tasks: readonly Task[], today: string, weights: EaseWeights, clock: Clock): TodayState {
   const found = s.current && findNode(s, tasks, s.current);
   if (!s.current || !found) return s;
-  const { task, node, nodes } = found;
+  const { task, node } = found;
   const stepKey = `${task.id}/${templateId(node)}`;
   const D = onFailedStart(s.decay[stepKey] ?? FRESH_DECAY, clock.now);
   const isEntry = templateId(node) === ladderOf(task)[mvtOf(s, task).level - 1];
