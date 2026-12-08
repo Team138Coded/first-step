@@ -85,3 +85,6 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
   Wren's bubble border was cut by the sheet in high contrast (the frame is taller when Wren speaks, so the
   bubble sits on the hill below the lanterns); Talk floated at the right, apart from the content column
   (now left-aligned on Today and the first little job, as in Setup). Left: the art is placeholder SVG.
+- Owner decision (2026-12-08): after the first little job the app goes to the learning baseline, as the
+  existing routing does, not straight to Today as DESIGN.md 7.5 says. The first little job shows only
+  before the baseline has started.
