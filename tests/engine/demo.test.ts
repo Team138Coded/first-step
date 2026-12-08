@@ -19,10 +19,10 @@ describe("demoFrames", () => {
     expect(frames[i].step).toBe("Stand up");
   });
 
-  it("shows the starting point rising after three steps in a row, then a later start", () => {
+  it("shows the starting point rising after three days in a row, then a later start", () => {
     const i = marked("rise");
     expect(i).toBeGreaterThan(marked("smaller"));
-    expect(frames[i + 1].step).toBe("Open the fridge");
+    expect(frames[i + 1].line).toContain('"Open the fridge"');
   });
 
   it("shows a subject becoming comfortable", () => {
@@ -42,7 +42,7 @@ describe("demoFrames", () => {
 
   it("shows a missed stretch starting smaller, without blame", () => {
     const i = marked("drop");
-    expect(frames[i].step).toBe("Walk to the kitchen");
+    expect(frames[i].line).toContain('"Walk to the kitchen"');
     expect(frames[i].line).toMatch(/No guilt/);
   });
 

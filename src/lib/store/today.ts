@@ -2,28 +2,33 @@
 
 import { useCallback, useEffect, useSyncExternalStore } from "react";
 import { tasks } from "@/data";
-import { act, openToday, type TodayAction, type TodayState } from "@/lib/engine/today";
+import { act, openToday, type TodayAction, type TodayState, type TodayStateV1 } from "@/lib/engine/today";
 import { persisted } from "./persisted";
 import { currentSettings } from "./settings";
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
 /** Trust boundary: localStorage can hold anything. Check the shape before using it. */
-function isTodayState(v: unknown): v is TodayState {
+function isTodayState(v: unknown): v is TodayState | TodayStateV1 {
+  if (!isRecord(v) || typeof v.day !== "string" || !isRecord(v.lastStarted)) return false;
+  if (v.version === 1) return true; // openToday keeps its history and starts the rest fresh
   return (
-    isRecord(v) &&
-    v.version === 1 &&
-    typeof v.day === "string" &&
+    v.version === 2 &&
     (v.current === undefined || (isRecord(v.current) && typeof v.current.taskId === "string" && typeof v.current.stepId === "string")) &&
     isRecord(v.done) &&
     Array.isArray(v.finishedToday) &&
-    isRecord(v.steady) &&
-    isRecord(v.skips) &&
-    isRecord(v.lastStarted)
+    [v.mvt, v.splits, v.decay, v.skips, v.outcomes, v.hours, v.practice].every(isRecord)
   );
 }
 
 const store = persisted("first-step-today", isTodayState);
+/** The current-shape state; an old save reads as not-yet-loaded until openToday migrates it. */
+const current = (): TodayState | undefined => {
+  const v = store.get();
+  return v?.version === 2 ? v : undefined;
+};
+
+const clock = () => ({ now: Date.now(), hour: new Date().getHours() });
 
 /** Today's date in the person's own time zone, as YYYY-MM-DD. */
 export function localDay(date = new Date()): string {
@@ -35,17 +40,17 @@ export function localDay(date = new Date()): string {
  * first client render; the saved state (or a first step) arrives right after.
  */
 export function useToday(): [TodayState | undefined, (action: TodayAction) => TodayState | undefined] {
-  const state = useSyncExternalStore(store.subscribe, store.get, () => undefined);
+  const state = useSyncExternalStore(store.subscribe, current, () => undefined);
 
   useEffect(() => {
-    const opened = openToday(store.get(), tasks, localDay(), currentSettings().weights);
+    const opened = openToday(store.get(), tasks, localDay(), currentSettings().weights, clock());
     if (opened !== store.get()) store.set(opened);
   }, []);
 
   const dispatch = useCallback((action: TodayAction) => {
-    const current = store.get();
-    if (!current) return undefined;
-    const next = act(current, action, tasks, localDay(), currentSettings().weights);
+    const now = current();
+    if (!now) return undefined;
+    const next = act(now, action, tasks, localDay(), currentSettings().weights, clock());
     store.set(next);
     return next;
   }, []);
@@ -55,5 +60,5 @@ export function useToday(): [TodayState | undefined, (action: TodayAction) => To
 
 /** Today's saved state, read only: for the caregiver view, which must never change the person's day. */
 export function useTodaySnapshot(): TodayState | undefined {
-  return useSyncExternalStore(store.subscribe, store.get, () => undefined);
+  return useSyncExternalStore(store.subscribe, current, () => undefined);
 }

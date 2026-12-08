@@ -63,11 +63,11 @@ export function todaySentences(state: TodayState | undefined, tasks: readonly Ta
     else if (often === "once") lines.push(`${w.name} started ${task.activity} once this week.`);
     else lines.push(`${upper(task.activity)} hasn't come up this week. It will start small next time.`);
 
-    if ((state.steady[task.id]?.level ?? 0) > 0) {
+    if ((state.mvt[task.id]?.level ?? 1) > 1) {
       lines.push(`${upper(task.activity)} is getting easier: First Step now starts a little further along.`);
     }
     for (const step of task.steps) {
-      if ((state.skips[step.id] ?? 0) >= 2) {
+      if (state.splits[task.id]?.includes(step.id)) {
         lines.push(`"${step.label}" has felt big lately, so it comes in smaller pieces now.`);
       }
     }

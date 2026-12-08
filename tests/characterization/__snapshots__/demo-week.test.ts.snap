@@ -19,17 +19,17 @@ exports[`demo week matches the recorded frames 1`] = `
     "step": "Go to the bathroom",
   },
   {
-    "day": "Tuesday",
+    "day": "Monday",
     "formats": {},
-    "line": ""Walk to the kitchen" still feels big, so Sam skips it again.",
+    "line": "Later "Walk to the kitchen" comes back. It still feels big, so Sam skips it again.",
     "marks": [],
     "mastery": {},
     "step": "Go to the bathroom",
   },
   {
-    "day": "Wednesday",
+    "day": "Monday",
     "formats": {},
-    "line": "Skipped twice, so it comes back smaller: "Stand up".",
+    "line": "Skipped twice in one day, so it comes back in smaller pieces: "Stand up".",
     "marks": [
       "smaller",
     ],
@@ -39,20 +39,20 @@ exports[`demo week matches the recorded frames 1`] = `
   {
     "day": "Wednesday",
     "formats": {},
-    "line": "Sam does three steps in a row. Next time, breakfast starts a little further along.",
+    "line": "Sam starts breakfast three days in a row. Next time, it starts a little further along.",
     "marks": [
       "rise",
     ],
     "mastery": {},
-    "step": "Take out the milk",
+    "step": "",
   },
   {
     "day": "Thursday",
     "formats": {},
-    "line": "Breakfast now starts at "Open the fridge". It trusts the walk to the kitchen comes easily now.",
+    "line": "Breakfast now starts at "Open the fridge". The first part comes easily now.",
     "marks": [],
     "mastery": {},
-    "step": "Open the fridge",
+    "step": "Pick up your toothbrush",
   },
   {
     "day": "Thursday",
@@ -64,7 +64,7 @@ exports[`demo week matches the recorded frames 1`] = `
     "mastery": {
       "animal-names": 0.52890625,
     },
-    "step": "Open the fridge",
+    "step": "Pick up your toothbrush",
   },
   {
     "day": "Friday",
@@ -78,7 +78,7 @@ exports[`demo week matches the recorded frames 1`] = `
     "mastery": {
       "animal-names": 0.8509429931640625,
     },
-    "step": "Open the fridge",
+    "step": "Pick up your toothbrush",
   },
   {
     "day": "Friday",
@@ -92,14 +92,14 @@ exports[`demo week matches the recorded frames 1`] = `
     "mastery": {
       "animal-names": 0.8509429931640625,
     },
-    "step": "Open the fridge",
+    "step": "Pick up your toothbrush",
   },
   {
     "day": "Monday",
     "formats": {
       "listen": 4,
     },
-    "line": "A few quiet days. No guilt: today starts one step smaller, at "Walk to the kitchen".",
+    "line": "A few quiet days. No guilt: breakfast starts one step smaller, at "Walk to the kitchen".",
     "marks": [
       "drop",
     ],

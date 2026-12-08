@@ -26,7 +26,7 @@ function run() {
   });
 }
 
-const endOf = (trace: ReturnType<typeof run>, d: string) => trace.filter((e) => e.day === d).at(-1)!.state.steady;
+const endOf = (trace: ReturnType<typeof run>, d: string) => trace.filter((e) => e.day === d).at(-1)!.state.mvt;
 
 describe("Today reducer, golden trace", () => {
   const trace = run();
@@ -36,12 +36,12 @@ describe("Today reducer, golden trace", () => {
   });
 
   it("pins a rise after steady days and a drop after a gap", () => {
-    // Today's engine rises within a day (steps done in a row) and drops one level when a
-    // task is started after a gap, then can rise again; so look for the dip, not the day's end.
+    // Spec rule (ALGORITHMS.md 5): one success per day; three days in a row move the entry in,
+    // and more than three quiet days move it back one level when the task is next opened.
     const [first, risen] = ["2026-01-05", "2026-01-08"].map((d) => endOf(trace, d));
     const ids = Object.keys(risen);
-    expect(ids.some((id) => risen[id].level > (first[id]?.level ?? 0))).toBe(true);
+    expect(ids.some((id) => risen[id].level > (first[id]?.level ?? 1))).toBe(true);
     const afterGap = trace.filter((e) => e.day === "2026-01-12");
-    expect(afterGap.some((e) => ids.some((id) => (e.state.steady[id]?.level ?? 99) < risen[id].level))).toBe(true);
+    expect(afterGap.some((e) => ids.some((id) => (e.state.mvt[id]?.level ?? 99) < risen[id].level))).toBe(true);
   });
 });

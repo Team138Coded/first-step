@@ -1,3 +1,4 @@
+import { FRESH_MVT, mvtOpen } from "@/core/mvt.ts";
 import { afterLesson, lessonMoments, openedDoor } from "./learn";
 import { noteFormat, type FormatCounts, type Mastery } from "./recommend";
 import { act, openToday, view, type TodayState } from "./today";
@@ -45,28 +46,50 @@ export function demoFrames(allTasks: readonly Task[], topics: readonly Topic[], 
     day = n;
     today = openToday(today, tasks, isoDay(day));
   };
-  const doStep = () => (today = act(today, "done", tasks, isoDay(day)));
-  const level = () => today.steady.breakfast?.level ?? 0;
+  const breakfast = tasks.find((t) => t.id === "breakfast")!;
+  /** The step breakfast starts at today, by the MVT rule (moved back after a quiet spell). */
+  const breakfastEntry = () => {
+    const level = mvtOpen(today.mvt.breakfast ?? FRESH_MVT, isoDay(day), breakfast.steps.length).level;
+    return breakfast.steps[level - 1].label;
+  };
+  const notNow = () => (today = act(today, "notNow", tasks, isoDay(day)));
+  /** Say "not now" to whatever else is offered until the skipped task comes back. */
+  const backTo = (taskId: string) => {
+    for (let n = 0; n < 10 && today.current && today.current.taskId !== taskId; n++) notNow();
+  };
+  /** Sam does every step offered today. */
+  const finishDay = () => {
+    for (let n = 0; n < 100; n++) {
+      const v = view(today, tasks);
+      if (v.kind === "step") today = act(today, "done", tasks, isoDay(day));
+      else if (v.kind === "finished") today = act(today, "start", tasks, isoDay(day));
+      else return;
+    }
+  };
 
   show(`First Step offers ${name} one small first step, not a list.`);
 
-  today = act(today, "notNow", tasks, isoDay(day));
+  const skippedTask = today.current!.taskId;
+  const skipped = stepText();
+  notNow();
   show(`${name} says "not now". First Step offers something else, with no comment.`);
 
+  backTo(skippedTask);
+  notNow();
+  show(`Later "${skipped}" comes back. It still feels big, so ${name} skips it again.`);
+
+  backTo(skippedTask);
+  show(`Skipped twice in one day, so it comes back in smaller pieces: "${stepText()}".`, ["smaller"]);
+
+  finishDay();
   newDay(1);
-  const skipped = stepText();
-  today = act(today, "notNow", tasks, isoDay(day));
-  show(`"${skipped}" still feels big, so ${name} skips it again.`);
-
+  finishDay();
   newDay(2);
-  show(`Skipped twice, so it comes back smaller: "${stepText()}".`, ["smaller"]);
-
-  const before = level();
-  while (level() === before) doStep();
-  show(`${name} does three steps in a row. Next time, breakfast starts a little further along.`, ["rise"]);
+  finishDay();
+  show(`${name} starts breakfast three days in a row. Next time, it starts a little further along.`, ["rise"]);
 
   newDay(3);
-  show(`Breakfast now starts at "${stepText()}". It trusts the walk to the kitchen comes easily now.`);
+  show(`Breakfast now starts at "${breakfastEntry()}". The first part comes easily now.`);
 
   mastery = afterLesson(mastery, "animal-names", lessonMoments(["fits", "fits", "other", "fits"]));
   formats = noteFormat(formats, "listen", true);
@@ -86,7 +109,7 @@ export function demoFrames(allTasks: readonly Task[], topics: readonly Topic[], 
   }
 
   newDay(7);
-  show(`A few quiet days. No guilt: today starts one step smaller, at "${stepText()}".`, ["drop"]);
+  show(`A few quiet days. No guilt: breakfast starts one step smaller, at "${breakfastEntry()}".`, ["drop"]);
 
   show("That's First Step: one small step at a time, rules you can read, and no scores anywhere.");
   return frames;

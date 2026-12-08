@@ -3,9 +3,11 @@ import { tasks } from "@/data";
 import { act, freshDay, openToday, view, type TodayAction, type TodayState } from "@/lib/engine/today";
 import type { Task } from "@/lib/engine/types";
 
+// Rules under test: ALGORITHMS.md 1-5 through src/core, as decided in the restructure design doc.
 const DAY = "2026-11-29";
 const breakfast = tasks.filter((t) => t.id === "breakfast");
 const breakfastAndTeeth = tasks.filter((t) => t.id === "breakfast" || t.id === "teeth");
+const days = (from: number, n: number) => Array.from({ length: n }, (_, i) => `2026-11-${String(from + i).padStart(2, "0")}`);
 
 function run(s: TodayState, actions: TodayAction[], list: readonly Task[] = breakfast, day = DAY) {
   return actions.reduce((state, a) => act(state, a, list, day), s);
@@ -16,26 +18,34 @@ function text(s: TodayState, list: readonly Task[] = breakfast) {
   return v.kind === "step" ? v.text : v.kind;
 }
 
+/** Open each day and finish every step offered. */
+function finishDays(list: readonly Task[], ds: string[], s?: TodayState) {
+  let state = s;
+  for (const d of ds) {
+    state = openToday(state, list, d);
+    for (let n = 0; n < 50 && view(state, list).kind === "step"; n++) state = act(state, "done", list, d);
+  }
+  return state!;
+}
+
 describe("a full pass through Make breakfast", () => {
-  it("offers one step at a time, in a sensible order, and ends quietly", () => {
+  it("offers every step once, never before what it needs, and ends quietly", () => {
     let s = openToday(undefined, breakfast, DAY);
     const seen: string[] = [];
     while (view(s, breakfast).kind === "step") {
-      seen.push(text(s));
+      const id = s.current!.stepId;
+      const step = breakfast[0].steps.find((x) => x.id === id)!;
+      for (const need of step.needs) expect(seen).toContain(need);
+      seen.push(id);
       s = act(s, "done", breakfast, DAY);
     }
-    expect(seen).toEqual([
-      "Walk to the kitchen",
-      "Open the fridge",
-      "Get a bowl",
-      "Take out the milk",
-      "Pour cereal into the bowl",
-      "Pour in the milk",
-      "Sit down and eat",
-      "Put the bowl in the sink",
-    ]);
+    expect(seen.sort()).toEqual(breakfast[0].steps.map((x) => x.id).sort());
     expect(view(s, breakfast)).toEqual({ kind: "finished", line: "That's breakfast done." });
     expect(s.finishedToday).toEqual(["breakfast"]);
+  });
+
+  it("picks the easiest ready step: 'Get a bowl' before 'Open the fridge'", () => {
+    expect(text(run(openToday(undefined, breakfast, DAY), ["done"]))).toBe("Get a bowl");
   });
 
   it("calls the first step first, and later ones next", () => {
@@ -44,9 +54,10 @@ describe("a full pass through Make breakfast", () => {
     expect(view(run(s, ["done"]), breakfast)).toMatchObject({ first: false });
   });
 
-  it("raises the starting point after three steps in a row", () => {
-    const s = run(openToday(undefined, breakfast, DAY), Array(8).fill("done"));
-    expect(s.steady.breakfast.level).toBe(2);
+  it("says why in one plain sentence, with no numbers", () => {
+    const v = view(openToday(undefined, breakfast, DAY), breakfast);
+    expect(v.kind === "step" && v.why).toMatch(/^It is the easiest thing to start right now\./);
+    expect(v.kind === "step" && v.why).not.toMatch(/\d/);
   });
 
   it("gives every new stone a different outline from the one before", () => {
@@ -61,31 +72,66 @@ describe("a full pass through Make breakfast", () => {
   });
 });
 
+describe("MVT entry point", () => {
+  it("counts at most one success a day: a whole task in one day does not move it", () => {
+    expect(finishDays(breakfast, [DAY]).mvt.breakfast.level).toBe(1);
+  });
+
+  it("moves in one step after three days in a row, and starts there", () => {
+    const s = finishDays(breakfast, days(1, 3));
+    expect(s.mvt.breakfast.level).toBe(2);
+    const next = openToday(s, breakfast, "2026-11-04");
+    expect(next.done.breakfast).toEqual(["walk-to-kitchen"]); // the frontier starts at "Open the fridge"
+  });
+
+  it("moves back one step, kindly, after more than three quiet days", () => {
+    const s = openToday(finishDays(breakfast, days(1, 3)), breakfast, "2026-11-08");
+    expect(s.mvt.breakfast.level).toBe(1);
+    expect(text(s)).toBe("Walk to the kitchen");
+  });
+
+  it("moves back after three 'not now's in a row on the entry step", () => {
+    const D = 2 * 86_400_000; // two days apart, so the step does not split before the third
+    let s: TodayState = { ...freshDay(DAY), mvt: { breakfast: { level: 2, sigma: 0, fails: 0, lastSuccess: DAY } }, done: { breakfast: ["walk-to-kitchen"] } };
+    for (const now of [0, D, 2 * D]) {
+      s = act({ ...s, current: { taskId: "breakfast", stepId: "open-fridge" } }, "notNow", breakfast, DAY, undefined, { now, hour: 12 });
+      if (now < 2 * D) expect(s.mvt.breakfast.level).toBe(2);
+    }
+    expect(s.mvt.breakfast.level).toBe(1);
+  });
+});
+
 describe("make it smaller", () => {
-  it("replaces a step with its finer sub-steps, then moves on", () => {
+  it("replaces a step with its authored smaller steps, then moves on", () => {
     let s = run(openToday(undefined, breakfast, DAY), ["smaller"]);
     expect(text(s)).toBe("Stand up");
     s = run(s, ["done"]);
     expect(text(s)).toBe("Take one step toward the door");
     s = run(s, ["done"]);
-    expect(text(s)).toBe("Open the fridge");
-    expect(s.done.breakfast).toEqual(["walk-to-kitchen"]);
+    expect(text(s)).toBe("Get a bowl");
+    expect(s.done.breakfast).toEqual(["breakfast-stand-up", "breakfast-one-step"]);
   });
 
-  it("says a step with no finer version in simpler words", () => {
-    const s = run(openToday(undefined, breakfast, DAY), ["done", "smaller"]);
-    expect(text(s)).toBe("Pull the fridge door open");
+  it("uses the generic split for a step with no smaller steps of its own", () => {
+    const s = run(openToday(undefined, breakfast, DAY), ["done", "done", "smaller"]);
+    expect(text(s)).toBe("Get ready to start");
+    expect(s.splits.breakfast).toEqual(["open-fridge"]);
   });
 
-  it("says a sub-step in simpler words when asked again", () => {
+  it("says a smaller step in simpler words when asked again", () => {
     const s = run(openToday(undefined, breakfast, DAY), ["smaller", "smaller"]);
     expect(text(s)).toBe("Get up from where you are");
   });
 
-  it("twice in a row moves the starting point back down", () => {
-    const start = { ...openToday(undefined, breakfast, DAY) };
-    start.steady = { breakfast: { level: 1, doneInARow: 0, smallerInARow: 0, lastActive: DAY } };
-    expect(run(start, ["smaller", "smaller"]).steady.breakfast.level).toBe(0);
+  it("adds one to the step's decayed score", () => {
+    expect(run(openToday(undefined, breakfast, DAY), ["smaller"]).decay["breakfast/walk-to-kitchen"].D).toBe(1);
+  });
+
+  it("merges back on a later day after three successes in a row", () => {
+    let s = run(openToday(undefined, breakfast, DAY), ["smaller", "done", "done"]);
+    s = finishDays(breakfast, ["2026-11-30"], s); // two more pieces done: five wins in a row
+    expect(s.splits.breakfast).toEqual(["walk-to-kitchen"]);
+    expect(openToday(s, breakfast, "2026-12-01").splits.breakfast).toEqual([]);
   });
 });
 
@@ -95,79 +141,81 @@ describe("say it again", () => {
   });
 
   it("goes back to the plain wording on the next step", () => {
-    expect(text(run(openToday(undefined, breakfast, DAY), ["again", "done"]))).toBe("Open the fridge");
+    expect(text(run(openToday(undefined, breakfast, DAY), ["again", "done"]))).toBe("Get a bowl");
   });
 });
 
 describe("not now", () => {
-  it("offers a different task with no other change, keeping progress", () => {
+  it("offers a different task with no comment, keeping progress", () => {
     const s = run(openToday(undefined, breakfastAndTeeth, DAY), ["done", "notNow"], breakfastAndTeeth);
     expect(view(s, breakfastAndTeeth)).toMatchObject({ kind: "step", task: { id: "teeth" } });
     expect(s.done.breakfast).toEqual(["walk-to-kitchen"]);
-    expect(s.skips).toEqual({ "open-fridge": 1 });
+    expect(Object.keys(s.skips)).toEqual(["breakfast/get-bowl"]);
+    expect(s.outcomes.breakfast).toEqual([true, false]);
   });
 
-  it("offers the finer version of a step skipped twice", () => {
+  it("twice on the same day splits the step, which comes back smaller", () => {
     const s = run(openToday(undefined, breakfastAndTeeth, DAY), ["notNow", "notNow", "notNow", "notNow"], breakfastAndTeeth);
-    expect(s.current).toMatchObject({ stepId: "walk-to-kitchen", finerIndex: 0 });
+    expect(s.splits.breakfast).toEqual(["walk-to-kitchen"]);
     expect(text(s, breakfastAndTeeth)).toBe("Stand up");
+  });
+
+  it("twice a week apart does not split", () => {
+    let s = run(openToday(undefined, breakfast, DAY), ["notNow"]);
+    s = run(openToday(s, breakfast, "2026-12-06"), ["notNow"], breakfast, "2026-12-06");
+    expect(s.splits.breakfast ?? []).toEqual([]);
   });
 
   it("rests when there is nothing else to offer, and can start again", () => {
     const s = run(openToday(undefined, breakfast, DAY), ["notNow"]);
-    expect(view(s, breakfast)).toEqual({ kind: "rest" });
+    expect(text(s)).toBe("Walk to the kitchen"); // the only task comes back; never locked out
     expect(text(run(s, ["start"]))).toBe("Walk to the kitchen");
   });
 });
 
 describe("across days", () => {
-  it("starts a new day clean, at the raised starting point", () => {
-    const yesterday = run(openToday(undefined, breakfast, "2026-11-28"), Array(8).fill("done"), breakfast, "2026-11-28");
+  it("starts a new day clean", () => {
+    const yesterday = finishDays(breakfast, ["2026-11-28"]);
     const s = openToday(yesterday, breakfast, DAY);
     expect(s.finishedToday).toEqual([]);
-    expect(s.done.breakfast).toEqual(["walk-to-kitchen", "open-fridge"]);
-    expect(text(s)).toBe("Get a bowl");
-  });
-
-  it("starts one level lower after two missed days", () => {
-    const saved = run(openToday(undefined, breakfast, "2026-11-26"), Array(8).fill("done"), breakfast, "2026-11-26");
-    const s = openToday(saved, breakfast, DAY);
-    expect(s.steady.breakfast.level).toBe(1);
-    expect(text(s)).toBe("Open the fridge");
+    expect(text(s)).toBe("Walk to the kitchen");
   });
 
   it("keeps today's place when reopened the same day", () => {
     const s = run(openToday(undefined, breakfast, DAY), ["done", "done"]);
     expect(openToday(s, breakfast, DAY)).toEqual(s);
   });
+
+  it("keeps the history of a version 1 save and starts the rest fresh", () => {
+    const old = { version: 1 as const, day: "2026-11-28", lastStarted: { breakfast: "2026-11-28" }, history: { breakfast: ["2026-11-28"] } };
+    const s = openToday(old, breakfast, DAY);
+    expect(s.version).toBe(2);
+    expect(s.history).toEqual({ breakfast: ["2026-11-28"] });
+    expect(text(s)).toBe("Walk to the kitchen");
+  });
 });
 
 describe("choosing a task", () => {
-  it("prefers a task the person started recently", () => {
-    const s = openToday({ ...freshDay(DAY), lastStarted: { teeth: "2026-11-28" } }, breakfastAndTeeth, DAY);
-    expect(s.current?.taskId).toBe("teeth");
-  });
-
   it("drops a saved step that no longer exists in the data", () => {
     const saved = { ...freshDay(DAY), current: { taskId: "gone", stepId: "gone" } };
     expect(openToday(saved, breakfast, DAY).current?.stepId).toBe("walk-to-kitchen");
   });
 
   it("says everything is done when every task is finished", () => {
-    const s = run(openToday(undefined, breakfast, DAY), [...Array(8).fill("done"), "start"]);
+    const s = run(finishDays(breakfast, [DAY]), ["start"]);
     expect(view(s, breakfast)).toEqual({ kind: "allDone" });
   });
-});
 
-describe("ease weights and history", () => {
-  it("uses the person's ease weights to choose a first step", () => {
+  it("uses the person's ease weights as friction multipliers", () => {
     // Even weights: "Take off your nightclothes" (physical 2, sensory 1) is easiest.
     expect(text(openToday(undefined, tasks, DAY), tasks)).toBe("Take off your nightclothes");
     // If moving about counts a lot, the less physical "Pick out today's clothes" wins.
     const weights = { vague: 0.5, physical: 3, novel: 1, sensory: 1 };
     expect(text(openToday(undefined, tasks, DAY, weights), tasks)).toBe("Pick out today's clothes");
   });
+});
 
+describe("history", () => {
   it("records each day a task was started, once per day", () => {
     let s = run(openToday(undefined, breakfast, "2026-11-28"), ["done", "done"], breakfast, "2026-11-28");
     s = run(openToday(s, breakfast, DAY), ["done"]);
@@ -176,10 +224,7 @@ describe("ease weights and history", () => {
 
   it("keeps only the recent days", () => {
     let s = openToday(undefined, breakfast, "2026-11-01");
-    for (let d = 1; d <= 20; d++) {
-      const day = `2026-11-${String(d).padStart(2, "0")}`;
-      s = run(openToday(s, breakfast, day), ["done"], breakfast, day);
-    }
+    for (const day of days(1, 20)) s = run(openToday(s, breakfast, day), ["done"], breakfast, day);
     expect(s.history?.breakfast).toHaveLength(14);
     expect(s.history?.breakfast.at(-1)).toBe("2026-11-20");
   });

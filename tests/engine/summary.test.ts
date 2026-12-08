@@ -40,8 +40,8 @@ describe("todaySentences", () => {
   it("notices when a task is getting easier, and when a step has felt big", () => {
     const s = state({
       history: { breakfast: [DAY] },
-      steady: { breakfast: { level: 1, doneInARow: 0, smallerInARow: 0 } },
-      skips: { "pour-cereal": 2 },
+      mvt: { breakfast: { level: 2, sigma: 0, fails: 0 } },
+      splits: { breakfast: ["pour-cereal"] },
     });
     expect(todaySentences(s, tasks, DAY, "Sam")).toEqual([
       "Sam started making breakfast once this week.",
@@ -58,8 +58,8 @@ describe("todaySentences", () => {
   it("never contains a number", () => {
     const s = state({
       history: { breakfast: lastDays(9), teeth: lastDays(3), dressed: ["2026-11-01"] },
-      steady: { breakfast: { level: 2, doneInARow: 1, smallerInARow: 0 } },
-      skips: { "go-to-bathroom": 3 },
+      mvt: { breakfast: { level: 3, sigma: 1, fails: 0 } },
+      splits: { teeth: ["go-to-bathroom"] },
     });
     noDigits(todaySentences(s, tasks, DAY, "Sam"));
   });
