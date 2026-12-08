@@ -21,6 +21,7 @@ export function DuskScene({
   idle = false,
   bubble,
   night = false,
+  helper = false,
   className,
 }: {
   lit?: number;
@@ -28,6 +29,8 @@ export function DuskScene({
   idle?: boolean;
   bubble?: ReactNode;
   night?: boolean;
+  /** The Helper, the friend at the foot of the tree, waving (DESIGN.md 7.2). Placeholder art. */
+  helper?: boolean;
   className?: string;
 }) {
   const id = useId();
@@ -78,6 +81,15 @@ export function DuskScene({
             </g>
           );
         })}
+        {helper && (
+          <g stroke="var(--ink)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M318 168 Q318 146 332 146 Q346 146 346 168 Z" fill="var(--sky)" />
+            <path d="M343 152 L356 134" fill="none" />
+            <circle cx="358" cy="131" r="3.5" fill="var(--peach)" />
+            <circle cx="332" cy="136" r="10" fill="var(--peach)" />
+            <path d="M328 138 Q332 141 336 138" fill="none" strokeWidth="1.5" />
+          </g>
+        )}
       </svg>
       {/* Wren and her line sit over the drawn scene, which is at most about 490px wide. */}
       <div className="absolute inset-y-0 left-1/2 w-full max-w-[490px] -translate-x-1/2">

@@ -22,6 +22,8 @@ export type StorySetting = "on" | "light" | "off"; // light: chapter moments onl
 
 export const INPUT_WAYS: readonly InputWay[] = ["touch", "voice", "keyboard", "switch"];
 export type CheckinPlan = { caregiver: Window; routine: Window; gap: number; max: number };
+/** What the Keeper lets the helper see (PRODUCT.md: caregiver view with learner consent). */
+export type Share = { steps: boolean; learning: boolean; checkins: boolean };
 
 export type Settings = {
   name: string;
@@ -48,6 +50,7 @@ export type Settings = {
   onboarded: boolean;
   pinHash?: string; // the caregiver PIN, hashed; never stored as typed
   checkins: CheckinPlan;
+  share: Share;
 };
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -74,6 +77,8 @@ export const DEFAULT_SETTINGS: Settings = {
   weights: EVEN_WEIGHTS,
   onboarded: false,
   checkins: { caregiver: { start: 600, end: 720 }, routine: { start: 480, end: 1260 }, gap: 120, max: 2 },
+  // On, as the caregiver view has always shown; the Keeper can turn each part off in More, The Helper.
+  share: { steps: true, learning: true, checkins: true },
 };
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
@@ -93,6 +98,8 @@ function read(saved: unknown): Settings {
   const s = isRecord(saved) ? saved : {};
   const w = isRecord(s.weights) ? s.weights : {};
   const c = isRecord(s.checkins) ? s.checkins : {};
+  const sh = isRecord(s.share) ? s.share : {};
+  const flag = (v: unknown, fallback: boolean) => (typeof v === "boolean" ? v : fallback);
   const d = DEFAULT_SETTINGS;
   return {
     name: typeof s.name === "string" ? s.name.slice(0, 40) : d.name,
@@ -129,6 +136,7 @@ function read(saved: unknown): Settings {
       gap: inRange(c.gap, 15, 480, d.checkins.gap),
       max: inRange(c.max, 1, 6, d.checkins.max),
     },
+    share: { steps: flag(sh.steps, d.share.steps), learning: flag(sh.learning, d.share.learning), checkins: flag(sh.checkins, d.share.checkins) },
   };
 }
 

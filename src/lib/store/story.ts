@@ -9,7 +9,8 @@ const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "obj
 
 /** Trust boundary: keep what has the right shape, drop the rest. */
 function isStoryLog(v: unknown): v is StoryLog {
-  return isRecord(v) && v.version === 1 && isRecord(v.seen) && isRecord(v.levels) && typeof v.firstHop === "boolean" && (v.showing === undefined || (typeof v.showing === "string" && v.showing in MOMENTS));
+  return isRecord(v) && v.version === 1 && isRecord(v.seen) && isRecord(v.levels) && typeof v.firstHop === "boolean" && (v.showing === undefined || (typeof v.showing === "string" && v.showing in MOMENTS)) &&
+    (v.checkins === undefined || (isRecord(v.checkins) && typeof v.checkins.day === "string" && Array.isArray(v.checkins.shown) && v.checkins.shown.every((m) => typeof m === "number")))
 }
 
 const store = persisted("first-step-story", isStoryLog);

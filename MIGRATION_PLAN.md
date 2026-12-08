@@ -12,7 +12,7 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
 | `src/lib/engine/picker.ts` | REPLACE → `src/core/scheduler.ts` (done; file now unused, DELETE with owner OK) | Picks by ease plus a recent-start bonus; spec needs P_hat with R, H, K and a lazy max-heap | ALG 3 | 2 |
 | `src/lib/engine/smaller.ts` | ADAPT → `src/core/decay.ts` (done; file now unused, DELETE with owner OK) | Keeps authored finer steps; the 2-skip rule becomes the decayed score D with split and merge thresholds | ALG 4 | 2 |
 | `src/lib/engine/steady.ts` | ADAPT → `src/core/mvt.ts` (done; only `missedDays` still used, by `summary.ts`) | Already has a start level and a drop after missed days; rises every 3 steps in a row (several times a day), spec counts one success per task per day | ALG 5 | 2 |
-| `src/lib/engine/checkins.ts` | REPLACE scheduling → `src/core/csp.ts`; KEEP `timeInWords`, `checkinSentence` | Greedy single-day slots; spec needs AC-3 + backtracking over 7 days with both people's limits. The sentences are good plain words | ALG 6 | 2, 4 |
+| `src/lib/engine/checkins.ts` | REPLACE scheduling → `src/core/csp.ts` (done: `planWeek`, `checkInNow`, `weekSentences`); KEEP `timeInWords`, `checkinSentence` | The screens now use the core CSP for a whole week. The greedy `scheduleCheckins` is no longer used on screen and stays only for its golden trace; DELETE with owner OK | ALG 6 | 2, 4 |
 | `src/lib/engine/today.ts` | ADAPT (done) | The reducer and single-view rule stay; its choices come from `src/core`. State is version 2; a version 1 save keeps its history | ALG 3–5 | 2 |
 | `src/lib/engine/summary.ts` | KEEP | Plain sentences for Today and the caregiver; shows no numbers | PRODUCT | — |
 | `src/lib/engine/suggest.ts` | KEEP | Rule-based subject suggestions, one plain reason each | PRODUCT | — |
@@ -88,3 +88,26 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
 - Owner decision (2026-12-08): after the first little job the app goes to the learning baseline, as the
   existing routing does, not straight to Today as DESIGN.md 7.5 says. The first little job shows only
   before the baseline has started.
+
+## Phase 4 results
+
+- Core CSP (`src/core/csp.ts`, from Phase 2): AC-3, then backtracking with MRV and forward checking;
+  soft preferences (good hours H, spread) only order values, so relaxing them means solving
+  without them; then the blocking hard rule is named. New: `whyNoSchedule` says it in plain words.
+- `tests/core/csp-week.test.ts`: a simulated week (two check-ins a day for both people plus three
+  caregiver follow-ups) counted directly: never over the daily limit, never inside the gap, always
+  in free time and outside busy times, follow-ups after their task window.
+- `planWeek` maps the caregiver plan onto the CSP for Monday to Sunday and relaxes the number of
+  check-ins a day before giving up. `checkInNow` shows only the latest due check-in, never more than
+  planned and never inside the gap; `tests/engine/checkins-week.test.ts` simulates a week of Today
+  open all day (checked every five minutes) and finds no over-notification.
+- The Helper (`/helper`, in More): what the helper sees, in their exact words; the Keeper's sharing
+  choices (steps, learning, check-in times); the week's check-ins; a link to the caregiver view.
+- The caregiver view shows only what the Keeper shares and today's answer to the check-in.
+- The helper check-in on Today (DESIGN 7.4 and 7.8 line): Wave back, Wait, Not now; plain words
+  ("A check-in from your helper", Say hello, Later) when the story is Light or Off. Wait leaves it
+  waiting on Today with no new pop-up. Voice: done/yes says hello, not now says not now.
+- Rulings: sharing is on by default (as the caregiver view always showed) and the Keeper can turn
+  each part off; check-ins only appear once a helper is set up (a caregiver PIN exists); the week
+  starts on Monday so times hold steady; the daily choice offers one or two (the person's limit);
+  check-in times can shift as the good-hours history changes, but checkInNow still caps them.

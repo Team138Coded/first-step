@@ -49,6 +49,7 @@ const PAIRS: [string, string, string, number][] = [
   ["focus-outer", "bg", "focus ring outer (UI)", 3],
   ["focus-outer", "card", "focus ring outer on the sheet (UI)", 3],
   ["accent", "lavender", "selected-choice border (UI)", 3],
+  ["accent", "sky", "quiet buttons on the waiting check-in", 4.5],
 ];
 
 export function rows(): Row[] {

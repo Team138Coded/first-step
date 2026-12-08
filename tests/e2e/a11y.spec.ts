@@ -95,6 +95,20 @@ const SCREENS: { name: string; visit: (page: Page) => Promise<void> }[] = [
       await expect(p.getByRole("dialog", { name: "A lantern warms" })).toBeVisible();
     },
   },
+  { name: "helper", visit: async (p) => { await p.goto("/helper"); await expect(p.getByRole("heading", { name: "The Helper", level: 1 })).toBeVisible(); } },
+  {
+    name: "helper check-in",
+    visit: async (p) => {
+      await p.clock.setFixedTime(new Date(2026, 11, 9, 10, 30));
+      // A helper is set up (any saved PIN), added to whatever settings the test already seeds.
+      await p.addInitScript(() => {
+        const s = JSON.parse(localStorage.getItem("first-step-settings") ?? "{}");
+        localStorage.setItem("first-step-settings", JSON.stringify({ ...s, pinHash: "a".repeat(64) }));
+      });
+      await p.goto("/today");
+      await expect(p.getByRole("dialog", { name: /A friend at the foot of the tree|A check-in from your helper/ })).toBeVisible();
+    },
+  },
   { name: "first little job", visit: async (p) => { await p.goto("/first-hop"); await expect(p.getByRole("heading", { name: "Go to a window." })).toBeVisible(); } },
   { name: "tasks", visit: async (p) => { await p.goto("/tasks"); await expect(p.getByRole("heading", { name: "Your tasks" })).toBeVisible(); } },
   { name: "more", visit: async (p) => { await p.goto("/more"); await expect(p.getByRole("link", { name: /Story gallery/ })).toBeVisible(); } },

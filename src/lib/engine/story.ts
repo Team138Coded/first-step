@@ -17,7 +17,12 @@ export type StoryLog = {
   firstHop: boolean;
   /** The moment on screen until it is skipped, so it survives a reload. */
   showing?: MomentId;
+  /** Today's helper check-ins: the minutes they showed, and the Keeper's last answer. */
+  checkins?: { day: string; shown: number[]; answer?: CheckInAnswer };
 };
+
+/** Wave back (say hello), wait (answer later from Today), or not now. */
+export type CheckInAnswer = "wave" | "wait" | "notNow";
 
 export const FRESH_STORY: StoryLog = { version: 1, seen: {}, levels: {}, firstHop: false };
 
@@ -54,3 +59,25 @@ export function levelChange(log: StoryLog, state: TodayState): { moment?: Moment
   const moment = up ? (log.seen["chapter-2"] ? "level-up" : "chapter-2") : down ? "kind-reset" : undefined;
   return { moment, levels: { ...log.levels, ...levels } };
 }
+
+/*
+ * Helper check-ins (DESIGN.md 7.4). Not a reward moment, so not once a day: how often they show
+ * is set by the week plan and checkInNow (never more than planned, never inside the gap).
+ */
+
+/** The minutes a check-in has shown today. */
+export const shownToday = (log: StoryLog, day: string): number[] => (log.checkins?.day === day ? log.checkins.shown : []);
+
+/** A check-in is due: put the helper moment on screen and remember when. */
+export const noteCheckIn = (log: StoryLog, day: string, minute: number): StoryLog => ({
+  ...markSeen(log, "helper", day),
+  showing: "helper",
+  checkins: { day, shown: [...shownToday(log, day), minute] },
+});
+
+/** The Keeper's answer closes the check-in and is kept for today. */
+export const answerCheckIn = (log: StoryLog, answer: CheckInAnswer): StoryLog => ({
+  ...log,
+  showing: undefined,
+  checkins: log.checkins && { ...log.checkins, answer },
+});

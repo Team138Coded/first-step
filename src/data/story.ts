@@ -6,7 +6,7 @@
  */
 import type { WrenMood } from "@/components/wren";
 
-export type MomentId = "chapter-0" | "chapter-1" | "chapter-2" | "first-step" | "job-done" | "level-up" | "kind-reset" | "smaller";
+export type MomentId = "chapter-0" | "chapter-1" | "chapter-2" | "first-step" | "job-done" | "level-up" | "kind-reset" | "smaller" | "helper";
 
 export type Moment = {
   id: MomentId;
@@ -106,6 +106,22 @@ export const MOMENTS: Record<MomentId, Moment> = {
     mood: "curious",
     lit: 0,
   },
+  helper: {
+    id: "helper",
+    chapter: false,
+    title: "A friend at the foot of the tree",
+    line: "A friend is waving from the foot of the tree. Would you like to wave back?", // [D]
+    narration: "Down at the foot of the tree, a friend looks up and waves. A friend is waving from the foot of the tree. Would you like to wave back?",
+    easy: "A friend is waving. Do you want to wave back?",
+    mood: "curious",
+    lit: 0,
+  },
+};
+
+/** The same check-in in plain words, for when the story is Light or Off. */
+export const HELPER_PLAIN = {
+  title: "A check-in from your helper",
+  line: "Your helper planned to check in now. Would you like to say hello?",
 };
 
 /** Chapter 1's tiny real job, done before any assessment (DESIGN.md 7.5). SAMPLE CONTENT. */

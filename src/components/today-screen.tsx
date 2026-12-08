@@ -4,9 +4,11 @@ import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { tasks } from "@/data";
-import { MOMENTS } from "@/data/story";
-import { due, levelChange, momentAfter, showMoment } from "@/lib/engine/story";
+import { HELPER_PLAIN, MOMENTS } from "@/data/story";
+import { checkInNow, weekday } from "@/lib/engine/checkins";
+import { answerCheckIn, due, levelChange, momentAfter, noteCheckIn, showMoment, shownToday, type CheckInAnswer } from "@/lib/engine/story";
 import { view, type TodayAction, type TodayView } from "@/lib/engine/today";
+import { useWeekPlan } from "@/lib/store/checkins";
 import { useLessMotion, useSettings } from "@/lib/store/settings";
 import { useStory } from "@/lib/store/story";
 import { localDay, useToday } from "@/lib/store/today";
@@ -106,6 +108,36 @@ export function TodayScreen() {
     updateLog((l) => ({ ...(show ? showMoment(l, show, day) : l), levels: change.levels }));
   }, [state, log, day, settings.story, updateLog]);
 
+  // The helper's check-ins: look now and once a minute. checkInNow keeps them to the plan,
+  // never more a day and never inside the gap, however long Today stays open.
+  const week = useWeekPlan();
+  const gap = settings.checkins.gap;
+  // No helper set up (no caregiver PIN yet) means no check-ins: nobody is waving.
+  const checkinsOn = settings.share.checkins && settings.pinHash !== undefined;
+  useEffect(() => {
+    if (!checkinsOn || !week?.ok || !state) return;
+    const look = () =>
+      updateLog((l) => {
+        if (l.showing) return l;
+        const now = new Date();
+        const d = localDay();
+        const t = checkInNow(week.days[weekday(now)], now.getHours() * 60 + now.getMinutes(), shownToday(l, d), gap);
+        return t === undefined ? l : noteCheckIn(l, d, now.getHours() * 60 + now.getMinutes());
+      });
+    look();
+    const timer = setInterval(look, 60_000);
+    return () => clearInterval(timer);
+  }, [checkinsOn, week, gap, state === undefined, updateLog]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  function answerHelper(a: CheckInAnswer) {
+    updateLog((l) => answerCheckIn(l, a));
+    if (a === "wave") tell("You said hello to your helper.");
+    if (a === "notNow") tell("Not now. That's fine.");
+    if (a === "wait") tell("The check-in will wait here on Today.");
+  }
+  const plainHelper = settings.story !== "on";
+  const waiting = log?.checkins?.day === day && log.checkins.answer === "wait" && !log.showing;
+
   // Leaving Today stops the voice mid-sentence rather than talking over the next page.
   useEffect(() => () => cancelSpeech(), []);
 
@@ -139,6 +171,11 @@ export function TodayScreen() {
   function onHeard(alternatives: string[]) {
     const command = parseCommand(alternatives);
     if (!v) return;
+    // The helper's check-in: yes or done says hello, not now says not now, anything else waits.
+    if (log?.showing === "helper") {
+      if (command === "again") return void speak(plainHelper ? HELPER_PLAIN.line : MOMENTS.helper.narration, { rate: settings.rate });
+      return answerHelper(command === "notNow" ? "notNow" : command === "done" || command === "start" || command === "readIt" ? "wave" : "wait");
+    }
     // A story moment is open: "again" plays it again, anything else skips it.
     if (log?.showing) {
       if (command === "again") {
@@ -254,6 +291,19 @@ export function TodayScreen() {
               </motion.div>
             </AnimatePresence>
           )}
+          {waiting && (
+            <div className="mt-6 flex flex-col gap-2 rounded-[var(--radius-card)] bg-sky px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+              <p>Your helper&apos;s check-in is waiting.</p>
+              <div className="flex flex-wrap gap-x-4">
+                <Button variant="quiet" onClick={() => answerHelper("wave")}>
+                  {plainHelper ? "Say hello" : "Wave back"}
+                </Button>
+                <Button variant="quiet" onClick={() => answerHelper("notNow")}>
+                  Not now
+                </Button>
+              </div>
+            </div>
+          )}
           {canTalk && v && (
             <div className="mt-6">
               <VoiceButton listening={voice.listening} onClick={toggleTalk} />
@@ -261,7 +311,21 @@ export function TodayScreen() {
           )}
         </div>
       </div>
-      {log?.showing && <StoryMoment id={log.showing} onClose={() => updateLog((l) => ({ ...l, showing: undefined }))} />}
+      {log?.showing === "helper" ? (
+        <StoryMoment
+          id="helper"
+          plain={plainHelper ? HELPER_PLAIN : undefined}
+          // Escape means "not yet": the check-in waits on Today.
+          onClose={() => answerHelper("wait")}
+          choices={[
+            { label: plainHelper ? "Say hello" : "Wave back", onChoose: () => answerHelper("wave") },
+            { label: plainHelper ? "Later" : "Wait", onChoose: () => answerHelper("wait") },
+            { label: "Not now", onChoose: () => answerHelper("notNow") },
+          ]}
+        />
+      ) : (
+        log?.showing && <StoryMoment id={log.showing} onClose={() => updateLog((l) => ({ ...l, showing: undefined }))} />
+      )}
     </div>
   );
 }

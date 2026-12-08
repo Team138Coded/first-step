@@ -12,7 +12,7 @@ const MODES = [
   { name: "hc", settings: { contrast: "more" } },
 ] as const;
 
-const SCREENS: { name: string; go: (p: Page) => Promise<void> }[] = [
+const SCREENS: { name: string; phase?: string; go: (p: Page) => Promise<void> }[] = [
   { name: "setup-chapter0", go: async (p) => { await p.goto("/setup"); await expect(p.getByRole("heading", { name: "Do you use a screen reader?" })).toBeVisible(); } },
   { name: "first-hop", go: async (p) => { await p.goto("/first-hop"); await expect(p.getByRole("heading", { name: "Go to a window." })).toBeVisible(); } },
   { name: "today-step", go: async (p) => { await p.goto("/today"); await expect(p.getByRole("button", { name: "Done", exact: true })).toBeVisible(); } },
@@ -50,6 +50,21 @@ const SCREENS: { name: string; go: (p: Page) => Promise<void> }[] = [
     },
   },
   { name: "tasks", go: async (p) => { await p.goto("/tasks"); await expect(p.getByRole("heading", { name: "Your tasks" })).toBeVisible(); } },
+  { name: "helper", phase: "phase-4", go: async (p) => { await p.goto("/helper"); await expect(p.getByRole("heading", { name: "The Helper", level: 1 })).toBeVisible(); } },
+  {
+    name: "helper-checkin",
+    phase: "phase-4",
+    go: async (p) => {
+      await p.clock.setFixedTime(new Date(2026, 11, 9, 10, 30));
+      // A helper is set up (any saved PIN), added to whatever settings the test already seeds.
+      await p.addInitScript(() => {
+        const s = JSON.parse(localStorage.getItem("first-step-settings") ?? "{}");
+        localStorage.setItem("first-step-settings", JSON.stringify({ ...s, pinHash: "a".repeat(64) }));
+      });
+      await p.goto("/today");
+      await expect(p.getByRole("dialog", { name: "A friend at the foot of the tree" })).toBeVisible();
+    },
+  },
   { name: "more", go: async (p) => { await p.goto("/more"); await expect(p.getByRole("heading", { name: "More" })).toBeVisible(); } },
 ];
 
@@ -64,7 +79,7 @@ for (const width of [375, 1280]) {
         }, mode.settings);
         await screen.go(page);
         await page.waitForTimeout(500);
-        await page.screenshot({ path: `docs/screenshots/phase-3/${screen.name}-${width}-${mode.name}.png`, fullPage: true });
+        await page.screenshot({ path: `docs/screenshots/${screen.phase ?? "phase-3"}/${screen.name}-${width}-${mode.name}.png`, fullPage: true });
       });
     }
   }

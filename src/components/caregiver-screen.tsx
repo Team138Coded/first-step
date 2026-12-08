@@ -2,9 +2,11 @@
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { tasks, topics } from "@/data";
-import { checkinSentence, scheduleCheckins, timeInWords, type Window } from "@/lib/engine/checkins";
+import { timeInWords, weekSentences, type Window } from "@/lib/engine/checkins";
 import { learnSentences, todaySentences } from "@/lib/engine/summary";
+import { useWeekPlan } from "@/lib/store/checkins";
 import { useLearn } from "@/lib/store/learn";
+import { useStory } from "@/lib/store/story";
 import { hashPin, useSettings, type CheckinPlan } from "@/lib/store/settings";
 import { localDay, useTodaySnapshot } from "@/lib/store/today";
 import { Button } from "./button";
@@ -117,6 +119,9 @@ function Overview({ onLock }: { onLock: () => void }) {
   const today = useTodaySnapshot();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const name = settings.name.trim() || undefined;
+  // The Keeper chooses what the helper sees (More, The Helper); a part they keep private says so plainly.
+  const share = settings.share;
+  const notShared = `${name ?? "They"} chose not to share this for now.`;
 
   useEffect(() => headingRef.current?.focus(), []);
 
@@ -130,15 +135,15 @@ function Overview({ onLock }: { onLock: () => void }) {
       </div>
 
       <Panel id="caregiver-steps" title="Everyday steps">
-        <Sentences lines={todaySentences(today, tasks, localDay(), name)} />
+        <Sentences lines={share.steps ? todaySentences(today, tasks, localDay(), name) : [notShared]} />
       </Panel>
 
       <Panel id="caregiver-learning" title="Learning">
-        <Sentences lines={learnSentences(topics, learn?.mastery ?? {}, learn?.formats ?? {}, name)} />
+        <Sentences lines={share.learning ? learnSentences(topics, learn?.mastery ?? {}, learn?.formats ?? {}, name) : [notShared]} />
       </Panel>
 
       <Panel id="caregiver-checkins" title="Check-ins">
-        <Checkins />
+        {share.checkins ? <Checkins /> : <Sentences lines={[notShared]} />}
       </Panel>
 
       <section aria-labelledby="caregiver-settings-heading" className="grid grid-cols-1 gap-6">
@@ -187,18 +192,21 @@ const GAPS = [
   { value: 120, label: "two hours" },
   { value: 180, label: "three hours" },
 ];
+// The person's daily limit (CONFIG.csp.maxPerDay.user) is two, so no more is offered.
 const MAXES = [
   { value: 1, label: "one" },
   { value: 2, label: "two" },
-  { value: 3, label: "three" },
-  { value: 4, label: "four" },
 ];
 
 function Checkins() {
   const [settings, update] = useSettings();
   const plan = settings.checkins;
   const set = (change: Partial<CheckinPlan>) => update({ checkins: { ...plan, ...change } });
-  const times = scheduleCheckins({ caregiverFree: [plan.caregiver], personRoutine: [plan.routine], minGap: plan.gap, maxPerDay: plan.max });
+  const week = useWeekPlan();
+  const [log] = useStory();
+  const who = settings.name.trim() || "They";
+  const answer = log?.checkins && log.checkins.day === localDay() ? log.checkins.answer : undefined;
+  const answered = answer && { wave: `Today ${who} said hello.`, wait: `Today ${who} chose to answer later.`, notNow: `Today ${who} said not now, and that's fine.` }[answer];
 
   return (
     <div className="grid grid-cols-1 gap-6">
@@ -209,11 +217,12 @@ function Checkins() {
       <WindowPicker label="Their day" window={plan.routine} onChange={(routine) => set({ routine })} />
       <div className="flex flex-wrap gap-x-6 gap-y-4">
         <Select label="No closer than" value={plan.gap} options={GAPS} onChange={(gap) => set({ gap })} />
-        <Select label="No more than" value={plan.max} options={MAXES} onChange={(max) => set({ max })} suffix="a day" />
+        <Select label="No more than" value={Math.min(plan.max, 2)} options={MAXES} onChange={(max) => set({ max })} suffix="a day" />
       </div>
-      <p role="status" className="max-w-prose font-bold">
-        {checkinSentence(times)}
-      </p>
+      <div role="status" className="grid max-w-prose gap-1 font-bold">
+        {week && (week.ok ? weekSentences(week.days) : [week.message]).map((line) => <p key={line}>{line}</p>)}
+      </div>
+      {answered && <p className="max-w-prose">{answered}</p>}
     </div>
   );
 }

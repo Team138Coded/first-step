@@ -93,7 +93,7 @@ test("caregiver view: a PIN, then plain sentences with not a single number", asy
   await expect(page.locator("main canvas, main svg[role=img], main progress, main meter")).toHaveCount(0);
 
   // Check-in windows, in words.
-  await expect(page.getByText(/^Check-ins could be at /)).toBeVisible();
+  await expect(page.getByText(/^Check-ins could be /)).toBeVisible();
 
   // Lock, then a wrong PIN gets a plain message and the right one opens it again.
   await page.getByRole("button", { name: "Lock this view" }).click();

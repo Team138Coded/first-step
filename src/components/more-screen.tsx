@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const LINKS = [
-  { href: "/caregiver", label: "The Helper", hint: "What a caregiver or support worker can see, and your say over it." },
+  { href: "/helper", label: "The Helper", hint: "What a caregiver or support worker can see, and your say over it." },
   { href: "/story", label: "Story gallery", hint: "Play the story moments again, with the words." },
   { href: "/settings", label: "Settings", hint: "Voice, sounds, text size, contrast, movement and more." },
   { href: "/help", label: "Help", hint: "What the buttons do and what you can say." },

@@ -13,7 +13,7 @@ const TABS: { href: string; label: string; icon: ReactNode; also?: string[] }[] 
   { href: "/tasks", label: "Tasks", icon: <path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2" {...stroke} /> },
   { href: "/subjects", label: "Learn", icon: <path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2ZM20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2Z" {...stroke} />, also: ["/learn", "/baseline"] },
   { href: "/path", label: "Path", icon: <path d="M6 20c0-6 12-4 12-10a4 4 0 0 0-8 0M6 20h.01M18 4h.01" {...stroke} /> },
-  { href: "/more", label: "More", icon: <path d="M5 12h.01M12 12h.01M19 12h.01" {...stroke} strokeWidth={3} />, also: ["/settings", "/caregiver", "/story", "/help"] },
+  { href: "/more", label: "More", icon: <path d="M5 12h.01M12 12h.01M19 12h.01" {...stroke} strokeWidth={3} />, also: ["/settings", "/caregiver", "/helper", "/story", "/help"] },
 ];
 
 /** Screens that are one thing at a time show no navigation. */

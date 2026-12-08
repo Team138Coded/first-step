@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { tasks } from "@/data";
 import { MOMENTS } from "@/data/story";
-import { FRESH_STORY, due, levelChange, markSeen, momentAfter } from "@/lib/engine/story";
+import { FRESH_STORY, due, levelChange, markSeen, momentAfter, answerCheckIn, noteCheckIn, shownToday } from "@/lib/engine/story";
 import { act, openToday } from "@/lib/engine/today";
 
 const DAY = "2026-11-29";
@@ -62,5 +62,28 @@ describe("level changes", () => {
 describe("story copy", () => {
   it("is plain words: no scores, no 'wrong'", () => {
     for (const m of Object.values(MOMENTS)) expect(`${m.line} ${m.narration} ${m.easy}`).not.toMatch(/\d|wrong|score|points/i);
+  });
+});
+
+describe("helper check-ins in the story log", () => {
+  const day = "2026-12-09";
+  it("a check-in puts the helper moment on screen and remembers when it showed today", () => {
+    const log = noteCheckIn(FRESH_STORY, day, 600);
+    expect(log.showing).toBe("helper");
+    expect(log.checkins).toEqual({ day, shown: [600] });
+    expect(noteCheckIn(log, day, 960).checkins).toEqual({ day, shown: [600, 960] });
+  });
+  it("a new day starts a fresh count", () => {
+    const log = noteCheckIn(noteCheckIn(FRESH_STORY, "2026-12-08", 600), day, 610);
+    expect(log.checkins).toEqual({ day, shown: [610] });
+  });
+  it("shownToday is empty on a new day", () => {
+    expect(shownToday(noteCheckIn(FRESH_STORY, "2026-12-08", 600), day)).toEqual([]);
+    expect(shownToday(noteCheckIn(FRESH_STORY, day, 600), day)).toEqual([600]);
+  });
+  it("an answer closes the moment and is kept for today", () => {
+    const log = answerCheckIn(noteCheckIn(FRESH_STORY, day, 600), "wave");
+    expect(log.showing).toBeUndefined();
+    expect(log.checkins).toEqual({ day, shown: [600], answer: "wave" });
   });
 });
