@@ -5,7 +5,6 @@ import { expect, test, type Page } from "@playwright/test";
  * high contrast. Off by default; run with SHOTS=1. Files go to docs/screenshots/phase-3/.
  */
 test.skip(!process.env.SHOTS, "screenshots run only with SHOTS=1");
-test.describe.configure({ mode: "serial" });
 
 const MODES = [
   { name: "light", settings: { theme: "light" } },
@@ -42,7 +41,8 @@ const SCREENS: { name: string; go: (p: Page) => Promise<void> }[] = [
       });
       await p.goto("/today");
       const done = p.getByRole("button", { name: "Done", exact: true });
-      for (let i = 0; i < 12 && (await done.isVisible()); i++) {
+      await done.waitFor();
+      for (let i = 0; i < 40 && (await done.isVisible()); i++) {
         await done.click();
         await p.waitForTimeout(450);
       }

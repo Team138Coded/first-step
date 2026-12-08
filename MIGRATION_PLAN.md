@@ -77,3 +77,11 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
 - Story moments (`src/data/story.ts`, sample content; `src/lib/engine/story.ts`, tested): panel,
   narration, one line, Skip, Play again, Read the words; On / Light / Off.
 - `npm run contrast` prints the contrast report (`docs/contrast-report.md`).
+- Screenshots: `SHOTS=1 npx playwright test -c playwright.chrome.config.ts tests/e2e/screenshots.spec.ts`
+  writes 8 screens at 375 and 1280 px in light, dark and high contrast to `docs/screenshots/phase-3/`.
+- Taste critique (taste-skill, run as a review pass only: its website rules on violet, photographs and
+  dealt layouts clash with DESIGN.md, which wins). Fixed: Wren hid the last lanterns on phones (lanterns
+  now sit left of her); the hill and branch showed a step where they run past the scene on wide screens;
+  Wren's bubble border was cut by the sheet in high contrast (the frame is taller when Wren speaks, so the
+  bubble sits on the hill below the lanterns); Talk floated at the right, apart from the content column
+  (now left-aligned on Today and the first little job, as in Setup). Left: the art is placeholder SVG.

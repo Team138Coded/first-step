@@ -255,7 +255,7 @@ export function TodayScreen() {
             </AnimatePresence>
           )}
           {canTalk && v && (
-            <div className="mt-6 flex justify-end">
+            <div className="mt-6">
               <VoiceButton listening={voice.listening} onClick={toggleTalk} />
             </div>
           )}

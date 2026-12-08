@@ -5,8 +5,8 @@ import { useSettings } from "@/lib/store/settings";
 import { cn } from "@/lib/utils";
 import { Wren, type WrenMood } from "./wren";
 
-/** Lantern places along the branch (viewBox units). Seven fit on any screen width. */
-const LANTERNS = [70, 112, 150, 196, 236, 280, 330];
+/** Lantern places along the branch (viewBox units), kept left of Wren so she never hides one. */
+const LANTERNS = [30, 67, 104, 141, 178, 215, 252];
 
 /**
  * The frame every story screen shares (DESIGN.md 10): the old tree at dusk across the top,
@@ -36,7 +36,9 @@ export function DuskScene({
   const shown = Math.min(lit, LANTERNS.length);
   return (
     <div className={cn("relative w-full overflow-hidden", className)}>
-      <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" className="block h-44 w-full sm:h-52">
+      {/* The whole scene always shows, centred at the top; sky, hill and branch run on past its edges.
+          With a line to say, the frame is taller so the bubble sits on the hill, below the lanterns. */}
+      <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMin meet" overflow="visible" aria-hidden="true" focusable="false" className={cn("block w-full", bubble ? "h-60" : "h-44 sm:h-52")}>
         <defs>
           <linearGradient id={`${id}sky`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="var(--sky-top)" />
@@ -47,10 +49,12 @@ export function DuskScene({
             <stop offset="1" stopColor="var(--lantern-lit)" stopOpacity="0" />
           </radialGradient>
         </defs>
-        <rect width="400" height="170" fill={`url(#${id}sky)`} />
-        <path d="M-10 150 Q120 112 230 132 T410 124 V180 H-10 Z" fill="var(--hill)" />
+        <rect x="-1200" width="2800" height="170" fill={`url(#${id}sky)`} />
+        <rect x="-1200" y="-400" width="2800" height="400" fill="var(--sky-top)" />
+        {/* Both ends leave the curves level, so wide screens show no step where they run on. */}
+        <path d="M-1200 150 L-40 150 C60 150 120 112 230 132 S360 140 440 136 L1600 136 V600 H-1200 Z" fill="var(--hill)" />
         {/* The branch: from the trunk at the left, across the top. */}
-        <path d="M-6 30 Q60 18 140 34 T300 30 Q350 26 406 40" fill="none" stroke="var(--bark)" strokeWidth="12" strokeLinecap="round" />
+        <path d="M-1200 26 L-40 26 Q60 18 140 34 T300 30 Q350 26 420 30 L1600 30" fill="none" stroke="var(--bark)" strokeWidth="12" strokeLinecap="round" />
         <path d="M180 32 Q196 14 214 10" fill="none" stroke="var(--bark)" strokeWidth="6" strokeLinecap="round" />
         {LANTERNS.map((x, i) => {
           const on = i < shown;
@@ -75,12 +79,15 @@ export function DuskScene({
           );
         })}
       </svg>
-      <Wren mood={mood} idle={idle} className={cn("absolute top-3 right-[8%]", tone === "younger" ? "h-28 w-28 sm:h-36 sm:w-36" : "h-24 w-24 sm:h-28 sm:w-28")} />
-      {bubble && (
-        <div className="absolute bottom-3 left-4 max-w-[62%] rounded-[var(--radius-card)] bg-card px-4 py-2 text-body text-ink shadow-[0_2px_8px_var(--shadow-ink)] sheet-edge sm:left-6">
-          {bubble}
-        </div>
-      )}
+      {/* Wren and her line sit over the drawn scene, which is at most about 490px wide. */}
+      <div className="absolute inset-y-0 left-1/2 w-full max-w-[490px] -translate-x-1/2">
+        <Wren mood={mood} idle={idle} className={cn("absolute top-3 right-[8%]", tone === "younger" ? "h-28 w-28 sm:h-36 sm:w-36" : "h-24 w-24 sm:h-28 sm:w-28")} />
+        {bubble && (
+          <div className="absolute bottom-7 left-4 max-w-[62%] rounded-[var(--radius-card)] bg-card px-4 py-2 text-body text-ink shadow-[0_2px_8px_var(--shadow-ink)] sheet-edge">
+            {bubble}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

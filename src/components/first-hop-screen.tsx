@@ -116,7 +116,7 @@ export function FirstHopScreen() {
             </>
           )}
           {canTalk && (
-            <div className="flex justify-end">
+            <div>
               <VoiceButton listening={voice.listening} onClick={voice.toggle} />
             </div>
           )}
