@@ -1,3 +1,4 @@
+import { conceptGraph, learningPath, type Concept, type ConceptGraph, type KnowledgeState } from "@/core/learning.ts";
 import type { DomainLevel } from "./baseline";
 import type { CourseLesson, Subject } from "./types";
 
@@ -61,6 +62,7 @@ export type Done = { lessonId: string; how: "learned" | "skipped"; firstTry: boo
 export type CourseState = {
   version: 1;
   from: number; // the placement: lessons before this index were placed past by the baseline
+  known?: string[]; // set by Wren's Welcome Walk: lessons already known. Then the order is the personalised path.
   done: Done[]; // in the order they were done
   stepBack: { lessonId: string; for: string } | null; // an easier lesson to take before going on, and the one it helps with
   run: Run | null;
@@ -79,16 +81,36 @@ export const lessonsOf = (subject: Subject): CourseLesson[] => subject.units.fla
 const lessonById = (subject: Subject, id: string) => lessonsOf(subject).find((l) => l.id === id);
 const isDone = (s: CourseState, id: string) => s.done.some((d) => d.lessonId === id);
 
+/** A subject as a concept graph (ALGORITHMS.md 7): each lesson is a concept, its needs are its prerequisites, its place is its difficulty. */
+export const conceptsOf = (subject: Subject): Concept[] => lessonsOf(subject).map((l, i) => ({ id: l.id, needs: l.needs, difficulty: i + 1 }));
+
+const graphs = new WeakMap<Subject, ConceptGraph>();
+/** Built once per subject: O(V (V + E)). */
+export function graphOf(subject: Subject): ConceptGraph {
+  let g = graphs.get(subject);
+  if (!g) graphs.set(subject, (g = conceptGraph(conceptsOf(subject))));
+  return g;
+}
+
+/** The personalised path: every lesson not known yet, prerequisites first, easiest first among the ready ones. */
+export function pathOf(subject: Subject, known: readonly string[]): CourseLesson[] {
+  const g = graphOf(subject);
+  const k: KnowledgeState = Object.fromEntries(g.concepts.map((c) => [c.id, known.includes(c.id) ? "known" : "unknown"]));
+  return learningPath(g, k).map((id) => lessonById(subject, id)!);
+}
+const pathNow = (s: CourseState, subject: Subject, known: string[]) => pathOf(subject, [...known, ...s.done.map((d) => d.lessonId)]);
+
 /** The lesson to take next, or undefined when every lesson from the placement on is done. */
 export function nextLesson(s: CourseState, subject: Subject): CourseLesson | undefined {
   if (s.stepBack) return lessonById(subject, s.stepBack.lessonId);
+  if (s.known) return pathNow(s, subject, s.known)[0];
   return lessonsOf(subject).find((l, i) => i >= s.from && !isDone(s, l.id));
 }
 
 /** The lesson after `lesson` that isn't done, for "next time". */
 function lessonAfter(s: CourseState, subject: Subject, lesson: CourseLesson): CourseLesson | undefined {
-  const all = lessonsOf(subject);
-  return all.slice(all.indexOf(lesson) + 1).find((l) => !isDone(s, l.id));
+  const all = s.known ? pathNow(s, subject, s.known) : lessonsOf(subject);
+  return all.slice(all.findIndex((l) => l.id === lesson.id) + 1).find((l) => !isDone(s, l.id));
 }
 
 /** The easier lesson to step back to: the one it needs, or else the one before it. */
@@ -137,7 +159,8 @@ export type CourseAction =
   | { type: "listened" } // Listen is done: on to Try
   | { type: "answer"; choice: number | "notSure"; item: number } // a Try or checkpoint answer, to the question on screen
   | { type: "reflected" } // any reflection ends the lesson
-  | { type: "checkpoint" }; // take the offered checkpoint
+  | { type: "checkpoint" } // take the offered checkpoint
+  | { type: "placed"; known: string[] }; // the Welcome Walk's result, before any lesson has started
 
 const fitsAt = (lesson: CourseLesson, item: number, choice: number | "notSure") =>
   choice !== "notSure" && lesson.tries[item % lesson.tries.length].fits.includes(choice);
@@ -145,6 +168,11 @@ const fitsAt = (lesson: CourseLesson, item: number, choice: number | "notSure") 
 export function courseAct(s: CourseState, action: CourseAction, subject: Subject): CourseState {
   const view = courseView(s, subject);
   switch (action.type) {
+    case "placed": {
+      if (s.run || s.last || s.done.length || s.known) return s;
+      const ids = new Set(lessonsOf(subject).map((l) => l.id));
+      return { ...s, from: 0, known: action.known.filter((id) => ids.has(id)) };
+    }
     case "begin": {
       if (view.kind !== "start" && !(view.kind === "stop" && view.next)) return s;
       const lesson = view.kind === "start" ? view.lesson : view.next!;

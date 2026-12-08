@@ -45,6 +45,7 @@ function isCourse(v: unknown): v is CourseState {
     isRecord(v) &&
     v.version === 1 &&
     isIndex(v.from) &&
+    (v.known === undefined || (Array.isArray(v.known) && v.known.every(isString))) &&
     Array.isArray(v.done) &&
     v.done.every((d) => isRecord(d) && isString(d.lessonId) && (d.how === "learned" || d.how === "skipped") && typeof d.firstTry === "boolean") &&
     (v.stepBack === null || (isRecord(v.stepBack) && isString(v.stepBack.lessonId) && isString(v.stepBack.for))) &&

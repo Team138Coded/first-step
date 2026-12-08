@@ -1,0 +1,953 @@
+{
+  "id": "numbers",
+  "name": "Basic maths",
+  "status": "sample",
+  "units": [
+    {
+      "id": "numbers-count",
+      "name": "Counting",
+      "lessons": [
+        {
+          "id": "numbers-1-count-to-five",
+          "title": "Counting to five",
+          "skillId": "numbers-count-to-five",
+          "status": "sample",
+          "needs": [],
+          "listen": {
+            "text": "Counting means saying one number for each thing, in order: one, two, three, four, five. Point to each thing once as you say its number. The last number you say is how many there are.",
+            "spoken": "Counting means saying one number for each thing, in order: one, two, three, four, five. Point to each thing once as you say its number. The last number you say is how many there are."
+          },
+          "tries": [
+            {
+              "prompt": {
+                "text": "Listen: clap, clap, clap. How many claps?",
+                "spoken": "Listen: clap, clap, clap. How many claps?"
+              },
+              "options": [
+                {
+                  "text": "Two",
+                  "spoken": "Two"
+                },
+                {
+                  "text": "Three",
+                  "spoken": "Three"
+                }
+              ],
+              "fits": [
+                1
+              ],
+              "smaller": {
+                "text": "Say one number for each clap: one, two, and then?",
+                "spoken": "Say one number for each clap: one, two, and then?"
+              },
+              "example": {
+                "text": "For example: knock, knock is two knocks. One number for each knock.",
+                "spoken": "For example: knock, knock is two knocks. One number for each knock."
+              }
+            },
+            {
+              "prompt": {
+                "text": "Which number comes after three when you count?",
+                "spoken": "Which number comes after three when you count?"
+              },
+              "options": [
+                {
+                  "text": "Four",
+                  "spoken": "Four"
+                },
+                {
+                  "text": "Two",
+                  "spoken": "Two"
+                }
+              ],
+              "fits": [
+                0
+              ],
+              "smaller": {
+                "text": "Count from one: one, two, three, and then?",
+                "spoken": "Count from one: one, two, three, and then?"
+              },
+              "example": {
+                "text": "For example: after one comes two, and after two comes three.",
+                "spoken": "For example: after one comes two, and after two comes three."
+              }
+            },
+            {
+              "prompt": {
+                "text": "You count the fingers on one hand. What is the last number you say?",
+                "spoken": "You count the fingers on one hand. What is the last number you say?"
+              },
+              "options": [
+                {
+                  "text": "Four",
+                  "spoken": "Four"
+                },
+                {
+                  "text": "Five",
+                  "spoken": "Five"
+                }
+              ],
+              "fits": [
+                1
+              ],
+              "smaller": {
+                "text": "Count your fingers one at a time, starting with one.",
+                "spoken": "Count your fingers one at a time, starting with one."
+              },
+              "example": {
+                "text": "For example: counting two shoes, you say one, two. The last number, two, is how many.",
+                "spoken": "For example: counting two shoes, you say one, two. The last number, two, is how many."
+              }
+            }
+          ],
+          "reflect": {
+            "prompt": {
+              "text": "Where could you use this?",
+              "spoken": "Where could you use this?"
+            },
+            "options": [
+              {
+                "text": "At home",
+                "spoken": "At home"
+              },
+              {
+                "text": "At the shops",
+                "spoken": "At the shops"
+              },
+              {
+                "text": "Somewhere else",
+                "spoken": "Somewhere else"
+              }
+            ]
+          }
+        },
+        {
+          "id": "numbers-2-count-to-ten",
+          "title": "Counting to ten",
+          "skillId": "numbers-count-to-ten",
+          "status": "sample",
+          "needs": [
+            "numbers-1-count-to-five"
+          ],
+          "listen": {
+            "text": "After five, counting goes on: six, seven, eight, nine, ten. Ten is two hands of five fingers.",
+            "spoken": "After five, counting goes on: six, seven, eight, nine, ten. Ten is two hands of five fingers."
+          },
+          "tries": [
+            {
+              "prompt": {
+                "text": "Which number comes after seven?",
+                "spoken": "Which number comes after seven?"
+              },
+              "options": [
+                {
+                  "text": "Eight",
+                  "spoken": "Eight"
+                },
+                {
+                  "text": "Six",
+                  "spoken": "Six"
+                }
+              ],
+              "fits": [
+                0
+              ],
+              "smaller": {
+                "text": "Count up from five: five, six, seven, and then?",
+                "spoken": "Count up from five: five, six, seven, and then?"
+              },
+              "example": {
+                "text": "For example: after four comes five, and after five comes six.",
+                "spoken": "For example: after four comes five, and after five comes six."
+              }
+            },
+            {
+              "prompt": {
+                "text": "You count the fingers on both hands. How many is that?",
+                "spoken": "You count the fingers on both hands. How many is that?"
+              },
+              "options": [
+                {
+                  "text": "Eight",
+                  "spoken": "Eight"
+                },
+                {
+                  "text": "Ten",
+                  "spoken": "Ten"
+                }
+              ],
+              "fits": [
+                1
+              ],
+              "smaller": {
+                "text": "One hand has five fingers. Count on from five with the other hand.",
+                "spoken": "One hand has five fingers. Count on from five with the other hand."
+              },
+              "example": {
+                "text": "For example: two hands with two sweets each make four. Count one hand, then count on.",
+                "spoken": "For example: two hands with two sweets each make four. Count one hand, then count on."
+              }
+            },
+            {
+              "prompt": {
+                "text": "Which is the bigger number, nine or six?",
+                "spoken": "Which is the bigger number, nine or six?"
+              },
+              "options": [
+                {
+                  "text": "Nine",
+                  "spoken": "Nine"
+                },
+                {
+                  "text": "Six",
+                  "spoken": "Six"
+                }
+              ],
+              "fits": [
+                0
+              ],
+              "smaller": {
+                "text": "When you count up, which one do you say later? The later one is bigger.",
+                "spoken": "When you count up, which one do you say later? The later one is bigger."
+              },
+              "example": {
+                "text": "For example: counting up, you say three before eight, so eight is bigger.",
+                "spoken": "For example: counting up, you say three before eight, so eight is bigger."
+              }
+            }
+          ],
+          "reflect": {
+            "prompt": {
+              "text": "Where could you use this?",
+              "spoken": "Where could you use this?"
+            },
+            "options": [
+              {
+                "text": "At home",
+                "spoken": "At home"
+              },
+              {
+                "text": "At the shops",
+                "spoken": "At the shops"
+              },
+              {
+                "text": "Somewhere else",
+                "spoken": "Somewhere else"
+              }
+            ]
+          }
+        },
+        {
+          "id": "numbers-3-more-and-fewer",
+          "title": "More and fewer",
+          "skillId": "numbers-more-and-fewer",
+          "status": "sample",
+          "needs": [
+            "numbers-1-count-to-five"
+          ],
+          "listen": {
+            "text": "To see which group has more, count each group. The group with the bigger number has more. The other group has fewer.",
+            "spoken": "To see which group has more, count each group. The group with the bigger number has more. The other group has fewer."
+          },
+          "tries": [
+            {
+              "prompt": {
+                "text": "Sam has three pens. Ali has one pen. Who has more?",
+                "spoken": "Sam has three pens. Ali has one pen. Who has more?"
+              },
+              "options": [
+                {
+                  "text": "Ali",
+                  "spoken": "Ali"
+                },
+                {
+                  "text": "Sam",
+                  "spoken": "Sam"
+                }
+              ],
+              "fits": [
+                1
+              ],
+              "smaller": {
+                "text": "Count each: three for Sam, one for Ali. Which number is bigger?",
+                "spoken": "Count each: three for Sam, one for Ali. Which number is bigger?"
+              },
+              "example": {
+                "text": "For example: four cups and two cups. Four is bigger, so four cups is more.",
+                "spoken": "For example: four cups and two cups. Four is bigger, so four cups is more."
+              }
+            },
+            {
+              "prompt": {
+                "text": "A bag has two oranges. A box has five oranges. Which has fewer?",
+                "spoken": "A bag has two oranges. A box has five oranges. Which has fewer?"
+              },
+              "options": [
+                {
+                  "text": "The bag",
+                  "spoken": "The bag"
+                },
+                {
+                  "text": "The box",
+                  "spoken": "The box"
+                }
+              ],
+              "fits": [
+                0
+              ],
+              "smaller": {
+                "text": "Fewer means not as many. Is two or five not as many?",
+                "spoken": "Fewer means not as many. Is two or five not as many?"
+              },
+              "example": {
+                "text": "For example: one biscuit is fewer than three biscuits.",
+                "spoken": "For example: one biscuit is fewer than three biscuits."
+              }
+            },
+            {
+              "prompt": {
+                "text": "Two tables each have four chairs. Which has more chairs?",
+                "spoken": "Two tables each have four chairs. Which has more chairs?"
+              },
+              "options": [
+                {
+                  "text": "The first table",
+                  "spoken": "The first table"
+                },
+                {
+                  "text": "They have the same",
+                  "spoken": "They have the same"
+                }
+              ],
+              "fits": [
+                1
+              ],
+              "smaller": {
+                "text": "Count both tables. Are the numbers different?",
+                "spoken": "Count both tables. Are the numbers different?"
+              },
+              "example": {
+                "text": "For example: three socks and three socks are the same number. Neither has more.",
+                "spoken": "For example: three socks and three socks are the same number. Neither has more."
+              }
+            }
+          ],
+          "reflect": {
+            "prompt": {
+              "text": "Where could you use this?",
+              "spoken": "Where could you use this?"
+            },
+            "options": [
+              {
+                "text": "At home",
+                "spoken": "At home"
+              },
+              {
+                "text": "At the shops",
+                "spoken": "At the shops"
+              },
+              {
+                "text": "Somewhere else",
+                "spoken": "Somewhere else"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "numbers-add",
+      "name": "Adding and taking away",
+      "lessons": [
+        {
+          "id": "numbers-4-add-within-five",
+          "title": "Adding small numbers",
+          "skillId": "numbers-add-within-five",
+          "status": "sample",
+          "needs": [
+            "numbers-1-count-to-five"
+          ],
+          "listen": {
+            "text": "Adding means putting groups together and counting them all. Two cups and one more cup is three cups. You can count on from the bigger group.",
+            "spoken": "Adding means putting groups together and counting them all. Two cups and one more cup is three cups. You can count on from the bigger group."
+          },
+          "tries": [
+            {
+              "prompt": {
+                "text": "You have two cups. You get one more. How many cups now?",
+                "spoken": "You have two cups. You get one more. How many cups now?"
+              },
+              "options": [
+                {
+                  "text": "Three",
+                  "spoken": "Three"
+                },
+                {
+                  "text": "Two",
+                  "spoken": "Two"
+                }
+              ],
+              "fits": [
+                0
+              ],
+              "smaller": {
+                "text": "Start at two and count on one more.",
+                "spoken": "Start at two and count on one more."
+              },
+              "example": {
+                "text": "For example: one apple and one more apple make two apples.",
+                "spoken": "For example: one apple and one more apple make two apples."
+              }
+            },
+            {
+              "prompt": {
+                "text": "Two and two together make how many?",
+                "spoken": "Two and two together make how many?"
+              },
+              "options": [
+                {
+                  "text": "Three",
+                  "spoken": "Three"
+                },
+                {
+                  "text": "Four",
+                  "spoken": "Four"
+                }
+              ],
+              "fits": [
+                1
+              ],
+              "smaller": {
+                "text": "Hold up two fingers, then two more, and count them all.",
+                "spoken": "Hold up two fingers, then two more, and count them all."
+              },
+              "example": {
+                "text": "For example: one and two together make three: one, two, three.",
+                "spoken": "For example: one and two together make three: one, two, three."
+              }
+            },
+            {
+              "prompt": {
+                "text": "You have four buttons and find one more. How many buttons?",
+                "spoken": "You have four buttons and find one more. How many buttons?"
+              },
+              "options": [
+                {
+                  "text": "Five",
+                  "spoken": "Five"
+                },
+                {
+                  "text": "Six",
+                  "spoken": "Six"
+                }
+              ],
+              "fits": [
+                0
+              ],
+              "smaller": {
+                "text": "Start at four and say the next number.",
+                "spoken": "Start at four and say the next number."
+              },
+              "example": {
+                "text": "For example: three spoons and one more spoon make four spoons.",
+                "spoken": "For example: three spoons and one more spoon make four spoons."
+              }
+            }
+          ],
+          "reflect": {
+            "prompt": {
+              "text": "Where could you use this?",
+              "spoken": "Where could you use this?"
+            },
+            "options": [
+              {
+                "text": "At home",
+                "spoken": "At home"
+              },
+              {
+                "text": "At the shops",
+                "spoken": "At the shops"
+              },
+              {
+                "text": "Somewhere else",
+                "spoken": "Somewhere else"
+              }
+            ]
+          }
+        },
+        {
+          "id": "numbers-5-take-away-within-five",
+          "title": "Taking away",
+          "skillId": "numbers-take-away-within-five",
+          "status": "sample",
+          "needs": [
+            "numbers-4-add-within-five"
+          ],
+          "listen": {
+            "text": "Taking away means some go, and you count what is left. Five biscuits, eat two, and three are left. You can count back.",
+            "spoken": "Taking away means some go, and you count what is left. Five biscuits, eat two, and three are left. You can count back."
+          },
+          "tries": [
+            {
+              "prompt": {
+                "text": "You have three sweets and eat one. How many are left?",
+                "spoken": "You have three sweets and eat one. How many are left?"
+              },
+              "options": [
+                {
+                  "text": "Four",
+                  "spoken": "Four"
+                },
+                {
+                  "text": "Two",
+                  "spoken": "Two"
+                }
+              ],
+              "fits": [
+                1
+              ],
+              "smaller": {
+                "text": "Count back one from three.",
+                "spoken": "Count back one from three."
+              },
+              "example": {
+                "text": "For example: two birds, one flies off, and one bird is left.",
+                "spoken": "For example: two birds, one flies off, and one bird is left."
+              }
+            },
+            {
+              "prompt": {
+                "text": "Five coats are on hooks. Two people take theirs. How many coats are left?",
+                "spoken": "Five coats are on hooks. Two people take theirs. How many coats are left?"
+              },
+              "options": [
+                {
+                  "text": "Three",
+                  "spoken": "Three"
+                },
+                {
+                  "text": "Seven",
+                  "spoken": "Seven"
+                }
+              ],
+              "fits": [
+                0
+              ],
+              "smaller": {
+                "text": "Start at five and count back two: four, then?",
+                "spoken": "Start at five and count back two: four, then?"
+              },
+              "example": {
+                "text": "For example: four cakes, two are eaten, and two are left.",
+                "spoken": "For example: four cakes, two are eaten, and two are left."
+              }
+            },
+            {
+              "prompt": {
+                "text": "You have four stamps and use all four. How many are left?",
+                "spoken": "You have four stamps and use all four. How many are left?"
+              },
+              "options": [
+                {
+                  "text": "Four",
+                  "spoken": "Four"
+                },
+                {
+                  "text": "None",
+                  "spoken": "None"
+                }
+              ],
+              "fits": [
+                1
+              ],
+              "smaller": {
+                "text": "If you use every one, is any still there?",
+                "spoken": "If you use every one, is any still there?"
+              },
+              "example": {
+                "text": "For example: two eggs, both used, and no eggs are left.",
+                "spoken": "For example: two eggs, both used, and no eggs are left."
+              }
+            }
+          ],
+          "reflect": {
+            "prompt": {
+              "text": "Where could you use this?",
+              "spoken": "Where could you use this?"
+            },
+            "options": [
+              {
+                "text": "At home",
+                "spoken": "At home"
+              },
+              {
+                "text": "At the shops",
+                "spoken": "At the shops"
+              },
+              {
+                "text": "Somewhere else",
+                "spoken": "Somewhere else"
+              }
+            ]
+          }
+        },
+        {
+          "id": "numbers-6-add-within-ten",
+          "title": "Adding to ten",
+          "skillId": "numbers-add-within-ten",
+          "status": "sample",
+          "needs": [
+            "numbers-2-count-to-ten",
+            "numbers-4-add-within-five"
+          ],
+          "listen": {
+            "text": "To add bigger numbers, start at the bigger one and count on. Six and three: start at six, then seven, eight, nine. That makes nine.",
+            "spoken": "To add bigger numbers, start at the bigger one and count on. Six and three: start at six, then seven, eight, nine. That makes nine."
+          },
+          "tries": [
+            {
+              "prompt": {
+                "text": "Five and three more make how many?",
+                "spoken": "Five and three more make how many?"
+              },
+              "options": [
+                {
+                  "text": "Eight",
+                  "spoken": "Eight"
+                },
+                {
+                  "text": "Seven",
+                  "spoken": "Seven"
+                }
+              ],
+              "fits": [
+                0
+              ],
+              "smaller": {
+                "text": "Start at five and count on three: six, seven, and then?",
+                "spoken": "Start at five and count on three: six, seven, and then?"
+              },
+              "example": {
+                "text": "For example: five and two more make seven: six, seven.",
+                "spoken": "For example: five and two more make seven: six, seven."
+              }
+            },
+            {
+              "prompt": {
+                "text": "You have six eggs and buy four more. How many eggs?",
+                "spoken": "You have six eggs and buy four more. How many eggs?"
+              },
+              "options": [
+                {
+                  "text": "Nine",
+                  "spoken": "Nine"
+                },
+                {
+                  "text": "Ten",
+                  "spoken": "Ten"
+                }
+              ],
+              "fits": [
+                1
+              ],
+              "smaller": {
+                "text": "Start at six and count on four.",
+                "spoken": "Start at six and count on four."
+              },
+              "example": {
+                "text": "For example: six and two more make eight.",
+                "spoken": "For example: six and two more make eight."
+              }
+            },
+            {
+              "prompt": {
+                "text": "Which two numbers make ten?",
+                "spoken": "Which two numbers make ten?"
+              },
+              "options": [
+                {
+                  "text": "Five and five",
+                  "spoken": "Five and five"
+                },
+                {
+                  "text": "Five and four",
+                  "spoken": "Five and four"
+                }
+              ],
+              "fits": [
+                0
+              ],
+              "smaller": {
+                "text": "Ten is two hands of five fingers.",
+                "spoken": "Ten is two hands of five fingers."
+              },
+              "example": {
+                "text": "For example: four and four make eight. Two hands of five make ten.",
+                "spoken": "For example: four and four make eight. Two hands of five make ten."
+              }
+            }
+          ],
+          "reflect": {
+            "prompt": {
+              "text": "Where could you use this?",
+              "spoken": "Where could you use this?"
+            },
+            "options": [
+              {
+                "text": "At home",
+                "spoken": "At home"
+              },
+              {
+                "text": "At the shops",
+                "spoken": "At the shops"
+              },
+              {
+                "text": "Somewhere else",
+                "spoken": "Somewhere else"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "numbers-money",
+      "name": "Money",
+      "lessons": [
+        {
+          "id": "numbers-7-counting-coins",
+          "title": "Counting coins",
+          "skillId": "numbers-counting-coins",
+          "status": "sample",
+          "needs": [
+            "numbers-2-count-to-ten"
+          ],
+          "listen": {
+            "text": "Coins can be worth different amounts. To find how much you have, count what each coin is worth, not just how many coins there are. Two one pound coins make two pounds.",
+            "spoken": "Coins can be worth different amounts. To find how much you have, count what each coin is worth, not just how many coins there are. Two one pound coins make two pounds."
+          },
+          "tries": [
+            {
+              "prompt": {
+                "text": "You have three one pound coins. How much money is that?",
+                "spoken": "You have three one pound coins. How much money is that?"
+              },
+              "options": [
+                {
+                  "text": "One pound",
+                  "spoken": "One pound"
+                },
+                {
+                  "text": "Three pounds",
+                  "spoken": "Three pounds"
+                }
+              ],
+              "fits": [
+                1
+              ],
+              "smaller": {
+                "text": "Each coin is one pound. Count the coins: one, two, three.",
+                "spoken": "Each coin is one pound. Count the coins: one, two, three."
+              },
+              "example": {
+                "text": "For example: two one pound coins make two pounds.",
+                "spoken": "For example: two one pound coins make two pounds."
+              }
+            },
+            {
+              "prompt": {
+                "text": "You have a two pound coin and a one pound coin. How much is that?",
+                "spoken": "You have a two pound coin and a one pound coin. How much is that?"
+              },
+              "options": [
+                {
+                  "text": "Three pounds",
+                  "spoken": "Three pounds"
+                },
+                {
+                  "text": "Two pounds",
+                  "spoken": "Two pounds"
+                }
+              ],
+              "fits": [
+                0
+              ],
+              "smaller": {
+                "text": "Start at two pounds and add one more pound.",
+                "spoken": "Start at two pounds and add one more pound."
+              },
+              "example": {
+                "text": "For example: a two pound coin and another two pound coin make four pounds.",
+                "spoken": "For example: a two pound coin and another two pound coin make four pounds."
+              }
+            },
+            {
+              "prompt": {
+                "text": "Which is worth more, a two pound coin or a one pound coin?",
+                "spoken": "Which is worth more, a two pound coin or a one pound coin?"
+              },
+              "options": [
+                {
+                  "text": "The one pound coin",
+                  "spoken": "The one pound coin"
+                },
+                {
+                  "text": "The two pound coin",
+                  "spoken": "The two pound coin"
+                }
+              ],
+              "fits": [
+                1
+              ],
+              "smaller": {
+                "text": "Think about what each coin is worth, not how many there are.",
+                "spoken": "Think about what each coin is worth, not how many there are."
+              },
+              "example": {
+                "text": "For example: a five pound note is worth more than a one pound coin.",
+                "spoken": "For example: a five pound note is worth more than a one pound coin."
+              }
+            }
+          ],
+          "reflect": {
+            "prompt": {
+              "text": "Where could you use this?",
+              "spoken": "Where could you use this?"
+            },
+            "options": [
+              {
+                "text": "At home",
+                "spoken": "At home"
+              },
+              {
+                "text": "At the shops",
+                "spoken": "At the shops"
+              },
+              {
+                "text": "Somewhere else",
+                "spoken": "Somewhere else"
+              }
+            ]
+          }
+        },
+        {
+          "id": "numbers-8-paying-and-change",
+          "title": "Paying and change",
+          "skillId": "numbers-paying-and-change",
+          "status": "sample",
+          "needs": [
+            "numbers-5-take-away-within-five",
+            "numbers-7-counting-coins"
+          ],
+          "listen": {
+            "text": "When you pay more than the price, you get change back. To find the change, take the price away from what you paid. Pay five pounds for something that costs three pounds, and you get two pounds back.",
+            "spoken": "When you pay more than the price, you get change back. To find the change, take the price away from what you paid. Pay five pounds for something that costs three pounds, and you get two pounds back."
+          },
+          "tries": [
+            {
+              "prompt": {
+                "text": "A drink costs two pounds. You pay with three pounds. How much change?",
+                "spoken": "A drink costs two pounds. You pay with three pounds. How much change?"
+              },
+              "options": [
+                {
+                  "text": "One pound",
+                  "spoken": "One pound"
+                },
+                {
+                  "text": "Two pounds",
+                  "spoken": "Two pounds"
+                }
+              ],
+              "fits": [
+                0
+              ],
+              "smaller": {
+                "text": "Take two away from three.",
+                "spoken": "Take two away from three."
+              },
+              "example": {
+                "text": "For example: a pen costs one pound, you pay two pounds, and you get one pound back.",
+                "spoken": "For example: a pen costs one pound, you pay two pounds, and you get one pound back."
+              }
+            },
+            {
+              "prompt": {
+                "text": "A sandwich costs four pounds. You pay with five pounds. How much change?",
+                "spoken": "A sandwich costs four pounds. You pay with five pounds. How much change?"
+              },
+              "options": [
+                {
+                  "text": "Nine pounds",
+                  "spoken": "Nine pounds"
+                },
+                {
+                  "text": "One pound",
+                  "spoken": "One pound"
+                }
+              ],
+              "fits": [
+                1
+              ],
+              "smaller": {
+                "text": "Change is what is left: count back four from five.",
+                "spoken": "Change is what is left: count back four from five."
+              },
+              "example": {
+                "text": "For example: something costs three pounds, you pay four pounds, and you get one pound back.",
+                "spoken": "For example: something costs three pounds, you pay four pounds, and you get one pound back."
+              }
+            },
+            {
+              "prompt": {
+                "text": "Something costs three pounds and you pay exactly three pounds. How much change?",
+                "spoken": "Something costs three pounds and you pay exactly three pounds. How much change?"
+              },
+              "options": [
+                {
+                  "text": "None",
+                  "spoken": "None"
+                },
+                {
+                  "text": "Three pounds",
+                  "spoken": "Three pounds"
+                }
+              ],
+              "fits": [
+                0
+              ],
+              "smaller": {
+                "text": "If you pay the price exactly, is anything left over?",
+                "spoken": "If you pay the price exactly, is anything left over?"
+              },
+              "example": {
+                "text": "For example: a bus fare is two pounds, you pay two pounds, and there is no change.",
+                "spoken": "For example: a bus fare is two pounds, you pay two pounds, and there is no change."
+              }
+            }
+          ],
+          "reflect": {
+            "prompt": {
+              "text": "Where could you use this?",
+              "spoken": "Where could you use this?"
+            },
+            "options": [
+              {
+                "text": "At home",
+                "spoken": "At home"
+              },
+              {
+                "text": "At the shops",
+                "spoken": "At the shops"
+              },
+              {
+                "text": "Somewhere else",
+                "spoken": "Somewhere else"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

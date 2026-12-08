@@ -1,5 +1,7 @@
 import type { Bank } from "@/lib/engine/baseline";
 import type { Check, Item, Subject, Task, Topic } from "@/lib/engine/types";
+import numbersCurriculumJson from "./curriculum/numbers.json";
+import readingCurriculumJson from "./curriculum/reading.json";
 import routinesCurriculumJson from "./curriculum/routines.json";
 import communicationJson from "./items/communication.json";
 import digitalJson from "./items/digital.json";
@@ -34,8 +36,9 @@ export const baselineBank: Bank = { domains: baselineDomains.map((d) => d.id), i
 /**
  * Written curricula, one per subject that has lessons so far. SAMPLE ONLY: written to
  * show how lessons work, not reviewed by an educator. Which subject comes first was
- * not confirmed (open question Q13).
+ * not confirmed (open question Q13). Basic maths (numbers) and Basic English (reading) are
+ * concept graphs: each lesson is a concept, and its `needs` are its prerequisites.
  */
-export const curricula = [routinesCurriculumJson] as Subject[];
+export const curricula = [routinesCurriculumJson, numbersCurriculumJson, readingCurriculumJson] as Subject[];
 
 export const curriculumFor = (subjectId: string): Subject | undefined => curricula.find((c) => c.id === subjectId);

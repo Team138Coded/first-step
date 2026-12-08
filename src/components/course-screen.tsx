@@ -8,6 +8,7 @@ import { baselineProfile, baselineView } from "@/lib/engine/baseline";
 import { courseView, lessonsOf, type CourseView, type Note, type Outcome } from "@/lib/engine/course";
 import type { CourseLesson, Subject, TryItem } from "@/lib/engine/types";
 import { useBaseline } from "@/lib/store/baseline";
+import { hasWalk } from "@/lib/engine/walk";
 import { useCourses } from "@/lib/store/courses";
 import { optionPhrases } from "@/lib/voice/commands";
 import { CARRY_ON, NOT_SURE, orList } from "@/lib/voice/phrases";
@@ -17,6 +18,7 @@ import { Announcer } from "./announcer";
 import { Button } from "./button";
 import { Eyebrow, FocusHeading, SceneCard } from "./scene-card";
 import { VoiceButton } from "./voice-button";
+import { WelcomeWalk } from "./welcome-walk";
 
 /** Kind words about the last answer, never "right" or "wrong". */
 const NOTES: Record<Note, string> = {
@@ -82,12 +84,25 @@ function lineFor(subject: Subject, view: CourseView): string {
 }
 
 /**
+ * A subject with a Welcome Walk takes it before its first lesson (Basic maths, Basic English);
+ * the walk's result places the course. Every other subject goes straight to its lessons.
+ */
+export function CourseScreen({ subjectId }: { subjectId: string }) {
+  const subject = curriculumFor(subjectId);
+  const [courses, , act] = useCourses();
+  const course = courses?.courses[subjectId];
+  const walking = subject && course && hasWalk(subjectId) && !course.known && !course.run && !course.last && course.done.length === 0;
+  if (walking) return <WelcomeWalk subject={subject} onPlaced={(known) => act(subjectId, { type: "placed", known })} />;
+  return <Lessons subjectId={subjectId} />;
+}
+
+/**
  * Learning one subject, one thing at a time: a lesson's first screen, Listen, Try,
  * Reflect, then a stop point with "next time". What comes next is the engine's choice
  * (lib/engine/course.ts). Answers are never marked right or wrong, and nothing is
  * counted on screen. The lessons are SAMPLES, and say so.
  */
-export function CourseScreen({ subjectId }: { subjectId: string }) {
+function Lessons({ subjectId }: { subjectId: string }) {
   const router = useRouter();
   const subject = curriculumFor(subjectId);
   const [baseline] = useBaseline();

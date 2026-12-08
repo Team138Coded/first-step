@@ -1,0 +1,720 @@
+{
+  "id": "reading",
+  "name": "Basic English",
+  "status": "sample",
+  "units": [
+    {
+      "id": "reading-sounds",
+      "name": "Sounds and words",
+      "lessons": [
+        {
+          "id": "reading-1-first-sounds",
+          "title": "First sounds",
+          "skillId": "reading-first-sounds",
+          "status": "sample",
+          "needs": [],
+          "listen": {
+            "text": "Every word starts with a sound. Say the word slowly and listen to the very start. Sun starts with sss. Moon starts with mmm.",
+            "spoken": "Every word starts with a sound. Say the word slowly and listen to the very start. Sun starts with sss. Moon starts with mmm."
+          },
+          "tries": [
+            {
+              "prompt": {
+                "text": "Which word starts with the sound mmm?",
+                "spoken": "Which word starts with the sound mmm?"
+              },
+              "options": [
+                {
+                  "text": "Sun",
+                  "spoken": "Sun"
+                },
+                {
+                  "text": "Moon",
+                  "spoken": "Moon"
+                }
+              ],
+              "fits": [
+                1
+              ],
+              "smaller": {
+                "text": "Say each word slowly. Which one starts with your lips pressed together, mmm?",
+                "spoken": "Say each word slowly. Which one starts with your lips pressed together, mmm?"
+              },
+              "example": {
+                "text": "For example: milk starts with mmm, mmm-ilk.",
+                "spoken": "For example: milk starts with mmm, mmm-ilk."
+              }
+            },
+            {
+              "prompt": {
+                "text": "Which word starts with the sound sss?",
+                "spoken": "Which word starts with the sound sss?"
+              },
+              "options": [
+                {
+                  "text": "Sock",
+                  "spoken": "Sock"
+                },
+                {
+                  "text": "Bed",
+                  "spoken": "Bed"
+                }
+              ],
+              "fits": [
+                0
+              ],
+              "smaller": {
+                "text": "Say sock slowly: sss-ock. Now say bed.",
+                "spoken": "Say sock slowly: sss-ock. Now say bed."
+              },
+              "example": {
+                "text": "For example: sun starts with sss, sss-un.",
+                "spoken": "For example: sun starts with sss, sss-un."
+              }
+            },
+            {
+              "prompt": {
+                "text": "Which word starts with the sound b?",
+                "spoken": "Which word starts with the sound b?"
+              },
+              "options": [
+                {
+                  "text": "Cat",
+                  "spoken": "Cat"
+                },
+                {
+                  "text": "Ball",
+                  "spoken": "Ball"
+                }
+              ],
+              "fits": [
+                1
+              ],
+              "smaller": {
+                "text": "Say each word and listen only to the first sound.",
+                "spoken": "Say each word and listen only to the first sound."
+              },
+              "example": {
+                "text": "For example: bus starts with b, b-us.",
+                "spoken": "For example: bus starts with b, b-us."
+              }
+            }
+          ],
+          "reflect": {
+            "prompt": {
+              "text": "Where could you use this?",
+              "spoken": "Where could you use this?"
+            },
+            "options": [
+              {
+                "text": "Reading signs",
+                "spoken": "Reading signs"
+              },
+              {
+                "text": "Writing a message",
+                "spoken": "Writing a message"
+              },
+              {
+                "text": "Somewhere else",
+                "spoken": "Somewhere else"
+              }
+            ]
+          }
+        },
+        {
+          "id": "reading-2-rhyming-words",
+          "title": "Rhyming words",
+          "skillId": "reading-rhyming-words",
+          "status": "sample",
+          "needs": [
+            "reading-1-first-sounds"
+          ],
+          "listen": {
+            "text": "Words rhyme when they end with the same sound. Cat and hat rhyme: both end in at.",
+            "spoken": "Words rhyme when they end with the same sound. Cat and hat rhyme: both end in at."
+          },
+          "tries": [
+            {
+              "prompt": {
+                "text": "Which word rhymes with cat?",
+                "spoken": "Which word rhymes with cat?"
+              },
+              "options": [
+                {
+                  "text": "Hat",
+                  "spoken": "Hat"
+                },
+                {
+                  "text": "Cup",
+                  "spoken": "Cup"
+                }
+              ],
+              "fits": [
+                0
+              ],
+              "smaller": {
+                "text": "Say cat, then each word. Which one ends with at?",
+                "spoken": "Say cat, then each word. Which one ends with at?"
+              },
+              "example": {
+                "text": "For example: bat rhymes with cat. Both end in at.",
+                "spoken": "For example: bat rhymes with cat. Both end in at."
+              }
+            },
+            {
+              "prompt": {
+                "text": "Which word rhymes with bed?",
+                "spoken": "Which word rhymes with bed?"
+              },
+              "options": [
+                {
+                  "text": "Bag",
+                  "spoken": "Bag"
+                },
+                {
+                  "text": "Red",
+                  "spoken": "Red"
+                }
+              ],
+              "fits": [
+                1
+              ],
+              "smaller": {
+                "text": "Bed ends in ed. Which word ends the same way?",
+                "spoken": "Bed ends in ed. Which word ends the same way?"
+              },
+              "example": {
+                "text": "For example: fed rhymes with bed.",
+                "spoken": "For example: fed rhymes with bed."
+              }
+            },
+            {
+              "prompt": {
+                "text": "Which word rhymes with sun?",
+                "spoken": "Which word rhymes with sun?"
+              },
+              "options": [
+                {
+                  "text": "Run",
+                  "spoken": "Run"
+                },
+                {
+                  "text": "Sit",
+                  "spoken": "Sit"
+                }
+              ],
+              "fits": [
+                0
+              ],
+              "smaller": {
+                "text": "Sun ends in un. Listen for un at the end.",
+                "spoken": "Sun ends in un. Listen for un at the end."
+              },
+              "example": {
+                "text": "For example: fun rhymes with sun.",
+                "spoken": "For example: fun rhymes with sun."
+              }
+            }
+          ],
+          "reflect": {
+            "prompt": {
+              "text": "Where could you use this?",
+              "spoken": "Where could you use this?"
+            },
+            "options": [
+              {
+                "text": "Reading signs",
+                "spoken": "Reading signs"
+              },
+              {
+                "text": "Writing a message",
+                "spoken": "Writing a message"
+              },
+              {
+                "text": "Somewhere else",
+                "spoken": "Somewhere else"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "reading-words",
+      "name": "Reading short words",
+      "lessons": [
+        {
+          "id": "reading-3-short-words",
+          "title": "Short words",
+          "skillId": "reading-short-words",
+          "status": "sample",
+          "needs": [
+            "reading-1-first-sounds"
+          ],
+          "listen": {
+            "text": "Short words are sounds put together. C, a, t, said quickly, makes cat. Put the sounds together from the first to the last.",
+            "spoken": "Short words are sounds put together. C, a, t, said quickly, makes cat. Put the sounds together from the first to the last."
+          },
+          "tries": [
+            {
+              "prompt": {
+                "text": "Put these sounds together: d, o, g. What word is it?",
+                "spoken": "Put these sounds together: d, o, g. What word is it?"
+              },
+              "options": [
+                {
+                  "text": "Dig",
+                  "spoken": "Dig"
+                },
+                {
+                  "text": "Dog",
+                  "spoken": "Dog"
+                }
+              ],
+              "fits": [
+                1
+              ],
+              "smaller": {
+                "text": "Say them faster and faster: d, o, g, dog.",
+                "spoken": "Say them faster and faster: d, o, g, dog."
+              },
+              "example": {
+                "text": "For example: c, a, t, said quickly, is cat.",
+                "spoken": "For example: c, a, t, said quickly, is cat."
+              }
+            },
+            {
+              "prompt": {
+                "text": "Put these sounds together: s, i, t. What word is it?",
+                "spoken": "Put these sounds together: s, i, t. What word is it?"
+              },
+              "options": [
+                {
+                  "text": "Sit",
+                  "spoken": "Sit"
+                },
+                {
+                  "text": "Sat",
+                  "spoken": "Sat"
+                }
+              ],
+              "fits": [
+                0
+              ],
+              "smaller": {
+                "text": "The middle sound is i, as in in. Say s, i, t quickly.",
+                "spoken": "The middle sound is i, as in in. Say s, i, t quickly."
+              },
+              "example": {
+                "text": "For example: p, i, n is pin.",
+                "spoken": "For example: p, i, n is pin."
+              }
+            },
+            {
+              "prompt": {
+                "text": "Put these sounds together: c, u, p. What word is it?",
+                "spoken": "Put these sounds together: c, u, p. What word is it?"
+              },
+              "options": [
+                {
+                  "text": "Cap",
+                  "spoken": "Cap"
+                },
+                {
+                  "text": "Cup",
+                  "spoken": "Cup"
+                }
+              ],
+              "fits": [
+                1
+              ],
+              "smaller": {
+                "text": "Listen to the middle sound: u, as in up.",
+                "spoken": "Listen to the middle sound: u, as in up."
+              },
+              "example": {
+                "text": "For example: b, u, s is bus.",
+                "spoken": "For example: b, u, s is bus."
+              }
+            }
+          ],
+          "reflect": {
+            "prompt": {
+              "text": "Where could you use this?",
+              "spoken": "Where could you use this?"
+            },
+            "options": [
+              {
+                "text": "Reading signs",
+                "spoken": "Reading signs"
+              },
+              {
+                "text": "Writing a message",
+                "spoken": "Writing a message"
+              },
+              {
+                "text": "Somewhere else",
+                "spoken": "Somewhere else"
+              }
+            ]
+          }
+        },
+        {
+          "id": "reading-4-capital-letters",
+          "title": "Capital letters",
+          "skillId": "reading-capital-letters",
+          "status": "sample",
+          "needs": [
+            "reading-3-short-words"
+          ],
+          "listen": {
+            "text": "A capital letter is the big form of a letter. Sentences start with a capital letter, and so do the names of people and places, like Ali and London.",
+            "spoken": "A capital letter is the big form of a letter. Sentences start with a capital letter, and so do the names of people and places, like Ali and London."
+          },
+          "tries": [
+            {
+              "prompt": {
+                "text": "Which word should start with a capital letter?",
+                "spoken": "Which word should start with a capital letter?"
+              },
+              "options": [
+                {
+                  "text": "London",
+                  "spoken": "London"
+                },
+                {
+                  "text": "bread",
+                  "spoken": "bread"
+                }
+              ],
+              "fits": [
+                0
+              ],
+              "smaller": {
+                "text": "Is it the name of a place or a person, or an ordinary thing?",
+                "spoken": "Is it the name of a place or a person, or an ordinary thing?"
+              },
+              "example": {
+                "text": "For example: Sam is a name, so it starts with a capital S.",
+                "spoken": "For example: Sam is a name, so it starts with a capital S."
+              }
+            },
+            {
+              "prompt": {
+                "text": "Where does a capital letter go in a sentence?",
+                "spoken": "Where does a capital letter go in a sentence?"
+              },
+              "options": [
+                {
+                  "text": "At the end",
+                  "spoken": "At the end"
+                },
+                {
+                  "text": "At the start",
+                  "spoken": "At the start"
+                }
+              ],
+              "fits": [
+                1
+              ],
+              "smaller": {
+                "text": "Think of the first word you write in a sentence.",
+                "spoken": "Think of the first word you write in a sentence."
+              },
+              "example": {
+                "text": "For example: The cat sat. The first word starts with a capital T.",
+                "spoken": "For example: The cat sat. The first word starts with a capital T."
+              }
+            },
+            {
+              "prompt": {
+                "text": "Which word should start with a capital letter?",
+                "spoken": "Which word should start with a capital letter?"
+              },
+              "options": [
+                {
+                  "text": "Monday",
+                  "spoken": "Monday"
+                },
+                {
+                  "text": "chair",
+                  "spoken": "chair"
+                }
+              ],
+              "fits": [
+                0
+              ],
+              "smaller": {
+                "text": "Days of the week are names. Is a chair a name?",
+                "spoken": "Days of the week are names. Is a chair a name?"
+              },
+              "example": {
+                "text": "For example: Friday is the name of a day, so it starts with a capital F.",
+                "spoken": "For example: Friday is the name of a day, so it starts with a capital F."
+              }
+            }
+          ],
+          "reflect": {
+            "prompt": {
+              "text": "Where could you use this?",
+              "spoken": "Where could you use this?"
+            },
+            "options": [
+              {
+                "text": "Reading signs",
+                "spoken": "Reading signs"
+              },
+              {
+                "text": "Writing a message",
+                "spoken": "Writing a message"
+              },
+              {
+                "text": "Somewhere else",
+                "spoken": "Somewhere else"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "reading-sentences",
+      "name": "Sentences",
+      "lessons": [
+        {
+          "id": "reading-5-full-stops-and-questions",
+          "title": "Full stops and question marks",
+          "skillId": "reading-full-stops-and-questions",
+          "status": "sample",
+          "needs": [
+            "reading-4-capital-letters"
+          ],
+          "listen": {
+            "text": "A sentence that tells you something ends with a full stop. A sentence that asks something ends with a question mark.",
+            "spoken": "A sentence that tells you something ends with a full stop. A sentence that asks something ends with a question mark."
+          },
+          "tries": [
+            {
+              "prompt": {
+                "text": "Which one asks something?",
+                "spoken": "Which one asks something?"
+              },
+              "options": [
+                {
+                  "text": "My bag is here",
+                  "spoken": "My bag is here"
+                },
+                {
+                  "text": "Where is my bag",
+                  "spoken": "Where is my bag"
+                }
+              ],
+              "fits": [
+                1
+              ],
+              "smaller": {
+                "text": "Which one wants an answer?",
+                "spoken": "Which one wants an answer?"
+              },
+              "example": {
+                "text": "For example: What time is it? asks something, so it ends with a question mark.",
+                "spoken": "For example: What time is it? asks something, so it ends with a question mark."
+              }
+            },
+            {
+              "prompt": {
+                "text": "A sentence tells you something. What goes at the end?",
+                "spoken": "A sentence tells you something. What goes at the end?"
+              },
+              "options": [
+                {
+                  "text": "A full stop",
+                  "spoken": "A full stop"
+                },
+                {
+                  "text": "A question mark",
+                  "spoken": "A question mark"
+                }
+              ],
+              "fits": [
+                0
+              ],
+              "smaller": {
+                "text": "Is it asking, or telling?",
+                "spoken": "Is it asking, or telling?"
+              },
+              "example": {
+                "text": "For example: I like tea. It tells you something, so it ends with a full stop.",
+                "spoken": "For example: I like tea. It tells you something, so it ends with a full stop."
+              }
+            },
+            {
+              "prompt": {
+                "text": "Which one ends with a question mark?",
+                "spoken": "Which one ends with a question mark?"
+              },
+              "options": [
+                {
+                  "text": "I can help you",
+                  "spoken": "I can help you"
+                },
+                {
+                  "text": "Can you help me",
+                  "spoken": "Can you help me"
+                }
+              ],
+              "fits": [
+                1
+              ],
+              "smaller": {
+                "text": "Which one is asking?",
+                "spoken": "Which one is asking?"
+              },
+              "example": {
+                "text": "For example: Are you ready? is asking.",
+                "spoken": "For example: Are you ready? is asking."
+              }
+            }
+          ],
+          "reflect": {
+            "prompt": {
+              "text": "Where could you use this?",
+              "spoken": "Where could you use this?"
+            },
+            "options": [
+              {
+                "text": "Reading signs",
+                "spoken": "Reading signs"
+              },
+              {
+                "text": "Writing a message",
+                "spoken": "Writing a message"
+              },
+              {
+                "text": "Somewhere else",
+                "spoken": "Somewhere else"
+              }
+            ]
+          }
+        },
+        {
+          "id": "reading-6-word-order",
+          "title": "Word order",
+          "skillId": "reading-word-order",
+          "status": "sample",
+          "needs": [
+            "reading-3-short-words",
+            "reading-4-capital-letters"
+          ],
+          "listen": {
+            "text": "Words in a sentence go in an order that makes sense. Usually who does it comes first, then what they do: Sam eats, not eats Sam.",
+            "spoken": "Words in a sentence go in an order that makes sense. Usually who does it comes first, then what they do: Sam eats, not eats Sam."
+          },
+          "tries": [
+            {
+              "prompt": {
+                "text": "Which one makes sense?",
+                "spoken": "Which one makes sense?"
+              },
+              "options": [
+                {
+                  "text": "The dog runs",
+                  "spoken": "The dog runs"
+                },
+                {
+                  "text": "Runs the dog",
+                  "spoken": "Runs the dog"
+                }
+              ],
+              "fits": [
+                0
+              ],
+              "smaller": {
+                "text": "Who is doing it? Put them first.",
+                "spoken": "Who is doing it? Put them first."
+              },
+              "example": {
+                "text": "For example: Ali reads makes sense. Who, then what they do.",
+                "spoken": "For example: Ali reads makes sense. Who, then what they do."
+              }
+            },
+            {
+              "prompt": {
+                "text": "Which one makes sense?",
+                "spoken": "Which one makes sense?"
+              },
+              "options": [
+                {
+                  "text": "Water drink I",
+                  "spoken": "Water drink I"
+                },
+                {
+                  "text": "I drink water",
+                  "spoken": "I drink water"
+                }
+              ],
+              "fits": [
+                1
+              ],
+              "smaller": {
+                "text": "Start with who: I. Then what I do.",
+                "spoken": "Start with who: I. Then what I do."
+              },
+              "example": {
+                "text": "For example: I eat toast. Who, then what, then the thing.",
+                "spoken": "For example: I eat toast. Who, then what, then the thing."
+              }
+            },
+            {
+              "prompt": {
+                "text": "Which one makes sense?",
+                "spoken": "Which one makes sense?"
+              },
+              "options": [
+                {
+                  "text": "We go home",
+                  "spoken": "We go home"
+                },
+                {
+                  "text": "Home we go to",
+                  "spoken": "Home we go to"
+                }
+              ],
+              "fits": [
+                0
+              ],
+              "smaller": {
+                "text": "Who is going? Start with them, then what they do.",
+                "spoken": "Who is going? Start with them, then what they do."
+              },
+              "example": {
+                "text": "For example: They walk to school.",
+                "spoken": "For example: They walk to school."
+              }
+            }
+          ],
+          "reflect": {
+            "prompt": {
+              "text": "Where could you use this?",
+              "spoken": "Where could you use this?"
+            },
+            "options": [
+              {
+                "text": "Reading signs",
+                "spoken": "Reading signs"
+              },
+              {
+                "text": "Writing a message",
+                "spoken": "Writing a message"
+              },
+              {
+                "text": "Somewhere else",
+                "spoken": "Somewhere else"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
