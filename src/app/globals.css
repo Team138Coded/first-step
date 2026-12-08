@@ -1,57 +1,92 @@
 @import "tailwindcss";
 
 /*
- * The paper procession: kraft board, pulp-white paper, charcoal shadow ink, and one
- * deep indigo fold for the crank and the figure in motion. Each colour is
- * light-dark(workshop by day, workshop at night). The theme follows the system;
- * data-theme="light" or "dark" on <html> pins it, so components never need dark: classes.
+ * DESIGN.md section 3: the soft lavender story world. Every colour is a token here and
+ * nowhere else. Each is light-dark(day, dusk); data-theme on <html> pins one, and
+ * data-contrast="more" swaps in the high-contrast set (black, white, one accent).
+ * Pastels are surfaces only: never text, never a border that carries meaning.
  */
 :root {
   color-scheme: light dark;
 }
 
-/*
- * Tailwind compiles light-dark() into a fallback that resolves where the token is
- * declared, so the tokens are declared again on scheme-light / scheme-dark regions
- * (the /design specimen) to resolve there instead of inheriting from :root.
- */
 :root,
 .scheme-light,
 .scheme-dark {
-  --board: light-dark(#cfac7c, #2b2118); /* kraft board: the ground; at night, dark kraft */
-  --sheet: light-dark(#f5efe3, #2c261f); /* paper pieces: panels, strips, secondary controls */
-  --paper: light-dark(#fcf9f2, #ece3d1); /* pulp white: the current step's strip, always pale */
-  --on-paper: #1b1713; /* text on pulp white stays dark in both modes */
-  --ink: light-dark(#1b1713, #f2e9da);
-  --ink-soft: light-dark(#3d332a, #cdbfa8);
-  --fold: light-dark(#2b3a8c, #a3adf0); /* deep indigo: the crank, links, focus. Never red. */
-  --fold-deep: light-dark(#1d2766, #c4cbf6);
-  --on-fold: light-dark(#f5efe3, #1d1914);
-  --lamp: light-dark(rgb(255 248 230 / 0.35), rgb(255 196 120 / 0.2)); /* the pool of light behind the stage */
-  --shadow-ink: light-dark(rgb(43 39 36 / 0.45), rgb(0 0 0 / 0.6));
+  /* surfaces */
+  --bg: light-dark(#fbf8f3, #1b1530);
+  --card: light-dark(#ffffff, #2a2145);
+  --lavender: light-dark(#c9b6f2, #3b3163);
+  --peach: light-dark(#f8d9be, #4a3634);
+  --mint: light-dark(#cdebc8, #2b4336);
+  --blush: light-dark(#f6c9d6, #4a2c3c);
+  --sky: light-dark(#cfe3f5, #283a52);
+  /* text and UI */
+  --ink: light-dark(#2a2140, #f4effa);
+  --ink-muted: light-dark(#4a4060, #cfc6e0);
+  --accent: light-dark(#5b3fa8, #c9b6f2);
+  --on-accent: light-dark(#ffffff, #1b1530);
+  --focus-inner: light-dark(#ffffff, #1b1530);
+  --focus-outer: light-dark(#2a2140, #f4effa);
+  /* the dusk scene (decorative art only) */
+  --sky-top: light-dark(#b9a3ec, #120d24);
+  --sky-low: light-dark(#f8d9be, #3b2a55);
+  --hill: light-dark(#a58fdc, #2a2048);
+  --bark: light-dark(#6b5a8e, #514473);
+  --lantern-lit: light-dark(#ffc56b, #ffc56b);
+  --lantern-rest: light-dark(#f3ecfb, #4b4170);
+  --wing: light-dark(#b49de6, #8f78cc);
+  --beak: light-dark(#f2b38a, #e9a477);
 
-  /* Notched paper corners: a tab-and-slot cut, eight points, never more. */
-  --notch: 10px;
-  --notched: polygon(
-    var(--notch) 0,
-    calc(100% - var(--notch)) 0,
-    100% var(--notch),
-    100% calc(100% - var(--notch)),
-    calc(100% - var(--notch)) 100%,
-    var(--notch) 100%,
-    0 calc(100% - var(--notch)),
-    0 var(--notch)
-  );
+  /* shape, space, motion */
+  --radius-card: 24px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+  --space: 4px;
+  --tap: 56px;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur: 250ms;
+  --dur-slow: 400ms;
 
+  /* Older screens use these names until they are rebuilt; they point at the tokens above. */
+  --board: var(--bg);
+  --sheet: var(--card);
+  --paper: var(--card);
+  --on-paper: var(--ink);
+  --ink-soft: var(--ink-muted);
+  --fold: var(--accent);
+  --fold-deep: var(--accent);
+  --on-fold: var(--on-accent);
+  --shadow-ink: light-dark(rgb(42 33 64 / 0.12), rgb(0 0 0 / 0.4));
 }
 
-/* More contrast: secondary text becomes full ink, the fold its deepest shade.
-   Unlayered, like the tokens it overrides. */
+/* High contrast: black, white and one accent. Pastels go black; cards get a white border. */
 :root[data-contrast="more"],
 :root[data-contrast="more"] .scheme-light,
 :root[data-contrast="more"] .scheme-dark {
-  --ink-soft: var(--ink);
-  --fold: var(--fold-deep);
+  color-scheme: dark;
+  --bg: #000000;
+  --card: #000000;
+  --lavender: #000000;
+  --peach: #000000;
+  --mint: #000000;
+  --blush: #000000;
+  --sky: #000000;
+  --ink: #ffffff;
+  --ink-muted: #ffffff;
+  --accent: #ffe14d;
+  --on-accent: #000000;
+  --focus-inner: #000000;
+  --focus-outer: #ffe14d;
+  --sky-top: #000000;
+  --sky-low: #000000;
+  --hill: #000000;
+  --bark: #ffffff;
+  --lantern-lit: #ffe14d;
+  --lantern-rest: #000000;
+  --wing: #000000;
+  --beak: #000000;
 }
 
 :root[data-theme="light"] {
@@ -63,6 +98,16 @@
 }
 
 @theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-lavender: var(--lavender);
+  --color-peach: var(--peach);
+  --color-mint: var(--mint);
+  --color-blush: var(--blush);
+  --color-sky: var(--sky);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
   --color-board: var(--board);
   --color-sheet: var(--sheet);
   --color-paper: var(--paper);
@@ -75,12 +120,13 @@
 
 
   --font-sans: var(--font-atkinson), system-ui, sans-serif;
-  --font-stencil: var(--font-stencil-face), var(--font-atkinson), sans-serif;
+  --font-stencil: var(--font-atkinson), system-ui, sans-serif; /* the old stencil face is retired */
+  --radius-card: 24px;
+  --radius-pill: 999px;
 
   /* Type scale. All in rem so the text-size setting can scale the root. */
-  --text-step: clamp(2.25rem, 7vw, 3.75rem);
-  --text-step--line-height: 1.08;
-  --text-step--letter-spacing: -0.02em;
+  --text-step: clamp(1.75rem, 6vw, 2rem); /* 28-32px, bold */
+  --text-step--line-height: 1.25;
   --text-heading: 1.75rem;
   --text-heading--line-height: 1.2;
   --text-body: 1.25rem;
@@ -90,38 +136,34 @@
   /* Stencil caps for short labels and page names only, never for reading. */
   --text-label: 1rem;
   --text-label--line-height: 1.2;
-  --text-label--letter-spacing: 0.08em;
-  --text-display: clamp(2.5rem, 9vw, 5.5rem);
-  --text-display--line-height: 0.92;
-  --text-display--letter-spacing: 0.01em;
 
-  --container-page: 760px;
+  --text-display: clamp(2.5rem, 8vw, 3.5rem); /* story titles, 40-56px */
+  --text-display--line-height: 1.1;
+
+  --container-page: 560px; /* the calm centred task column */
   --container-prose: 60ch;
 }
 
 @layer base {
   body {
-    background-color: var(--board);
-    /* Kraft fibre: uneven SVG turbulence, inline so there is no image to load. */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9 0.35' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.52 0 0 0 0 0.39 0 0 0 0 0.24 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23f)'/%3E%3C/svg%3E");
-    background-size: 240px 240px;
+    background-color: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
     font-size: var(--text-body);
-    line-height: 1.55;
+    line-height: 1.6;
     overflow-wrap: break-word; /* only breaks a word that can't fit, e.g. at 200% text on a phone */
   }
 
   /* Browser surfaces carry the palette too. */
   :root {
-    accent-color: var(--fold);
-    caret-color: var(--fold);
-    scrollbar-color: var(--ink-soft) var(--board);
+    accent-color: var(--accent);
+    caret-color: var(--accent);
+    scrollbar-color: var(--ink-muted) var(--bg);
   }
 
   ::selection {
-    background: var(--fold);
-    color: var(--on-fold);
+    background: var(--accent);
+    color: var(--on-accent);
   }
 
   /* Settings: text size scales the root, so every rem follows. */
@@ -139,10 +181,11 @@
     transition-duration: 0.01ms !important;
   }
 
-  /* Accessibility floor: visible focus on every interactive element. */
+  /* Two-tone focus ring (DESIGN 3): an inner and an outer ring, visible on any background. */
   :focus-visible {
-    outline: 3px solid var(--fold);
+    outline: 3px solid var(--focus-outer);
     outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--focus-inner);
   }
 }
 
@@ -157,12 +200,18 @@
 }
 
 @layer utilities {
-  /* A cut paper piece: notched corners and a soft cast shadow (offset and blur, never hard). */
+  /* Older screens' "paper" pieces become soft cards until they are rebuilt. */
   .paper-cut {
-    clip-path: var(--notched);
+    border-radius: var(--radius-card);
   }
   .paper-lift {
-    filter: drop-shadow(0 6px 10px var(--shadow-ink));
+    box-shadow: 0 4px 16px var(--shadow-ink);
+  }
+  /* High contrast: every card and sheet gets a visible edge instead of a soft shadow. */
+  :root[data-contrast="more"] .paper-cut,
+  :root[data-contrast="more"] .sheet-edge {
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
   }
 }
 
@@ -197,4 +246,35 @@
 /* Focus mode: everything but the task is hidden. Settings stays reachable. */
 :root[data-focus-mode="true"] [data-chrome] {
   display: none;
+}
+
+/* Wren's idle (Lively movement only) and the lantern warming. Slow, small, never flashing. */
+@keyframes wren-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.1); }
+}
+@keyframes wren-tilt {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-4deg); }
+}
+@layer utilities {
+  .wren-blink {
+    animation: wren-blink 5s var(--ease) infinite;
+  }
+  .wren-tilt {
+    animation: wren-tilt 9s var(--ease) infinite;
+  }
+  .lantern {
+    transition: fill var(--dur-slow) var(--ease);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wren-blink,
+    .wren-tilt {
+      animation: none;
+    }
+  }
+  :root[data-motion="less"] .wren-blink,
+  :root[data-motion="less"] .wren-tilt {
+    animation: none;
+  }
 }

@@ -304,7 +304,7 @@ function stageKey(stage: Stage): string {
 function Frame({ spoken, children }: { spoken: { text: string; n: number }; children?: React.ReactNode }) {
   return (
     <div className="mx-auto flex w-full max-w-page flex-1 flex-col px-6 pt-2 sm:px-12">
-      <h1 className="pt-6 font-stencil text-display font-bold uppercase">Learn</h1>
+      <h1 className="pt-6 text-display font-bold">Learn</h1>
       {/* A no-break space on every other message makes a repeated line count as new. */}
       <p aria-live="polite" className="sr-only">
         {spoken.text}

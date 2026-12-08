@@ -32,13 +32,13 @@ export function DemoScreen() {
 
   return (
     <div className="mx-auto w-full max-w-page px-6 pt-2 pb-16 sm:px-12">
-      <h1 className="pt-6 font-stencil text-display font-bold uppercase">Demo</h1>
+      <h1 className="pt-6 text-display font-bold">Demo</h1>
       <p className="mt-3 max-w-prose">
         A week with First Step, sped up. Step through it at your own pace. Nothing here changes anyone&apos;s saved steps.
       </p>
 
 
-      <p className="mt-8 font-stencil text-label font-bold uppercase">{frame.day}: what Sam sees</p>
+      <p className="mt-8 text-label font-bold">{frame.day}: what Sam sees</p>
       <Stage
         figureKey={frame.step}
         variant={index}
@@ -93,7 +93,7 @@ export function DemoScreen() {
       </div>
 
       <section aria-labelledby="demo-path" className="mt-12">
-        <h2 id="demo-path" className="font-stencil text-heading font-bold uppercase">
+        <h2 id="demo-path" className="text-heading font-bold">
           {`Sam's path`}
         </h2>
         <ol className="mt-4 flex flex-wrap items-start gap-3">

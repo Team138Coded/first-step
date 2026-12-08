@@ -6,7 +6,7 @@ import { SettingsForm } from "./settings-form";
 export function SettingsScreen() {
   return (
     <div className="mx-auto w-full max-w-page px-6 pt-2 pb-16 sm:px-12">
-      <h1 className="pt-6 font-stencil text-display font-bold uppercase">Settings</h1>
+      <h1 className="pt-6 text-display font-bold">Settings</h1>
       <p className="mt-3 max-w-prose text-ink-soft">Everything here stays on this device.</p>
       <p className="mt-6">
         <Link

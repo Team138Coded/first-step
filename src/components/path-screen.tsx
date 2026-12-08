@@ -104,7 +104,7 @@ export function PathScreen() {
 function Frame({ children }: { children?: React.ReactNode }) {
   return (
     <div className="w-full px-6 pt-2 pb-16 sm:px-12">
-      <h1 className="pt-6 font-stencil text-display font-bold uppercase">Your path</h1>
+      <h1 className="pt-6 text-display font-bold">Your path</h1>
       <p className="mt-3 max-w-prose text-ink-soft">
         Filled pieces feel familiar. Outlined ones are growing. Dashed ones are next. The one with the indigo tab is up now.
       </p>

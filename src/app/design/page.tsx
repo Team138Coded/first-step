@@ -39,7 +39,7 @@ export default function DesignPage() {
   return (
     <>
       <div className="px-6 pt-6 pb-10 sm:px-12">
-        <h1 className="pt-6 font-stencil text-display font-bold uppercase">Design system</h1>
+        <h1 className="pt-6 text-display font-bold">Design system</h1>
         <p className="mt-3 max-w-prose text-ink-soft">
           Every part of First Step, by day and at night. Tab through to see the focus ring.
         </p>

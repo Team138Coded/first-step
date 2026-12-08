@@ -41,7 +41,7 @@ function SetPin({ onSet }: { onSet: () => void }) {
 
   return (
     <form onSubmit={save} className="grid grid-cols-1 gap-6">
-      <h1 className="pt-6 font-stencil text-display font-bold uppercase">Caregiver view</h1>
+      <h1 className="pt-6 text-display font-bold">Caregiver view</h1>
       <p className="max-w-prose">
         Choose a PIN for this view. It keeps the caregiver page separate from the everyday screens. It isn&apos;t
         strong security: anyone who can use this device could clear it.
@@ -71,7 +71,7 @@ function Unlock({ onOpen }: { onOpen: () => void }) {
 
   return (
     <form onSubmit={open} className="grid grid-cols-1 gap-6">
-      <h1 className="pt-6 font-stencil text-display font-bold uppercase">Caregiver view</h1>
+      <h1 className="pt-6 text-display font-bold">Caregiver view</h1>
       <PinField id="pin" label="PIN" />
       <Problem text={problem} />
       <div>
@@ -142,7 +142,7 @@ function Overview({ onLock }: { onLock: () => void }) {
       </Panel>
 
       <section aria-labelledby="caregiver-settings-heading" className="grid grid-cols-1 gap-6">
-        <h2 id="caregiver-settings-heading" className="font-stencil text-heading font-bold uppercase">
+        <h2 id="caregiver-settings-heading" className="text-heading font-bold">
           Settings
         </h2>
         <SettingsForm idPrefix="caregiver" />
@@ -160,7 +160,7 @@ function Panel({ id, title, children }: { id: string; title: string; children: R
   return (
     <section aria-labelledby={id} className="paper-lift">
       <div className="paper-cut bg-sheet px-6 py-8 [--notch:16px] sm:px-8">
-      <h2 id={id} className="font-stencil text-heading font-bold uppercase">
+      <h2 id={id} className="text-heading font-bold">
         {title}
       </h2>
         <div className="mt-4">{children}</div>
