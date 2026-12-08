@@ -1,3 +1,6 @@
+import { CONFIG } from "@/core/config.ts";
+import { schedule, whyNoSchedule, type Blocker, type CheckIn } from "@/core/csp.ts";
+
 /** A stretch of the day in minutes after midnight. 9:00 to 10:30 is { start: 540, end: 630 }. */
 export type Window = { start: number; end: number };
 
@@ -72,4 +75,74 @@ export function checkinSentence(times: readonly number[]): string {
   const words = times.map(timeInWords);
   const list = words.length < 2 ? words[0] : `${words.slice(0, -1).join(", ")} and ${words.at(-1)}`;
   return `Check-ins could be at ${list}.`;
+}
+
+/*
+ * The week plan (ALGORITHMS.md 6) on the core CSP: AC-3, then backtracking with MRV and forward
+ * checking. This replaces scheduleCheckins on screen; that greedy one-day version stays only for
+ * its golden trace until the owners agree to delete it.
+ */
+
+/** The plan the caregiver sets: when they are free, the person's day, the gap, and how many a day. */
+export type Plan = { caregiver: Window; routine: Window; gap: number; max: number };
+
+/** Monday first: day 0 of the plan is this week's Monday, so the times hold steady all week. */
+export type WeekPlan = { ok: true; days: number[][] } | { ok: false; message: string };
+
+const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+/** Today's place in the plan's week (Monday is 0). */
+export const weekday = (date: Date) => (date.getDay() + 6) % 7;
+
+/**
+ * Check-in times for each day of the week. The number a day is a wish, so it is relaxed first:
+ * try the most allowed, then one fewer. Only when even one a day cannot fit does it say, in
+ * words, which hard rule blocks it. Never more than the person's daily limit in CONFIG.
+ */
+export function planWeek(plan: Plan, hourRate?: (hour: number) => number): WeekPlan {
+  const caps = CONFIG.csp.maxPerDay;
+  const most = Math.min(plan.max, caps.user, caps.caregiver);
+  const userBusy = [{ start: 0, end: plan.routine.start }, { start: plan.routine.end, end: 1440 }].filter((w) => w.start < w.end);
+  let blocking: Blocker = "availability";
+  for (let n = most; n >= 1; n--) {
+    const checkIns: CheckIn[] = Array.from({ length: 7 }, (_, d) =>
+      // Each day's later check-ins come after its earlier ones: this also stops the solver trying every order.
+      Array.from({ length: n }, (_, i) => ({ id: `${d}-${i}`, day: d, after: i ? `${d}-${i - 1}` : undefined, notifies: ["user", "caregiver"] as const })),
+    ).flat();
+    const r = schedule({
+      checkIns,
+      caregiverFree: [plan.caregiver],
+      userBusy,
+      minGapMinutes: plan.gap,
+      maxPerDay: { user: n, caregiver: n },
+      hourRate,
+    });
+    if (r.ok) return { ok: true, days: Array.from({ length: 7 }, (_, d) => checkIns.filter((c) => c.day === d).map((c) => r.times[c.id] - d * 1440).sort((a, b) => a - b)) };
+    blocking = r.blocking;
+  }
+  return { ok: false, message: whyNoSchedule(blocking) };
+}
+
+/**
+ * The planned check-in to show now, if any. Only the latest one due shows (opening the app late
+ * never brings a pile of missed ones), never more than planned today, and never sooner than the
+ * gap after the last one shown. `shown` holds the minutes when check-ins were shown today.
+ */
+export function checkInNow(today: readonly number[], minute: number, shown: readonly number[], gap: number): number | undefined {
+  if (shown.length >= today.length) return undefined;
+  const last = shown.at(-1);
+  if (last !== undefined && minute - last < gap) return undefined;
+  return today.filter((t) => t <= minute && (last === undefined || t > last)).at(-1);
+}
+
+const listWords = (times: readonly number[]) => {
+  const words = times.map(timeInWords);
+  return words.length < 2 ? words[0] : `${words.slice(0, -1).join(", ")} and ${words.at(-1)}`;
+};
+
+/** The week's check-ins in words: one sentence when every day matches, else one line a day. */
+export function weekSentences(days: readonly (readonly number[])[]): string[] {
+  const same = days.every((d) => d.join() === days[0].join());
+  if (same) return [`Check-ins could be every day at ${listWords(days[0])}.`];
+  return ["Check-ins could be at these times:", ...days.map((d, i) => `${DAYS[i]}: ${listWords(d)}.`)];
 }

@@ -144,6 +144,20 @@ export function schedule(p: Problem): Solution {
   return { ok: false, blocking: "availability" };
 }
 
+/** The blocking hard constraint in plain words: what stops it, and what would help. */
+export function whyNoSchedule(blocking: Blocker): string {
+  switch (blocking) {
+    case "availability":
+      return "No time suits you both: the helper's free time all falls in a busy part of the day. A longer free time would help.";
+    case "gap":
+      return "The check-ins can't be spread far enough apart in the free time. A shorter gap or fewer check-ins would help.";
+    case "perDay":
+      return "That is more check-ins than one day allows. Spreading them over more days would help.";
+    case "order":
+      return "A follow-up has no time left after its task this week. An earlier task window would help.";
+  }
+}
+
 /** Check a schedule against every hard constraint. Used by the tests and the CLI. */
 export function satisfiesHard(p: Problem, times: Record<string, number>): boolean {
   const o = withDefaults(p);
