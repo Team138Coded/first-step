@@ -1,9 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
 import { seedFinishedBaseline } from "./seed";
 
-const ROUTES = ["/", "/setup", "/baseline", "/subjects", "/learn/routines", "/today", "/learn", "/path", "/settings", "/caregiver", "/demo", "/design", "/tasks", "/more", "/help", "/story", "/first-hop", "/helper"];
+const ROUTES = ["/", "/setup", "/baseline", "/subjects", "/learn/routines", "/today", "/learn", "/path", "/settings", "/caregiver", "/demo", "/design", "/tasks", "/more", "/help", "/story", "/first-hop", "/helper", "/learn/numbers"];
 /** Routes that open only once the baseline is done. */
-const AFTER_BASELINE = ["/subjects", "/learn/routines"];
+const AFTER_BASELINE = ["/subjects", "/learn/routines", "/learn/numbers"];
 
 async function ready(page: Page) {
   await expect(page.locator("html")).toHaveAttribute("data-text-size", /.+/);

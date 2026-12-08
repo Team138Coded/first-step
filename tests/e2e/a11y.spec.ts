@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { seedFinishedBaseline } from "./seed";
+import { seedFinishedBaseline, seedMathsWalk } from "./seed";
 
 /*
  * Axe on every route, in light and dark, including the states people actually see:
@@ -95,6 +95,9 @@ const SCREENS: { name: string; visit: (page: Page) => Promise<void> }[] = [
       await expect(p.getByRole("dialog", { name: "A lantern warms" })).toBeVisible();
     },
   },
+  { name: "welcome walk", visit: async (p) => { await seedFinishedBaseline(p); await p.goto("/learn/numbers"); await expect(p.getByRole("button", { name: "Start the walk" })).toBeVisible(); } },
+  { name: "welcome walk question", visit: async (p) => { await seedMathsWalk(p, "asking"); await p.goto("/learn/numbers"); await expect(p.getByRole("button", { name: "I need a break" })).toBeVisible(); } },
+  { name: "welcome walk results", visit: async (p) => { await seedMathsWalk(p, "done"); await p.goto("/learn/numbers"); await expect(p.getByRole("list", { name: "What Wren found" })).toBeVisible(); } },
   { name: "helper", visit: async (p) => { await p.goto("/helper"); await expect(p.getByRole("heading", { name: "The Helper", level: 1 })).toBeVisible(); } },
   {
     name: "helper check-in",

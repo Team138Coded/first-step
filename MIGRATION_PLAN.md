@@ -17,9 +17,9 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
 | `src/lib/engine/summary.ts` | KEEP | Plain sentences for Today and the caregiver; shows no numbers | PRODUCT | — |
 | `src/lib/engine/suggest.ts` | KEEP | Rule-based subject suggestions, one plain reason each | PRODUCT | — |
 | `src/lib/engine/demo.ts` | ADAPT (done) | Simulated week built from the real rules; rerun on `src/core` for the demo and CLI | ALG 8 | 2 |
-| `src/lib/engine/baseline.ts` | REPLACE → concept-DAG diagnostic | Places by item difficulty per domain; spec needs KNOWN/UNKNOWN/UNRESOLVED over a concept graph with two-item confirmation | ALG 7 | 2, 5 |
+| `src/lib/engine/baseline.ts` | KEEP for the first, cross-subject baseline; the concept-DAG diagnostic is new in `walk.ts` (done, Phase 5) | Places by item difficulty per domain; spec needs KNOWN/UNKNOWN/UNRESOLVED over a concept graph with two-item confirmation | ALG 7 | 2, 5 |
 | `src/lib/engine/mastery.ts` | REPLACE | A hidden 0–1 number per topic; spec uses three knowledge states | ALG 7 | 2, 5 |
-| `src/lib/engine/recommend.ts`, `path.ts`, `learn.ts`, `course.ts` | ADAPT → `src/core/learning-path.ts` | Ready topics, formats, step-back and switch-the-way logic map to the fringe, the path order and lesson re-decomposition | ALG 7 | 2, 5 |
+| `src/lib/engine/recommend.ts`, `path.ts`, `learn.ts`, `course.ts` | ADAPT → `src/core/learning.ts` (`course.ts` done, Phase 5: follows `learningPath` after a walk) | Ready topics, formats, step-back and switch-the-way logic map to the fringe, the path order and lesson re-decomposition | ALG 7 | 2, 5 |
 | `src/lib/engine/types.ts` | ADAPT | Add f_amb, f_sens per step, MVT ladders, concept nodes | ALG 0 | 2 |
 | `src/lib/store/*` | KEEP | localStorage with shape checks at load (spec section 7 call) | PRODUCT data | — |
 | `src/lib/voice/*` | KEEP | Speech in and out, command matching, screen-reader aware | PRODUCT audio | — |
@@ -113,3 +113,35 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
   check-in times can shift as the good-hours history changes, but checkInNow still caps them.
 - Owner decision (2026-12-08): sharing with the helper stays on by default. The Keeper can turn each
   part off in More, The Helper.
+
+## Phase 5 results
+
+- Seed courses (SAMPLE, for a teacher to review): `src/data/curriculum/numbers.json`, Basic maths,
+  8 lessons in 3 units (counting, adding and taking away, money); `reading.json`, Basic English,
+  6 lessons in 3 units. Each lesson is a concept; its `needs` are its prerequisites; its place in
+  the course is its difficulty. Every Try question has a usual, a smaller-step and an example way.
+- `src/lib/engine/walk.ts`: Wren's Welcome Walk, the no-marks baseline for one course, on the core
+  (`nextConcept`, `infer`, `diagnosticDone`, `fringe`). At most 12 questions, a rest after every 4,
+  "I need a break" always on screen, saved after every answer. "I'm not sure" counts as not fitting.
+  The result is words only: "You already know this.", "Let's learn this next." (the outer fringe),
+  "Coming later."
+- Course engine (`course.ts`): an optional `known` list from the walk. When it is set, the next
+  lesson and "next time" follow the core `learningPath` (Kahn's algorithm with a min-heap: every
+  prerequisite first, easiest ready lesson first), with lessons already done counted as known, so
+  the course opens deeper lessons as earlier ones are learned. Routines is unchanged
+  (characterization tests still pass). Micro-lessons keep Listen, Try, Reflect and switch the way
+  of explaining after two answers that don't fit.
+- The walk screen (`welcome-walk.tsx`) runs before the first lesson of Basic maths or Basic English:
+  the dusk frame with Wren's [D] baseline line in her bubble when the story is on, literal words on
+  the sheet, then the results in the order they will be taught, then the first lesson.
+- Tests: `tests/engine/walk.test.ts` (15), three more inference-rule tests in
+  `tests/core/csp-learning-tasks.test.ts`, `tests/e2e/walk.spec.ts` (Basic maths end to end by touch,
+  break and skip, someone just starting, voice, story off), plus the walk in the a11y, keyboard and
+  reflow, and screenshot suites (`docs/screenshots/phase-5`).
+- Rulings: the first, cross-subject baseline stays (owner decision, Phase 3) and only suggests where
+  to start; the Welcome Walk is per course and only for subjects with a concept graph (maths,
+  English). Walk questions reuse each lesson's own Try questions, so no second item bank. Money in
+  the maths sample is in pounds. Skipping the walk starts at the first lesson. A long Wren line gets
+  a taller dusk frame on phones so the bubble never covers the lanterns. The Chapter 3 story moment
+  (Learn opened for the first time) is left for the story pass in Phase 6; the walk already shows
+  Wren's baseline line.

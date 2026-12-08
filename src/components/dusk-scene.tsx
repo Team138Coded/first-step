@@ -37,11 +37,13 @@ export function DuskScene({
   // Younger tone: same world, larger Wren (DESIGN.md 9).
   const [{ tone }] = useSettings();
   const shown = Math.min(lit, LANTERNS.length);
+  // A long line wraps to five rows on a phone; a taller frame keeps the bubble below the lanterns.
+  const long = typeof bubble === "string" && bubble.length > 70;
   return (
     <div className={cn("relative w-full overflow-hidden", className)}>
       {/* The whole scene always shows, centred at the top; sky, hill and branch run on past its edges.
           With a line to say, the frame is taller so the bubble sits on the hill, below the lanterns. */}
-      <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMin meet" overflow="visible" aria-hidden="true" focusable="false" className={cn("block w-full", bubble ? "h-60" : "h-44 sm:h-52")}>
+      <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMin meet" overflow="visible" aria-hidden="true" focusable="false" className={cn("block w-full", bubble ? (long ? "h-72 sm:h-60" : "h-60") : "h-44 sm:h-52")}>
         <defs>
           <linearGradient id={`${id}sky`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="var(--sky-top)" />

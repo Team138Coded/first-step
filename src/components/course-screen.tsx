@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { baselineBank, curriculumFor } from "@/data";
 import { ROOMS } from "@/experience/scenes";
 import { baselineProfile, baselineView } from "@/lib/engine/baseline";
@@ -91,9 +91,11 @@ export function CourseScreen({ subjectId }: { subjectId: string }) {
   const subject = curriculumFor(subjectId);
   const [courses, , act] = useCourses();
   const course = courses?.courses[subjectId];
+  // After the walk, focus goes to the first lesson's heading, as on every new screen.
+  const [placed, setPlaced] = useState(false);
   const walking = subject && course && hasWalk(subjectId) && !course.known && !course.run && !course.last && course.done.length === 0;
-  if (walking) return <WelcomeWalk subject={subject} onPlaced={(known) => act(subjectId, { type: "placed", known })} />;
-  return <Lessons subjectId={subjectId} />;
+  if (walking) return <WelcomeWalk subject={subject} onPlaced={(known) => (setPlaced(true), act(subjectId, { type: "placed", known }))} />;
+  return <Lessons subjectId={subjectId} focusFirst={placed} />;
 }
 
 /**
@@ -102,14 +104,14 @@ export function CourseScreen({ subjectId }: { subjectId: string }) {
  * (lib/engine/course.ts). Answers are never marked right or wrong, and nothing is
  * counted on screen. The lessons are SAMPLES, and say so.
  */
-function Lessons({ subjectId }: { subjectId: string }) {
+function Lessons({ subjectId, focusFirst }: { subjectId: string; focusFirst: boolean }) {
   const router = useRouter();
   const subject = curriculumFor(subjectId);
   const [baseline] = useBaseline();
   const [courses, choose, act] = useCourses();
   const canTalk = useCanListen();
   const heading = useRef<HTMLHeadingElement>(null);
-  const moved = useRef(false);
+  const moved = useRef(focusFirst);
 
   const ready = baseline && baselineView(baseline, baselineBank).kind === "done";
   const course = courses?.courses[subjectId];

@@ -91,6 +91,26 @@ describe("learning diagnostic", () => {
     expect(k).not.toBe("ask");
     if (k !== "ask") expect(k.b).toBe("known");
   });
+  it("an answer that is still split after every item leaves the concept unresolved", () => {
+    const k = infer(g, freshKnowledge(g), "b", [true, false, true, false]);
+    expect(k).not.toBe("ask");
+    if (k !== "ask") expect(k).toEqual(freshKnowledge(g));
+  });
+  it("inference only travels one way: fits go down to prerequisites, misses go up to what builds on it", () => {
+    const fit = infer(g, freshKnowledge(g), "b", [true, true]);
+    const miss = infer(g, freshKnowledge(g), "b", [false, false]);
+    if (fit === "ask" || miss === "ask") throw new Error("expected settled");
+    expect(fit.c).toBe("unresolved"); // knowing b says nothing about c
+    expect(miss.a).toBe("unresolved"); // not knowing b says nothing about a
+    expect(fit.d).toBe("unresolved");
+    expect(miss.d).toBe("unresolved"); // a sibling branch is never touched
+  });
+  it("a miss never un-learns a concept already known", () => {
+    const known = { a: "known", b: "unresolved", c: "known", d: "unresolved" } as const;
+    const k = infer(g, known, "b", [false, false]);
+    if (k === "ask") throw new Error("expected settled");
+    expect(k).toMatchObject({ a: "known", b: "unknown", c: "known" });
+  });
   it("stops at the item budget or when nothing is unresolved", () => {
     expect(diagnosticDone(freshKnowledge(g), 12)).toBe(true);
     expect(diagnosticDone(freshKnowledge(g), 3)).toBe(false);

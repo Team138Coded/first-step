@@ -13,3 +13,18 @@ export async function seedFinishedBaseline(page: Page) {
     localStorage.setItem("first-step-baseline", JSON.stringify({ version: 2, started: true, answers: a, resting: false, onBreak: false }));
   }, answers);
 }
+
+const MATHS = ["count-to-five", "count-to-ten", "more-and-fewer", "add-within-five", "take-away-within-five", "add-within-ten", "counting-coins", "paying-and-change"].map(
+  (s, i) => `numbers-${i + 1}-${s}`,
+);
+
+/**
+ * The baseline finished, and Wren's Welcome Walk for Basic maths either just started
+ * ("asking") or finished by someone who knows counting and adding but not money ("done").
+ */
+export async function seedMathsWalk(page: Page, at: "asking" | "done") {
+  await seedFinishedBaseline(page);
+  const knowledge = Object.fromEntries(MATHS.map((id) => [id, at === "asking" ? "unresolved" : /coins|change/.test(id) ? "unknown" : "known"]));
+  const walk = { version: 1, started: true, knowledge, answers: {}, current: null, asked: at === "asking" ? 0 : 10, sinceRest: 2, resting: false, finished: false };
+  await page.addInitScript((w) => localStorage.setItem("first-step-walks", JSON.stringify({ version: 1, walks: { numbers: w } })), walk);
+}
