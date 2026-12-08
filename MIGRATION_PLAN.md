@@ -111,3 +111,5 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
   each part off; check-ins only appear once a helper is set up (a caregiver PIN exists); the week
   starts on Monday so times hold steady; the daily choice offers one or two (the person's limit);
   check-in times can shift as the good-hours history changes, but checkInNow still caps them.
+- Owner decision (2026-12-08): sharing with the helper stays on by default. The Keeper can turn each
+  part off in More, The Helper.
