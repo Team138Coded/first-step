@@ -106,6 +106,7 @@ Node v24.19.0, 2026-12-09
 | Playwright, full run (390 and 1280 px; screenshot tests skipped unless `SHOTS=1`) | 15 | 592 (388 run, 204 skipped) | 374 pass, 14 failed: all were the new Chapter 3 moment covering the baseline in older tests |
 | Playwright, re-run of the 8 changed specs after the fix (setup-baseline, a11y, story, share, screen-reader, settings, learn-subject, walk) | 8 | 224 | 222 pass; the long keyboard-only baseline test hit the 30 s limit after its new Chapter 3 step, so it is marked slow |
 | Playwright, setup-baseline again after that | 1 | 14 | all pass |
+| Playwright, full run after the paper stage was replaced | 16 | 600 (396 run, 204 skipped) | all pass |
 | Screenshots for Phase 6 (`SHOTS=1`) | 1 | 18 | all pass |
 
 Lint (`npx eslint .`) and types (`npx tsc --noEmit`) are clean. Line coverage is not measured: the
@@ -146,26 +147,28 @@ compliance: DESIGN.md 11 asks for an audit and testing with real assistive-techn
 ## 5. Performance
 
 Lighthouse 13.6 on the production build (`next start`), its default mobile profile (simulated slow
-4G and a 4x slower CPU), on the owners' laptop.
+4G and a 4x slower CPU), on the owners' laptop. "Before" is the first run on 2026-12-09; "after" is
+the same day, once the three.js paper stage on Learn and the demo was replaced by the SVG dusk scene
+(owner approved; DESIGN.md 12). Accessibility was 100 on every route both times.
 
-| Route | Accessibility | Performance | First paint | Largest paint | Total blocking time | Layout shift |
+| Route | Performance before | after | Largest paint before | after | Total blocking time before | after |
 |---|---|---|---|---|---|---|
-| /onboarding | 100 | 82 | 963 ms | 2866 ms | 513 ms | 0.000 |
-| /today | 100 | 68 | 811 ms | 3722 ms | 910 ms | 0.054 |
-| /tasks | 100 | 87 | 894 ms | 894 ms | 528 ms | 0.000 |
-| /baseline | 100 | 66 | 1415 ms | 3914 ms | 954 ms | 0.000 |
-| /learn | 100 | 49 | 786 ms | 5805 ms | 2986 ms | 0.000 |
-| /path | 100 | 73 | 787 ms | 2564 ms | 1184 ms | 0.000 |
-| /settings | 100 | 81 | 776 ms | 776 ms | 794 ms | 0.005 |
-| /caregiver | 100 | 90 | 773 ms | 773 ms | 397 ms | 0.000 |
-| /demo | 100 | 72 | 776 ms | 776 ms | 2106 ms | 0.000 |
-| /design | 100 | 82 | 787 ms | 787 ms | 719 ms | 0.000 |
+| /onboarding | 82 | 84 | 2866 ms | 958 ms | 513 ms | 626 ms |
+| /today | 68 | 71 | 3722 ms | 3701 ms | 910 ms | 790 ms |
+| /tasks | 87 | 77 | 894 ms | 809 ms | 528 ms | 1085 ms |
+| /baseline | 66 | 68 | 3914 ms | 3802 ms | 954 ms | 878 ms |
+| **/learn** | **49** | **72** | **5805 ms** | **3411 ms** | **2986 ms** | **814 ms** |
+| /path | 73 | 84 | 2564 ms | 785 ms | 1184 ms | 650 ms |
+| /settings | 81 | 75 | 776 ms | 788 ms | 794 ms | 1336 ms |
+| /caregiver | 90 | 81 | 773 ms | 773 ms | 397 ms | 765 ms |
+| **/demo** | **72** | **75** | 776 ms | 789 ms | **2106 ms** | **1302 ms** |
+| /design | 82 | 79 | 787 ms | 784 ms | 719 ms | 909 ms |
 
-The core algorithms are not the bottleneck: a whole Today action is well under a millisecond
-(section 2). The slow parts are page weight. The biggest is the three.js paper stage from the
-earlier app (a 948 KB chunk, loaded lazily but still heavy), used on Learn and the demo, which is
-why those two have the most blocking time. DESIGN.md 12 says Wren and the scenes are SVG with no
-three.js; replacing the stage with SVG would cut that weight, and is the owners' call.
+First paint is under 1 s everywhere and layout shift is near 0. Routes the change did not touch
+moved by up to about 500 ms of blocking time between the two runs, so only the large changes on
+/learn and /demo are real; one run per route is not enough to rank the others. The largest JS chunk
+went from 948 KB (three.js) to 228 KB. The core algorithms are not the bottleneck: a whole Today
+action is well under a millisecond (section 2).
 
 ## 6. Screenshots for the report
 
@@ -176,6 +179,7 @@ All in `docs/screenshots/`, each at 375 and 1280 px in light, dark and high cont
 - Phase 4 (helper): `phase-4/` the Helper screen and a check-in on Today.
 - Phase 5 (learning): `phase-5/` walk intro, a walk question, walk results.
 - Phase 6 (characters and story): `phase-6/` character sheet, Chapter 3, the Storm, sharing a task.
+- Phase 7 (dusk scene on Learn and the demo): `phase-7/` a lesson idea, the demo.
 - The demo walkthrough as an animation: `docs/demo.gif`.
 
 ## 7. "Done when" (PRODUCT.md) and the evidence for each
@@ -209,8 +213,8 @@ All in `docs/screenshots/`, each at 375 and 1280 px in light, dark and high cont
   played 50 real steps through to the finale in one go. Later neighbour visits and the "new branch"
   moment have no milestone numbers in DESIGN.md, so they are not built.
 - Legal. Children's privacy law (DESIGN.md 11) has not been checked.
-- Known deviation: DESIGN.md 12 says "no three.js and no video", but the earlier app's cinematic
-  scene mode (a muted video loop) and the three.js packages are still in the project. They were
-  kept under the "preserve what works" rule; the owners decide whether to remove them.
+- Known deviation: DESIGN.md 12 says "no video", but the earlier app's cinematic scene mode (a muted
+  video loop, off by default) is still in the project under the "preserve what works" rule; the
+  owners decide whether to remove it. three.js is gone.
 - Performance was measured on one laptop with Lighthouse's simulated throttling, not on a real
   low-end phone.

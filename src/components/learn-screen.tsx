@@ -23,8 +23,9 @@ import { cancelSpeech, speak } from "@/lib/voice/speak";
 import { useCanListen, useVoiceLoop } from "@/lib/voice/use-voice";
 import { Button } from "./button";
 import { Piece, pieceShape } from "./piece";
-import { Stage } from "./stage";
+import { DuskScene } from "./dusk-scene";
 import { VoiceButton } from "./voice-button";
+import type { WrenMood } from "./wren";
 
 type Run = { plan: LessonPlan; lesson: Lesson; index: number; simpler: boolean; answers: CheckAnswer[] };
 type Door = { topic: Topic; from: Topic };
@@ -248,8 +249,8 @@ export function LearnScreen() {
 
   return (
     <Frame spoken={spoken}>
-      {/* One folded figure per idea: it stays through the idea, its check, and the reply. */}
-      <Stage figureKey={figureKey(stage)} variant={figureVariant(stage)} move="done" reduce={reduce} className="h-[clamp(9rem,24vh,15rem)]" />
+      {/* The dusk scene (DESIGN.md 10): a lantern for each idea done in this lesson. Decorative; the sheet below says everything. */}
+      <DuskScene {...sceneFor(stage)} idle={!reduce} className="-mx-6 w-auto sm:-mx-12" />
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={stageKey(stage)}
@@ -286,13 +287,25 @@ export function LearnScreen() {
   );
 }
 
-function figureKey(stage: Stage): string {
-  if ("run" in stage) return `idea/${stage.run.plan.topicId}/${stage.run.index}`;
-  return stage.kind === "warmup" ? `warmup/${stage.index}` : stage.kind;
-}
+/** Every lantern on the branch: the scene shows as many as it has. */
+const ALL_LIT = 99;
 
-function figureVariant(stage: Stage): number {
-  return "run" in stage ? stage.run.index : stage.kind === "warmup" ? stage.index + 1 : 0;
+/** Wren and the lanterns for a stage: curious while learning, cheering when an answer fits, calm when it doesn't. */
+function sceneFor(stage: Stage): { lit: number; mood: WrenMood } {
+  switch (stage.kind) {
+    case "idea":
+    case "check":
+      return { lit: stage.run.index, mood: "curious" };
+    case "reply":
+      return { lit: stage.run.index + (stage.fits ? 1 : 0), mood: stage.fits ? "cheering" : "calm" };
+    case "end":
+    case "allKnown":
+      return { lit: ALL_LIT, mood: "cheering" };
+    case "warmup":
+      return { lit: 0, mood: "curious" };
+    default:
+      return { lit: 0, mood: "calm" };
+  }
 }
 
 function stageKey(stage: Stage): string {

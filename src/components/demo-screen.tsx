@@ -8,7 +8,7 @@ import { demoFrames } from "@/lib/engine/demo";
 import { pathStones, type PathStone } from "@/lib/engine/path";
 import { useLessMotion } from "@/lib/store/settings";
 import { Button } from "./button";
-import { Stage } from "./stage";
+import { DuskScene } from "./dusk-scene";
 import { Piece, pieceShape } from "./piece";
 
 // Built once from the real rules. Pure and the same for every visitor.
@@ -39,13 +39,8 @@ export function DemoScreen() {
 
 
       <p className="mt-8 text-label font-bold">{frame.day}: what Sam sees</p>
-      <Stage
-        figureKey={frame.step}
-        variant={index}
-        move={frame.marks.includes("smaller") ? "smaller" : "done"}
-        reduce={reduce}
-        className="h-[clamp(10rem,28vh,17rem)]"
-      />
+      {/* A lantern for each moment of the week so far; Wren is curious when a step was made smaller. */}
+      <DuskScene lit={index + 1} mood={frame.marks.includes("smaller") ? "curious" : "cheering"} idle={!reduce} className="mt-2" />
       <div className="relative">
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.div

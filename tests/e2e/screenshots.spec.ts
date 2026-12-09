@@ -70,6 +70,24 @@ const SCREENS: { name: string; phase?: string; go: (p: Page) => Promise<void> }[
   { name: "walk-question", phase: "phase-5", go: async (p) => { await seedMathsWalk(p, "asking"); await p.goto("/learn/numbers"); await expect(p.getByRole("button", { name: "I need a break" })).toBeVisible(); } },
   { name: "walk-results", phase: "phase-5", go: async (p) => { await seedMathsWalk(p, "done"); await p.goto("/learn/numbers"); await expect(p.getByRole("list", { name: "What Wren found" })).toBeVisible(); } },
   { name: "characters", phase: "phase-6", go: async (p) => { await p.goto("/characters"); await expect(p.getByRole("heading", { name: "Characters", level: 1 })).toBeVisible(); } },
+  {
+    name: "lesson-idea",
+    phase: "phase-7",
+    go: async (p) => {
+      await p.goto("/learn");
+      await p.getByRole("button", { name: "Skip these" }).click();
+      await p.getByRole("button", { name: "Start" }).click();
+      await expect(p.getByRole("button", { name: "Want to try one?" })).toBeVisible();
+    },
+  },
+  {
+    name: "demo",
+    phase: "phase-7",
+    go: async (p) => {
+      await p.goto("/demo");
+      for (let i = 0; i < 3; i++) await p.getByRole("button", { name: "Next", exact: true }).click();
+    },
+  },
   { name: "chapter3", phase: "phase-6", go: async (p) => { await p.goto("/baseline"); await expect(p.getByRole("dialog", { name: "Chapter 3: The Library Branch" })).toBeVisible(); } },
   {
     name: "storm",

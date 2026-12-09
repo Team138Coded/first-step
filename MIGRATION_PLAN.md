@@ -25,7 +25,7 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
 | `src/lib/voice/*` | KEEP | Speech in and out, command matching, screen-reader aware | PRODUCT audio | — |
 | `src/lib/claude-lesson.ts`, `src/app/api/lesson` | ADAPT | Off by default behind a developer flag; sample lesson files are the source | spec 7 | 5 |
 | `src/app/globals.css` | REPLACE tokens (done) | DESIGN 3 tokens in light, dark and high contrast; old names alias the new ones until every screen is rebuilt. `scripts/contrast.ts` checks 45 pairs | DESIGN 3 | 3 |
-| `src/components/paper-stage.tsx`, `stage.tsx` | REPLACE (in progress) | Today, Setup and the first hop now use `dusk-scene.tsx` + `wren.tsx`. Still used by demo, learn and path; those move in Phases 5-6, then DELETE with owner OK | spec 6 | 3-6 |
+| `src/components/paper-stage.tsx`, `stage.tsx` | REPLACED (Phase 7, owner OK 2026-12-09) | Learn and the demo now use `dusk-scene.tsx` + `wren.tsx` like every other story screen; both files deleted | spec 10, 12 | 7 |
 | `src/components/piece.tsx` | REPLACE (in progress) | Today uses the white sheet now; demo, learn and path still use pieces | spec 6 | 3-6 |
 | `src/components/scene-card.tsx` | ADAPT | Card over a blurred still; same idea over the SVG scene | spec 6 | 3 |
 | `src/components/welcome-screen.tsx` | ADAPT | "The door"; becomes Chapter 0, The Lowest Branch | spec 5 | 3 |
@@ -44,7 +44,7 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
 | `src/data/tasks.json` | ADAPT (done) | Added "Tidy a room" and `status: "sample"` on every task. f_amb and f_sens are the authored `vague` and `sensory` ratings; ladders default to step order. Breakfast, teeth (the morning hygiene routine), dressed stay | spec 9a | 2 |
 | `src/data/lessons`, `items`, `curriculum` | KEEP | Maths end to end, English seeded; other subjects hidden from Learn, not deleted | spec 9a | 5 |
 | `public/scenes/*`, `public/clips/*`, `scripts/flash-check.mjs` | DELETE (owner OK needed) | Photographs and video do not fit the flat illustrated world | spec 6 | 6 |
-| `three`, `@react-three/fiber`, `@react-three/drei` | DELETE (owner OK needed) | Used only by `paper-stage.tsx` | spec 6 | 6 |
+| `three`, `@react-three/fiber`, `@react-three/drei`, `@types/three` | DELETED (Phase 7, owner OK 2026-12-09) | Only `paper-stage.tsx` used them | spec 12 | 7 |
 | `docs/look/`, `docs/art-bible.md` | KEEP until Phase 6 review | Superseded by spec section 6; kept as history | — | 6 |
 
 ## Baseline
@@ -209,5 +209,15 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
   and `CATEGORY=performance` reports timings. `.claude/launch.json` has a production server on 3001.
 - Rulings: Lighthouse performance is 49 to 90 on a simulated slow phone; the three.js paper stage
   (948 KB chunk) on Learn and the demo is the biggest cost. DESIGN.md 12 rules out three.js, so
-  replacing it with SVG is flagged for the owners, not done. Playwright's bundled Chromium is missing
+  replacing it with SVG was flagged for the owners (approved and done, see the follow-up below). Playwright's bundled Chromium is missing
   from D:\ms-playwright; tests run with `-c playwright.chrome.config.ts` (installed Chrome).
+
+## Phase 7, follow-up: the paper stage replaced (owner approved 2026-12-09)
+
+- Learn and the demo show the dusk scene instead of the three.js paper stage. On Learn a lantern
+  lights for each idea done in the lesson; Wren is curious while learning, cheers when an answer
+  fits and stays calm when it doesn't; all lanterns are lit at the end. On the demo a lantern lights
+  for each moment of the week, and Wren is curious when a step was made smaller. No bubble on
+  either, so every word stays on the sheet. Reduced motion keeps Wren still, as on Today.
+- Deleted `paper-stage.tsx` and `stage.tsx`; uninstalled `three`, `@react-three/fiber`,
+  `@react-three/drei` and `@types/three`. The flat fallback with its ad-hoc colour went with them.
