@@ -15,6 +15,7 @@ import { useScreenVoice, type VoiceAction } from "@/lib/voice/screen-voice";
 import { useCanListen } from "@/lib/voice/use-voice";
 import { Announcer } from "./announcer";
 import { Button } from "./button";
+import { MOMENT_LINE, useChapterOnOpen } from "./chapter-on-open";
 import { Eyebrow, FocusHeading as Heading, SceneCard } from "./scene-card";
 import { VoiceButton } from "./voice-button";
 
@@ -102,9 +103,11 @@ export function BaselineScreen() {
             : [];
 
   const line = view ? lineFor(view) : "";
+  // Chapter 3: the first time Learn opens, Wren leads the walk (DESIGN.md 7.5). Voice can skip it.
+  const chapter = useChapterOnOpen("chapter-3");
   const voice = useScreenVoice({
-    line,
-    actions,
+    line: chapter.showing ? MOMENT_LINE : line,
+    actions: chapter.showing ? chapter.actions : actions,
     help: "Say again to hear it once more.",
     onRepeat: () => (heardAgain.current = true),
   });
@@ -163,6 +166,7 @@ export function BaselineScreen() {
             },
           ]}
         />
+        {chapter.moment}
         <Announcer text={voice.spoken} />
       </>
     );

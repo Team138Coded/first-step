@@ -59,3 +59,36 @@ test("after setup, the first little job comes before any assessment (Chapter 1)"
   await page.goto("/story");
   await expect(page.getByRole("button", { name: "Play Chapter 1: The First Hop" })).toBeVisible();
 });
+
+test("Chapter 3 opens the first walk along the branch, once (DESIGN.md 7.5)", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("first-step-settings", JSON.stringify({ onboarded: true })));
+  await page.goto("/baseline");
+  const chapter = page.getByRole("dialog", { name: "Chapter 3: The Library Branch" });
+  await expect(chapter).toBeVisible();
+  await expect(chapter.getByText(/There are no marks/)).toBeVisible();
+  await chapter.getByRole("button", { name: "Skip" }).click();
+  await expect(page.getByRole("heading", { name: "Getting to know you" })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Getting to know you" })).toBeVisible();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("the 20th small thing brings the Storm instead of the small moment, and it shows once", async ({ page }) => {
+  await page.addInitScript(() => {
+    if (localStorage.getItem("first-step-today")) return;
+    const day = new Date().toLocaleDateString("en-CA");
+    const fresh = { done: {}, finishedToday: [], lastStarted: {}, mvt: {}, splits: {}, decay: {}, skips: {}, outcomes: {}, hours: {} };
+    localStorage.setItem("first-step-today", JSON.stringify({ version: 2, day, ...fresh, practice: { "earlier/step": 19 } }));
+  });
+  await page.goto("/today");
+  await page.getByRole("button", { name: "Done", exact: true }).click();
+  const storm = page.getByRole("dialog", { name: "Chapter 4: The Storm" });
+  await expect(storm).toBeVisible();
+  await storm.getByRole("button", { name: "Read the words" }).click();
+  await expect(storm.getByText(/I couldn't have done that alone/).first()).toBeVisible();
+  await storm.getByRole("button", { name: "Skip" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Done", exact: true })).toBeVisible();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});

@@ -6,7 +6,20 @@
  */
 import type { WrenMood } from "@/components/wren";
 
-export type MomentId = "chapter-0" | "chapter-1" | "chapter-2" | "first-step" | "job-done" | "level-up" | "kind-reset" | "smaller" | "helper";
+export type MomentId =
+  | "chapter-0"
+  | "chapter-1"
+  | "chapter-2"
+  | "chapter-3"
+  | "chapter-4"
+  | "chapter-5"
+  | "chapter-6"
+  | "first-step"
+  | "job-done"
+  | "level-up"
+  | "kind-reset"
+  | "smaller"
+  | "helper";
 
 export type Moment = {
   id: MomentId;
@@ -55,6 +68,46 @@ export const MOMENTS: Record<MomentId, Moment> = {
     easy: "You did this a few days. Today you can start a little further on. You can always go back.",
     mood: "cheering",
     lit: 3,
+  },
+  "chapter-3": {
+    id: "chapter-3",
+    chapter: true,
+    title: "Chapter 3: The Library Branch",
+    line: "Let's walk along the branch. I'm just curious what you know. There are no marks.", // [D]
+    narration: "Each branch of the tree is something to learn. Wren hops onto the first one. Let's walk along the branch. I'm just curious what you know. There are no marks.",
+    easy: "Each branch is something to learn. We walk along it. Wren asks a few questions. There are no marks.",
+    mood: "curious",
+    lit: 3,
+  },
+  "chapter-4": {
+    id: "chapter-4",
+    chapter: true,
+    title: "Chapter 4: The Storm",
+    line: "The wind has passed. I couldn't have done that alone.",
+    narration: "Rain and wind come over the hill, and Wren holds tight to the branch. You breathe slowly with her, in and out, until the wind goes quiet. The wind has passed. I couldn't have done that alone.",
+    easy: "A storm comes. Wren is scared. You breathe slowly with Wren. The storm goes away. Wren says thank you.",
+    mood: "worried",
+    lit: 5,
+  },
+  "chapter-5": {
+    id: "chapter-5",
+    chapter: true,
+    title: "Chapter 5: Letters on the Wind",
+    line: "A letter came on the wind. It's from Owl.",
+    narration: "Something white floats down through the leaves and lands beside Wren. A letter came on the wind. It's from Owl. It says: I saw the lanterns from far away.",
+    easy: "A letter comes. It is from Owl. Owl saw the lanterns.",
+    mood: "curious",
+    lit: 5,
+  },
+  "chapter-6": {
+    id: "chapter-6",
+    chapter: true,
+    title: "Chapter 6: First Flight",
+    line: "Look at all those lanterns. I didn't fly all at once. One hop at a time. So did you.", // [D]
+    narration: "Every lantern on the tree is lit. Wren spreads her wings and flies one slow loop around the tree. Look at all those lanterns. I didn't fly all at once. One hop at a time. So did you.",
+    easy: "All the lanterns are lit. Wren flies around the tree. Wren did it one hop at a time. So did you.",
+    mood: "cheering",
+    lit: 5,
   },
   "first-step": {
     id: "first-step",

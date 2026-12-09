@@ -167,3 +167,28 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
   light and dark, and go black with a white outline in high contrast. Prompt G's scenes (door,
   hallway, rooms, house at night) are also from the house theme; the dusk tree replaces them, and the
   next scene work waits for the owners' approval of the characters.
+
+## Phase 6, step 2 results (story pass and task-library sharing)
+
+- Story: Chapters 3 to 6 added to `src/data/story.ts` (sample content; the Chapter 3 and Chapter 6
+  lines are the owners' sample narration from DESIGN.md 7.8, the Storm and Letter lines are
+  placeholders). `milestone()` in `src/lib/engine/story.ts` unlocks the Storm at 20 finished small
+  things, Owl's letter at 35, and First Flight at 50 (or 40 once a learning path has started), never
+  by days. A big jump plays them one at a time in story order. On Today, a chapter earned by a Done
+  takes the place of the smaller moment, so only one shows. Chapter 3 shows the first time the
+  baseline walk opens (`ChapterOnOpen`), or on Learn if the baseline was done before it existed.
+  The Story setting rules are unchanged: Light shows chapters only, Off shows none.
+- Sharing: `src/lib/engine/share.ts` turns one person's version of a task (the template with their
+  smaller steps built in) into a template, and reads one back at a trust boundary: shape and limits
+  checked, unknown fields dropped, every step after the ones it needs, no loops (core `validate`),
+  medicine steps refused, and a fresh id so it never replaces a task. No name, progress, history,
+  entry level or timing goes out. `src/lib/store/library.ts` keeps added tasks in this browser;
+  Today, the caregiver view and the Helper use sample plus added tasks. The Tasks screen has a
+  "Share or add a task" section (copy, save as a file, paste to add, remove).
+- Tests: `tests/engine/story.test.ts` (milestones), `tests/engine/share.test.ts` (round trip, no
+  personal data, refusals), `tests/e2e/story.spec.ts` (Chapter 3, the Storm), `tests/e2e/share.spec.ts`.
+  The e2e seed for a finished baseline now also marks Chapter 3 as seen, as it would be in real use.
+- Rulings: the later neighbour visits (Sparrow, Heron, Magpie "at later milestones") and the "new
+  branch" moment have no milestone numbers in DESIGN.md, so they are not built; the owners decide
+  when they come. Real-user testing (co-design, DESIGN.md 7.7) cannot be done by Claude Code and is
+  still a release gate.

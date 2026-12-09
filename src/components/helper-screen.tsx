@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { tasks, topics } from "@/data";
+import { topics } from "@/data";
+import { allTasks } from "@/lib/store/library";
 import { weekSentences } from "@/lib/engine/checkins";
 import { learnSentences, todaySentences } from "@/lib/engine/summary";
 import { useWeekPlan } from "@/lib/store/checkins";
@@ -33,7 +34,7 @@ export function HelperScreen() {
   // The exact words the helper reads, name and all.
   const name = settings.name.trim() || undefined;
   const seen = [
-    ...(share.steps ? todaySentences(today, tasks, day, name) : []),
+    ...(share.steps ? todaySentences(today, allTasks(), day, name) : []),
     ...(share.learning ? learnSentences(topics, learn?.mastery ?? {}, learn?.formats ?? {}, name) : []),
   ];
 

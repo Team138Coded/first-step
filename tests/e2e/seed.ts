@@ -6,12 +6,22 @@ const DOMAINS = ["routines", "focus", "reading", "numbers", "communication", "em
  * Setup done and the baseline finished with "not sure" all the way down, as the app
  * saves it: every domain at "starting out", so Everyday routines is suggested first.
  */
+/** Chapter 3 already seen, for tests about the baseline itself rather than its story moment. */
+export async function seedChapter3Seen(page: Page) {
+  await page.addInitScript(() => {
+    if (localStorage.getItem("first-step-story")) return;
+    localStorage.setItem("first-step-story", JSON.stringify({ version: 1, seen: { "chapter-3": "2026-01-01" }, levels: {}, firstHop: true }));
+  });
+}
+
 export async function seedFinishedBaseline(page: Page) {
   const answers = DOMAINS.flatMap((d) => [3, 2, 1].map((n) => ({ itemId: `sample-${d}-${n}`, choice: "notSure", by: "hand", heardAgain: false })));
   await page.addInitScript((a) => {
     localStorage.setItem("first-step-settings", JSON.stringify({ onboarded: true }));
     localStorage.setItem("first-step-baseline", JSON.stringify({ version: 2, started: true, answers: a, resting: false, onBreak: false }));
   }, answers);
+  // Whoever finished the baseline saw Chapter 3 when it opened.
+  await seedChapter3Seen(page);
 }
 
 const MATHS = ["count-to-five", "count-to-ten", "more-and-fewer", "add-within-five", "take-away-within-five", "add-within-ten", "counting-coins", "paying-and-change"].map(

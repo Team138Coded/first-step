@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { tasks } from "@/data";
 import { MOMENTS } from "@/data/story";
-import { FRESH_STORY, due, levelChange, markSeen, momentAfter, answerCheckIn, noteCheckIn, shownToday } from "@/lib/engine/story";
+import { FRESH_STORY, due, levelChange, markSeen, milestone, momentAfter, answerCheckIn, noteCheckIn, shownToday } from "@/lib/engine/story";
 import { act, openToday } from "@/lib/engine/today";
 
 const DAY = "2026-11-29";
@@ -85,5 +85,36 @@ describe("helper check-ins in the story log", () => {
     const log = answerCheckIn(noteCheckIn(FRESH_STORY, day, 600), "wave");
     expect(log.showing).toBeUndefined();
     expect(log.checkins).toEqual({ day, shown: [600], answer: "wave" });
+  });
+});
+
+describe("chapters by finished small things (DESIGN.md 7.5)", () => {
+  it("the Storm at 20, Owl's letter at 35, First Flight at 50", () => {
+    expect(milestone(FRESH_STORY, 19, false)).toBeUndefined();
+    expect(milestone(FRESH_STORY, 20, false)).toBe("chapter-4");
+    const stormSeen = markSeen(FRESH_STORY, "chapter-4", DAY);
+    expect(milestone(stormSeen, 34, false)).toBeUndefined();
+    expect(milestone(stormSeen, 35, false)).toBe("chapter-5");
+    const letterSeen = markSeen(stormSeen, "chapter-5", DAY);
+    expect(milestone(letterSeen, 49, false)).toBeUndefined();
+    expect(milestone(letterSeen, 50, false)).toBe("chapter-6");
+    expect(milestone(markSeen(letterSeen, "chapter-6", DAY), 500, true)).toBeUndefined();
+  });
+
+  it("the finale comes at 40 once a learning path has started", () => {
+    const log = markSeen(markSeen(FRESH_STORY, "chapter-4", DAY), "chapter-5", DAY);
+    expect(milestone(log, 40, false)).toBeUndefined();
+    expect(milestone(log, 40, true)).toBe("chapter-6");
+  });
+
+  it("a big jump plays the chapters one at a time, in story order", () => {
+    expect(milestone(FRESH_STORY, 60, true)).toBe("chapter-4");
+  });
+
+  it("chapters show in Light, not in Off, and the Storm is the only worried Wren", () => {
+    expect(due(FRESH_STORY, "chapter-4", DAY, "light")).toBe(true);
+    expect(due(FRESH_STORY, "chapter-6", DAY, "off")).toBe(false);
+    const worried = Object.values(MOMENTS).filter((m) => m.mood === "worried").map((m) => m.id);
+    expect(worried).toEqual(["chapter-4"]);
   });
 });

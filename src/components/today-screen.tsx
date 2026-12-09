@@ -3,12 +3,13 @@
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { tasks } from "@/data";
 import { HELPER_PLAIN, MOMENTS } from "@/data/story";
 import { checkInNow, weekday } from "@/lib/engine/checkins";
-import { answerCheckIn, due, levelChange, momentAfter, noteCheckIn, showMoment, shownToday, type CheckInAnswer } from "@/lib/engine/story";
-import { view, type TodayAction, type TodayView } from "@/lib/engine/today";
+import { answerCheckIn, due, levelChange, milestone, momentAfter, noteCheckIn, showMoment, shownToday, type CheckInAnswer } from "@/lib/engine/story";
+import { view, type TodayAction, type TodayState, type TodayView } from "@/lib/engine/today";
 import { useWeekPlan } from "@/lib/store/checkins";
+import { useCourses } from "@/lib/store/courses";
+import { useAllTasks } from "@/lib/store/library";
 import { useLessMotion, useSettings } from "@/lib/store/settings";
 import { useStory } from "@/lib/store/story";
 import { localDay, useToday } from "@/lib/store/today";
@@ -56,6 +57,8 @@ export function TodayScreen() {
   const [state, dispatch] = useToday();
   const [log, updateLog] = useStory();
   const [settings] = useSettings();
+  const [courses] = useCourses();
+  const tasks = useAllTasks();
   const reduce = useLessMotion();
   const [spoken, setSpoken] = useState({ text: "", n: 0 });
   const [why, setWhy] = useState(false);
@@ -75,7 +78,12 @@ export function TodayScreen() {
   // Saved state from an earlier day waits for openToday to roll it over.
   const v = state && state.day === day ? view(state, tasks) : undefined;
   // One lantern per small thing ever done. Lanterns never go out.
-  const lit = state ? Object.values(state.practice).reduce((a, b) => a + b, 0) : 0;
+  const lit = state ? stepsDone(state) : 0;
+  /** A chapter (4 to 6) earned by finished small things and allowed by the story setting. */
+  const chapterDue = (s: TodayState) => {
+    const c = log && milestone(log, stepsDone(s), !!courses?.chosen.length);
+    return c && log && due(log, c, day, settings.story) ? c : undefined;
+  };
 
   // When the buttons change (a task ends, or a step comes back), focus the new primary action
   // as it mounts: the old one fades out first, so an effect would run too early.
@@ -107,6 +115,13 @@ export function TodayScreen() {
     const show = change.moment && due(log, change.moment, day, settings.story) ? change.moment : undefined;
     updateLog((l) => ({ ...(show ? showMoment(l, show, day) : l), levels: change.levels }));
   }, [state, log, day, settings.story, updateLog]);
+
+  // A chapter already earned when Today opens (or after a moment closes) shows next.
+  useEffect(() => {
+    if (!state || !log || log.showing || state.day !== day) return;
+    const c = chapterDue(state);
+    if (c) updateLog((l) => (l.showing ? l : showMoment(l, c, day)));
+  });
 
   // The helper's check-ins: look now and once a minute. checkInNow keeps them to the plan,
   // never more a day and never inside the gap, however long Today stays open.
@@ -163,8 +178,10 @@ export function TodayScreen() {
     tell(announce(action, nextView));
     if (nextView.kind !== v?.kind) focusPending.current = true;
 
-    const m = momentAfter(prev, next, action);
-    if (m && log && due(log, m, day, settings.story)) updateLog((l) => showMoment(l, m, day));
+    // A chapter earned by this answer takes the place of the smaller moment, so only one shows.
+    const small = momentAfter(prev, next, action);
+    const m = (action === "done" && chapterDue(next)) || (small && log && due(log, small, day, settings.story) ? small : undefined);
+    if (m) updateLog((l) => showMoment(l, m, day));
   }
 
   /** A spoken phrase: the same answers as the buttons, plus read it, why, help and stop. */
@@ -329,6 +346,9 @@ export function TodayScreen() {
     </div>
   );
 }
+
+/** Every small thing ever done, across all tasks. */
+const stepsDone = (s: TodayState) => Object.values(s.practice).reduce((a, b) => a + b, 0);
 
 function Rest({ heading, body, action }: { heading: string; body?: string; action: React.ReactNode }) {
   return (

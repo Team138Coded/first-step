@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { fakeVoice, said, say } from "./fake-voice";
+import { seedChapter3Seen } from "./seed";
 
 /*
  * The new front of the app: the door, setup, and the baseline shell. Each path is
@@ -34,6 +35,7 @@ async function setUp(page: Page, settings: Record<string, unknown> = {}) {
 }
 
 test("keyboard only: the door, setup, and the whole baseline shell", async ({ page }) => {
+  test.slow(); // the whole baseline, one key at a time, at a person's pace
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "First step." })).toBeVisible();
   await activate(page, "Come in");
@@ -81,6 +83,10 @@ test("keyboard only: the door, setup, and the whole baseline shell", async ({ pa
 
   // Saved as chosen; sound stays off until turned on.
   await expect(page).toHaveURL(/\/baseline$/);
+  // Chapter 3 opens the first walk; Skip has focus, and Enter carries on.
+  await expect(page.getByRole("dialog", { name: "Chapter 3: The Library Branch" })).toBeVisible();
+  await activate(page, "Skip");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
   const settings = await saved(page, "first-step-settings");
   expect(settings).toMatchObject({ onboarded: true, inputs: ["keyboard"], textSize: "larger", chime: false, focusMode: false });
 
@@ -185,6 +191,10 @@ test("voice only: the door, setup, and the baseline shell", async ({ page }) => 
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await say(page, "carry on");
   await expect(page).toHaveURL(/\/baseline$/);
+  // Chapter 3 opens the first walk, and voice skips it too.
+  await expect(page.getByRole("dialog", { name: "Chapter 3: The Library Branch" })).toBeVisible();
+  await say(page, "skip");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 
   // Step by step was chosen: the intro is one beat at a time, moved by voice.
   await expect(page.getByRole("heading", { name: "Getting to know you" })).toBeVisible();
@@ -217,6 +227,7 @@ test("voice only: the door, setup, and the baseline shell", async ({ page }) => 
 test.describe("scene modes", () => {
   test("Calm stacks the beats; Step shows one at a time with Next and Back", async ({ page }) => {
     await setUp(page, { experience: "calm" });
+    await seedChapter3Seen(page);
     await page.goto("/baseline");
     await expect(page.getByRole("heading", { name: "Getting to know you", level: 1 })).toBeVisible();
     await expect(page.getByRole("heading", { name: "How it works", level: 2 })).toBeVisible();

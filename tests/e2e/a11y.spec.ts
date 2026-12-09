@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { seedFinishedBaseline, seedMathsWalk } from "./seed";
+import { seedChapter3Seen, seedFinishedBaseline, seedMathsWalk } from "./seed";
 
 /*
  * Axe on every route, in light and dark, including the states people actually see:
@@ -39,6 +39,7 @@ const SCREENS: { name: string; visit: (page: Page) => Promise<void> }[] = [
   {
     name: "baseline question",
     visit: async (p) => {
+      await seedChapter3Seen(p);
       await p.goto("/baseline");
       await p.getByRole("button", { name: "Start" }).click();
       await expect(p.getByRole("button", { name: "I need a break" })).toBeVisible();
@@ -47,6 +48,7 @@ const SCREENS: { name: string; visit: (page: Page) => Promise<void> }[] = [
   {
     name: "baseline rest",
     visit: async (p) => {
+      await seedChapter3Seen(p);
       await p.goto("/baseline");
       await p.getByRole("button", { name: "Start" }).click();
       for (let n = 0; n < 3; n++) await p.getByRole("button", { name: "I'm not sure" }).click();
@@ -115,6 +117,16 @@ const SCREENS: { name: string; visit: (page: Page) => Promise<void> }[] = [
   },
   { name: "first little job", visit: async (p) => { await p.goto("/first-hop"); await expect(p.getByRole("heading", { name: "Go to a window." })).toBeVisible(); } },
   { name: "tasks", visit: async (p) => { await p.goto("/tasks"); await expect(p.getByRole("heading", { name: "Your tasks" })).toBeVisible(); } },
+  {
+    name: "tasks with sharing open",
+    visit: async (p) => {
+      await p.goto("/tasks");
+      await p.getByText("Share or add a task").click();
+      await p.getByRole("button", { name: "Make a copy to share" }).click();
+      await expect(p.getByRole("button", { name: "Copy", exact: true })).toBeVisible();
+    },
+  },
+  { name: "chapter 3", visit: async (p) => { await p.goto("/baseline"); await expect(p.getByRole("dialog", { name: "Chapter 3: The Library Branch" })).toBeVisible(); } },
   { name: "more", visit: async (p) => { await p.goto("/more"); await expect(p.getByRole("link", { name: /Story gallery/ })).toBeVisible(); } },
   { name: "help", visit: async (p) => { await p.goto("/help"); await expect(p.getByRole("heading", { name: "Help" })).toBeVisible(); } },
   { name: "learn warm-up", visit: async (p) => { await p.goto("/learn"); await expect(p.getByRole("button", { name: "Skip these" })).toBeVisible(); } },

@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useSyncExternalStore } from "react";
-import { tasks } from "@/data";
 import { act, openToday, type TodayAction, type TodayState, type TodayStateV1 } from "@/lib/engine/today";
+import { allTasks } from "./library";
 import { persisted } from "./persisted";
 import { currentSettings } from "./settings";
 
@@ -43,14 +43,14 @@ export function useToday(): [TodayState | undefined, (action: TodayAction) => To
   const state = useSyncExternalStore(store.subscribe, current, () => undefined);
 
   useEffect(() => {
-    const opened = openToday(store.get(), tasks, localDay(), currentSettings().weights, clock());
+    const opened = openToday(store.get(), allTasks(), localDay(), currentSettings().weights, clock());
     if (opened !== store.get()) store.set(opened);
   }, []);
 
   const dispatch = useCallback((action: TodayAction) => {
     const now = current();
     if (!now) return undefined;
-    const next = act(now, action, tasks, localDay(), currentSettings().weights, clock());
+    const next = act(now, action, allTasks(), localDay(), currentSettings().weights, clock());
     store.set(next);
     return next;
   }, []);

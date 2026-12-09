@@ -13,6 +13,7 @@ import { useScreenVoice, type VoiceAction } from "@/lib/voice/screen-voice";
 import { useCanListen } from "@/lib/voice/use-voice";
 import { Announcer } from "./announcer";
 import { Button } from "./button";
+import { MOMENT_LINE, useChapterOnOpen } from "./chapter-on-open";
 import { FocusHeading, SceneCard } from "./scene-card";
 import { VoiceButton } from "./voice-button";
 
@@ -59,7 +60,13 @@ export function SubjectsScreen() {
   ]
     .filter(Boolean)
     .join(" ");
-  const voice = useScreenVoice({ line, actions, help: "Say the name of a subject, or say again to hear them." });
+  // Chapter 3, if Learn opened after an earlier baseline (it shows once ever).
+  const chapter = useChapterOnOpen("chapter-3");
+  const voice = useScreenVoice({
+    line: chapter.showing ? MOMENT_LINE : line,
+    actions: chapter.showing ? chapter.actions : actions,
+    help: "Say the name of a subject, or say again to hear them.",
+  });
 
   if (!courses || !ready) return null;
 
@@ -97,6 +104,7 @@ export function SubjectsScreen() {
         <p className="mt-8 text-small text-ink-soft">The lessons are samples for now. Educators will write and check the real ones.</p>
         {talk && <div className="mt-6">{talk}</div>}
       </SceneCard>
+      {chapter.moment}
       <Announcer text={voice.spoken} />
     </>
   );

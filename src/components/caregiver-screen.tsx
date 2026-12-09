@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { tasks, topics } from "@/data";
+import { topics } from "@/data";
+import { allTasks } from "@/lib/store/library";
 import { timeInWords, weekSentences, type Window } from "@/lib/engine/checkins";
 import { learnSentences, todaySentences } from "@/lib/engine/summary";
 import { useWeekPlan } from "@/lib/store/checkins";
@@ -135,7 +136,7 @@ function Overview({ onLock }: { onLock: () => void }) {
       </div>
 
       <Panel id="caregiver-steps" title="Everyday steps">
-        <Sentences lines={share.steps ? todaySentences(today, tasks, localDay(), name) : [notShared]} />
+        <Sentences lines={share.steps ? todaySentences(today, allTasks(), localDay(), name) : [notShared]} />
       </Panel>
 
       <Panel id="caregiver-learning" title="Learning">

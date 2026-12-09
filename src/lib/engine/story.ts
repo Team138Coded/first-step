@@ -50,6 +50,24 @@ export function momentAfter(prev: TodayState, next: TodayState, action: TodayAct
   return undefined;
 }
 
+/** Chapters 4 to 6 unlock by finished small things, never by days (DESIGN.md 7.5). */
+export const STORM_AT = 20;
+export const LETTER_AT = 35;
+export const FLIGHT_AT = 50;
+/** The finale comes earlier, at this many, once a learning path has started. */
+export const FLIGHT_WITH_PATH_AT = 40;
+
+/**
+ * The next chapter that `steps` finished small things have earned and the log has not shown,
+ * in story order, so a big jump (a seeded demo) still plays them one at a time. O(1).
+ */
+export function milestone(log: StoryLog, steps: number, pathStarted: boolean): MomentId | undefined {
+  if (steps >= STORM_AT && !log.seen["chapter-4"]) return "chapter-4";
+  if (steps >= LETTER_AT && !log.seen["chapter-5"]) return "chapter-5";
+  if ((steps >= FLIGHT_AT || (pathStarted && steps >= FLIGHT_WITH_PATH_AT)) && !log.seen["chapter-6"]) return "chapter-6";
+  return undefined;
+}
+
 /** A level up (Chapter 2 the first time) or a kind reset since Today was last open. */
 export function levelChange(log: StoryLog, state: TodayState): { moment?: MomentId; levels: Record<string, number> } {
   const levels = Object.fromEntries(Object.entries(state.mvt).map(([id, m]) => [id, m.level]));

@@ -1,9 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { tasks } from "@/data";
+import { useState } from "react";
+import { toTemplate } from "@/lib/engine/share";
+import type { Task } from "@/lib/engine/types";
+import { useAllTasks, useLibrary } from "@/lib/store/library";
 import { localDay, useTodaySnapshot } from "@/lib/store/today";
 import { cn } from "@/lib/utils";
+import { Button } from "./button";
 
 const FILLS = ["bg-peach", "bg-mint", "bg-sky", "bg-blush", "bg-lavender"];
 
@@ -13,6 +17,8 @@ const FILLS = ["bg-peach", "bg-mint", "bg-sky", "bg-blush", "bg-lavender"];
  */
 export function TasksScreen() {
   const state = useTodaySnapshot();
+  const tasks = useAllTasks();
+  const [library, , remove] = useLibrary();
   const today = state && state.day === localDay() ? state : undefined;
   return (
     <div className="mx-auto w-full max-w-page px-5 py-6 sm:px-0">
@@ -23,8 +29,9 @@ export function TasksScreen() {
           const done = today?.finishedToday.includes(task.id);
           const started = !done && !!today && today.lastStarted[task.id] === today.day;
           const status = done ? "Done today" : started ? "In progress" : "Not started";
+          const added = library?.tasks.some((t) => t.id === task.id);
           return (
-            <li key={task.id}>
+            <li key={task.id} className="flex flex-col gap-1">
               <Link
                 href="/today"
                 className={cn("flex min-h-24 items-center gap-4 rounded-[var(--radius-card)] p-5 text-ink sheet-edge", FILLS[i % FILLS.length])}
@@ -38,11 +45,117 @@ export function TasksScreen() {
                 </span>
                 <StateIcon state={done ? "done" : started ? "started" : "new"} />
               </Link>
+              {added && (
+                <Button variant="quiet" className="self-start" onClick={() => remove(task.id)}>
+                  Remove<span className="sr-only"> {task.name}</span>
+                </Button>
+              )}
             </li>
           );
         })}
       </ul>
+      <ShareTasks tasks={tasks} splits={state?.splits ?? {}} />
     </div>
+  );
+}
+
+const FIELD = "w-full min-w-0 border-2 border-ink bg-paper px-3 py-2 text-body text-on-paper";
+
+/**
+ * Task-library sharing (PRODUCT.md): copy a task as a template, with the smaller steps this
+ * person uses built in, or add a task someone else shared. Plain words, no story here.
+ */
+function ShareTasks({ tasks, splits }: { tasks: readonly Task[]; splits: Record<string, string[]> }) {
+  const [, add] = useLibrary();
+  const [chosen, setChosen] = useState(tasks[0]?.id ?? "");
+  const [made, setMade] = useState("");
+  const [pasted, setPasted] = useState("");
+  const [note, setNote] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  function make() {
+    const task = tasks.find((t) => t.id === chosen);
+    if (!task) return;
+    setMade(JSON.stringify(toTemplate(task, splits[task.id] ?? []), null, 2));
+    setCopied(false);
+  }
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(made);
+      setCopied(true);
+    } catch {
+      setCopied(false); // the text box is still there to select and copy by hand
+    }
+  }
+
+  function addPasted() {
+    const result = add(pasted);
+    setNote(result.ok ? `Added "${result.task.name}". It is at the end of your tasks.` : result.message);
+    if (result.ok) setPasted("");
+  }
+
+  return (
+    <details className="mt-8">
+      <summary className="flex min-h-12 cursor-pointer items-center font-bold text-accent underline decoration-2 underline-offset-4">
+        Share or add a task
+      </summary>
+      <div className="mt-4 flex flex-col gap-8">
+        <section aria-labelledby="share-heading" className="flex flex-col gap-3">
+          <h2 id="share-heading" className="font-bold">Share a task</h2>
+          <p>
+            This makes a copy of a task, with the smaller steps you use. Your name, your progress and your history are not
+            in it.
+          </p>
+          <label className="grid gap-1">
+            <span className="text-small text-ink-soft">Task to share</span>
+            <select value={chosen} onChange={(e) => setChosen(e.target.value)} className={cn(FIELD, "min-h-12")}>
+              {tasks.map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <div>
+            <Button onClick={make}>Make a copy to share</Button>
+          </div>
+          {made && (
+            <>
+              <label className="grid gap-1">
+                <span className="text-small text-ink-soft">The copy. Send all of it to the other person.</span>
+                <textarea readOnly value={made} rows={6} className={cn(FIELD, "font-mono text-small")} onFocus={(e) => e.currentTarget.select()} />
+              </label>
+              <div className="flex flex-wrap items-center gap-4">
+                <Button onClick={copy}>Copy</Button>
+                <a
+                  href={`data:application/json;charset=utf-8,${encodeURIComponent(made)}`}
+                  download={`${chosen}-task.json`}
+                  className="inline-flex min-h-12 items-center font-bold text-accent underline decoration-2 underline-offset-4"
+                >
+                  Save as a file
+                </a>
+              </div>
+              <p aria-live="polite">{copied ? "Copied." : ""}</p>
+            </>
+          )}
+        </section>
+        <section aria-labelledby="add-heading" className="flex flex-col gap-3">
+          <h2 id="add-heading" className="font-bold">Add a shared task</h2>
+          <label className="grid gap-1">
+            <span className="text-small text-ink-soft">Paste the copy someone sent you</span>
+            <textarea value={pasted} onChange={(e) => setPasted(e.target.value)} rows={6} className={cn(FIELD, "font-mono text-small")} />
+          </label>
+          <div>
+            <Button onClick={addPasted}>
+              Add this task
+            </Button>
+          </div>
+          <p aria-live="polite">{note}</p>
+          <p className="text-small text-ink-soft">Shared tasks are samples too, until a specialist reviews them.</p>
+        </section>
+      </div>
+    </details>
   );
 }
 

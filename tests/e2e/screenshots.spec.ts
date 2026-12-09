@@ -70,6 +70,30 @@ const SCREENS: { name: string; phase?: string; go: (p: Page) => Promise<void> }[
   { name: "walk-question", phase: "phase-5", go: async (p) => { await seedMathsWalk(p, "asking"); await p.goto("/learn/numbers"); await expect(p.getByRole("button", { name: "I need a break" })).toBeVisible(); } },
   { name: "walk-results", phase: "phase-5", go: async (p) => { await seedMathsWalk(p, "done"); await p.goto("/learn/numbers"); await expect(p.getByRole("list", { name: "What Wren found" })).toBeVisible(); } },
   { name: "characters", phase: "phase-6", go: async (p) => { await p.goto("/characters"); await expect(p.getByRole("heading", { name: "Characters", level: 1 })).toBeVisible(); } },
+  { name: "chapter3", phase: "phase-6", go: async (p) => { await p.goto("/baseline"); await expect(p.getByRole("dialog", { name: "Chapter 3: The Library Branch" })).toBeVisible(); } },
+  {
+    name: "storm",
+    phase: "phase-6",
+    go: async (p) => {
+      await p.addInitScript(() => {
+        const day = new Date().toLocaleDateString("en-CA");
+        const fresh = { done: {}, finishedToday: [], lastStarted: {}, mvt: {}, splits: {}, decay: {}, skips: {}, outcomes: {}, hours: {} };
+        localStorage.setItem("first-step-today", JSON.stringify({ version: 2, day, ...fresh, practice: { "earlier/step": 20 } }));
+      });
+      await p.goto("/today");
+      await expect(p.getByRole("dialog", { name: "Chapter 4: The Storm" })).toBeVisible();
+    },
+  },
+  {
+    name: "tasks-share",
+    phase: "phase-6",
+    go: async (p) => {
+      await p.goto("/tasks");
+      await p.getByText("Share or add a task").click();
+      await p.getByRole("button", { name: "Make a copy to share" }).click();
+      await expect(p.getByRole("button", { name: "Copy", exact: true })).toBeVisible();
+    },
+  },
   { name: "more", go: async (p) => { await p.goto("/more"); await expect(p.getByRole("heading", { name: "More" })).toBeVisible(); } },
 ];
 
