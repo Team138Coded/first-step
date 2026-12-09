@@ -37,6 +37,17 @@
   --lantern-rest: light-dark(#f3ecfb, #4b4170);
   --wing: light-dark(#b49de6, #8f78cc);
   --beak: light-dark(#f2b38a, #e9a477);
+  /* people (decorative art only): the same in light and dark, since a person's skin and hair
+     don't change with the theme. Sample options for review by disabled consultants (DESIGN.md 6). */
+  --skin-1: #f6dcc7;
+  --skin-2: #e8b896;
+  --skin-3: #c98e66;
+  --skin-4: #8d5a3b;
+  --skin-5: #5a3825;
+  --hair-1: #2b2321;
+  --hair-2: #6b4430;
+  --hair-3: #c9763c;
+  --hair-4: #d9d2c6;
 
   /* shape, space, motion */
   --radius-card: 24px;
@@ -87,6 +98,15 @@
   --lantern-rest: #000000;
   --wing: #000000;
   --beak: #000000;
+  --skin-1: #000000;
+  --skin-2: #000000;
+  --skin-3: #000000;
+  --skin-4: #000000;
+  --skin-5: #000000;
+  --hair-1: #000000;
+  --hair-2: #000000;
+  --hair-3: #000000;
+  --hair-4: #000000;
 }
 
 :root[data-theme="light"] {

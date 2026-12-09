@@ -10,11 +10,28 @@ const line = { stroke: "var(--ink)", strokeLinecap: "round", strokeLinejoin: "ro
 const outlined = { stroke: "var(--ink)", strokeWidth: 3 } as const;
 
 /**
- * Wren, drawn in code from art/wren-sheet.svg. Decorative: the words around her carry
- * the meaning, so she is aria-hidden. `idle` adds the slow blink and head tilt (Lively
- * movement only). A tap makes her blink; it does nothing else.
+ * Wren, drawn in code from art/wren-sheet.svg. Decorative by default: the words around her
+ * carry the meaning, so she is aria-hidden. Give `label` where she stands alone (the
+ * character sheet) and she becomes an image with that alt text. `idle` adds the slow blink
+ * and head tilt; `still` turns all movement off (reduced motion and Calm movement already do).
+ * `size` sets width and height in pixels; otherwise the className sizes her. A tap makes her
+ * blink; it does nothing else.
  */
-export function Wren({ mood = "calm", idle = false, className }: { mood?: WrenMood; idle?: boolean; className?: string }) {
+export function Wren({
+  mood = "calm",
+  idle = false,
+  still = false,
+  size,
+  label,
+  className,
+}: {
+  mood?: WrenMood;
+  idle?: boolean;
+  still?: boolean;
+  size?: number;
+  label?: string;
+  className?: string;
+}) {
   const [blinks, setBlinks] = useState(0);
   const tilt = mood === "curious" ? 8 : 0;
   const wings =
@@ -27,12 +44,14 @@ export function Wren({ mood = "calm", idle = false, className }: { mood?: WrenMo
   return (
     <svg
       viewBox="0 0 200 200"
-      aria-hidden="true"
+      width={size}
+      height={size}
+      {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
       focusable="false"
       className={cn("overflow-visible", className)}
       onPointerDown={() => setBlinks((n) => n + 1)}
     >
-      <g className={cn(idle && "wren-tilt")} style={{ transformOrigin: "100px 160px" }}>
+      <g className={cn(idle && !still && "wren-tilt")} style={{ transformOrigin: "100px 160px" }}>
         <g transform={`rotate(${tilt} 100 110)`}>
           <path d="M100 46 Q94 36 88 38 M100 46 Q104 34 112 36" {...line} strokeWidth={3} />
           <path d="M82 166 L82 178 M74 178 L90 178 M118 166 L118 178 M110 178 L126 178" {...line} strokeWidth={3.5} />
@@ -44,7 +63,7 @@ export function Wren({ mood = "calm", idle = false, className }: { mood?: WrenMo
           <circle cx="66" cy="116" r="8" fill="var(--peach)" />
           <circle cx="134" cy="116" r="8" fill="var(--peach)" />
           {/* A new key restarts the blink animation on each tap. */}
-          <g key={blinks} className={cn(idle || blinks ? "wren-blink" : undefined)} style={{ transformOrigin: "100px 98px" }}>
+          <g key={blinks} className={cn(!still && (idle || blinks) ? "wren-blink" : undefined)} style={{ transformOrigin: "100px 98px" }}>
             <Eyes mood={mood} />
           </g>
           <path d="M93 107 L107 107 L100 118 Z" fill="var(--beak)" stroke="var(--ink)" strokeWidth={2.5} strokeLinejoin="round" />

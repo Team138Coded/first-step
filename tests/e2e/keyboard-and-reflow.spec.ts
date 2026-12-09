@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { seedFinishedBaseline } from "./seed";
 
-const ROUTES = ["/", "/setup", "/baseline", "/subjects", "/learn/routines", "/today", "/learn", "/path", "/settings", "/caregiver", "/demo", "/design", "/tasks", "/more", "/help", "/story", "/first-hop", "/helper", "/learn/numbers"];
+const ROUTES = ["/", "/setup", "/baseline", "/subjects", "/learn/routines", "/today", "/learn", "/path", "/settings", "/caregiver", "/demo", "/design", "/tasks", "/more", "/help", "/story", "/first-hop", "/helper", "/learn/numbers", "/characters"];
 /** Routes that open only once the baseline is done. */
 const AFTER_BASELINE = ["/subjects", "/learn/routines", "/learn/numbers"];
 

@@ -145,3 +145,25 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
   a taller dusk frame on phones so the bubble never covers the lanterns. The Chapter 3 story moment
   (Learn opened for the first time) is left for the story pass in Phase 6; the walk already shows
   Wren's baseline line.
+
+## Phase 6, step 1 results (characters)
+
+- `wren.tsx`: kept from Phase 3 (five expressions, slow blink and head tilt). New props: `size`,
+  `label` (alt text; without it she stays decorative and hidden from screen readers) and `still`
+  (no movement; reduced motion and Calm movement already turn it off).
+- `characters/neighbours.tsx`: Owl, Sparrow, Heron and Magpie, drawn like Wren, each holding the
+  thing of its branch (a letter, seeds, nothing for Heron, a coin with no number on it).
+- `characters/person.tsx`: one person drawing with layers (skin tone, hair and hair colour, glasses,
+  hearing aid, wheelchair or cane, comfort object, clothes) and plain-word alt text. The Keeper uses
+  it; the Helper is the same drawing, waving. The dusk scene's Helper now uses it too.
+- `/characters` (not in the nav, not indexed, like `/design`): the character sheet for review, with
+  the Keeper builder. Screenshots in `docs/screenshots/phase-6`.
+- Tests: `tests/characters.test.ts` (every character file under 15 KB, token colours only, alt text
+  for every builder option); `/characters` added to the a11y and keyboard and reflow suites.
+- Rulings: the Neighbours are the birds in DESIGN.md 6 and 7.2 (Owl, Sparrow, Heron, Magpie), not the
+  Baker, Gardener, Postie and Shopkeeper in Prompt G, which come from the older house theme. The Keeper
+  builder lives only on the character sheet: DESIGN.md 6 keeps it out of the app until disabled
+  consultants review the options. Skin and hair colours are new art tokens; they stay the same in
+  light and dark, and go black with a white outline in high contrast. Prompt G's scenes (door,
+  hallway, rooms, house at night) are also from the house theme; the dusk tree replaces them, and the
+  next scene work waits for the owners' approval of the characters.

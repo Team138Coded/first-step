@@ -69,6 +69,7 @@ const SCREENS: { name: string; phase?: string; go: (p: Page) => Promise<void> }[
   { name: "walk-intro", phase: "phase-5", go: async (p) => { await seedFinishedBaseline(p); await p.goto("/learn/numbers"); await expect(p.getByRole("button", { name: "Start the walk" })).toBeVisible(); } },
   { name: "walk-question", phase: "phase-5", go: async (p) => { await seedMathsWalk(p, "asking"); await p.goto("/learn/numbers"); await expect(p.getByRole("button", { name: "I need a break" })).toBeVisible(); } },
   { name: "walk-results", phase: "phase-5", go: async (p) => { await seedMathsWalk(p, "done"); await p.goto("/learn/numbers"); await expect(p.getByRole("list", { name: "What Wren found" })).toBeVisible(); } },
+  { name: "characters", phase: "phase-6", go: async (p) => { await p.goto("/characters"); await expect(p.getByRole("heading", { name: "Characters", level: 1 })).toBeVisible(); } },
   { name: "more", go: async (p) => { await p.goto("/more"); await expect(p.getByRole("heading", { name: "More" })).toBeVisible(); } },
 ];
 
