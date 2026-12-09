@@ -122,12 +122,10 @@ function ShareTasks({ tasks, splits }: { tasks: readonly Task[]; splits: Record<
           </div>
           {made && (
             <>
-              <label className="grid gap-1">
-                <span className="text-small text-ink-soft">The copy. Send all of it to the other person.</span>
-                <textarea readOnly value={made} rows={6} className={cn(FIELD, "font-mono text-small")} onFocus={(e) => e.currentTarget.select()} />
-              </label>
               <div className="flex flex-wrap items-center gap-4">
-                <Button onClick={copy}>Copy</Button>
+                <Button variant="primary" onClick={copy}>
+                  Copy
+                </Button>
                 <a
                   href={`data:application/json;charset=utf-8,${encodeURIComponent(made)}`}
                   download={`${chosen}-task.json`}
@@ -136,7 +134,11 @@ function ShareTasks({ tasks, splits }: { tasks: readonly Task[]; splits: Record<
                   Save as a file
                 </a>
               </div>
-              <p aria-live="polite">{copied ? "Copied." : ""}</p>
+              <p aria-live="polite">{copied ? "Copied. Send it to the other person." : ""}</p>
+              <label className="grid gap-1">
+                <span className="text-small text-ink-soft">Or select all of this text and copy it yourself</span>
+                <textarea readOnly value={made} rows={3} className={cn(FIELD, "font-mono text-small")} onFocus={(e) => e.currentTarget.select()} />
+              </label>
             </>
           )}
         </section>

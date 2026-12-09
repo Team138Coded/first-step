@@ -221,3 +221,7 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
   either, so every word stays on the sheet. Reduced motion keeps Wren still, as on Today.
 - Deleted `paper-stage.tsx` and `stage.tsx`; uninstalled `three`, `@react-three/fiber`,
   `@react-three/drei` and `@types/three`. The flat fallback with its ad-hoc colour went with them.
+- Critique pass on the new screens (taste-skill is built for marketing sites, so only its app-relevant
+  checks were used; DESIGN.md wins): on phones the lesson's dusk scene is lower (`short`), so more of
+  the idea shows above the action band; in sharing, Copy (now the primary button) and Save as a file
+  come before the raw text, which is labelled as the manual fallback.

@@ -23,6 +23,7 @@ export function DuskScene({
   bubble,
   night = false,
   helper = false,
+  short = false,
   className,
 }: {
   lit?: number;
@@ -32,6 +33,8 @@ export function DuskScene({
   night?: boolean;
   /** The Helper, the friend at the foot of the tree, waving (DESIGN.md 7.2). */
   helper?: boolean;
+  /** A lower frame on phones, for screens whose text needs the room (a lesson). */
+  short?: boolean;
   className?: string;
 }) {
   const id = useId();
@@ -44,7 +47,7 @@ export function DuskScene({
     <div className={cn("relative w-full overflow-hidden", className)}>
       {/* The whole scene always shows, centred at the top; sky, hill and branch run on past its edges.
           With a line to say, the frame is taller so the bubble sits on the hill, below the lanterns. */}
-      <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMin meet" overflow="visible" aria-hidden="true" focusable="false" className={cn("block w-full", bubble ? (long ? "h-72 sm:h-60" : "h-60") : "h-44 sm:h-52")}>
+      <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMin meet" overflow="visible" aria-hidden="true" focusable="false" className={cn("block w-full", bubble ? (long ? "h-72 sm:h-60" : "h-60") : short ? "h-32 sm:h-52" : "h-44 sm:h-52")}>
         <defs>
           <linearGradient id={`${id}sky`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="var(--sky-top)" />

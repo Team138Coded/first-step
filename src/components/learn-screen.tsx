@@ -250,7 +250,7 @@ export function LearnScreen() {
   return (
     <Frame spoken={spoken}>
       {/* The dusk scene (DESIGN.md 10): a lantern for each idea done in this lesson. Decorative; the sheet below says everything. */}
-      <DuskScene {...sceneFor(stage)} idle={!reduce} className="-mx-6 w-auto sm:-mx-12" />
+      <DuskScene {...sceneFor(stage)} short idle={!reduce} className="-mx-6 w-auto sm:-mx-12" />
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={stageKey(stage)}

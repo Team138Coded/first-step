@@ -6,7 +6,7 @@ test("share a task as a copy, add it back, then remove it", async ({ page }) => 
   await page.getByText("Share or add a task").click();
   await page.getByLabel("Task to share").selectOption({ label: "Make breakfast" });
   await page.getByRole("button", { name: "Make a copy to share" }).click();
-  const copy = await page.getByLabel("The copy. Send all of it to the other person.").inputValue();
+  const copy = await page.getByLabel("Or select all of this text and copy it yourself").inputValue();
   expect(JSON.parse(copy).kind).toBe("first-step-template");
 
   await page.getByLabel("Paste the copy someone sent you").fill(copy);
