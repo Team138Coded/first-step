@@ -104,3 +104,25 @@ test("caregiver view: a PIN, then plain sentences with not a single number", asy
   await page.getByRole("button", { name: "Open" }).click();
   await expect(page.getByRole("heading", { name: "How things are going for Sam" })).toBeVisible();
 });
+
+// DESIGN.md 11: easy export and delete, kept in this browser only.
+test("save a copy of my data, then delete it all after one plain question", async ({ page }) => {
+  await page.goto("/today");
+  await page.getByRole("button", { name: "Done", exact: true }).click();
+  await page.goto("/settings");
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Save a copy of my data" }).click();
+  const file = await download;
+  expect(file.suggestedFilename()).toBe("first-step-my-data.json");
+
+  await page.getByRole("button", { name: "Delete all my data" }).click();
+  await expect(page.getByRole("button", { name: "Keep my data" })).toBeFocused();
+  await page.getByRole("button", { name: "Keep my data" }).click();
+  expect(await page.evaluate(() => localStorage.getItem("first-step-today"))).not.toBeNull();
+
+  await page.getByRole("button", { name: "Delete all my data" }).click();
+  await page.getByRole("button", { name: "Yes, delete everything" }).click();
+  await page.waitForURL((url) => url.pathname === "/" || url.pathname === "/onboarding" || url.pathname === "/setup");
+  const left = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("first-step-") && k !== "first-step-theme"));
+  expect(left).toEqual([]);
+});

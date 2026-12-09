@@ -22,6 +22,7 @@ in the scheduler, k = check-ins, d = slots per check-in (7 days of 15-minute slo
 | 7. Inference | `infer` | O(V) | O(V) |
 | 7. Fringe | `fringe` | O(V + E) | O(V) |
 | 7. Learning path (Kahn + min-heap) | `learningPath` | O((V + E) log V) | O(V + E) |
+| Sharing (Part A) | `toTemplate`, `readTemplate` (`src/lib/engine/share.ts`) | O(V + E) | O(V + E) |
 
 The Today reducer (`src/lib/engine/today.ts`) rebuilds a task's personal DAG and frontier on each
 action, O(V + E) per task plus O(N log N) for the heap. With a few tasks of under 20 steps this is

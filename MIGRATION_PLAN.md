@@ -192,3 +192,22 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
   branch" moment have no milestone numbers in DESIGN.md, so they are not built; the owners decide
   when they come. Real-user testing (co-design, DESIGN.md 7.7) cannot be done by Claude Code and is
   still a release gate.
+
+## Phase 7 results (hardening and report evidence; Prompt H)
+
+- REPORT_EVIDENCE.md: algorithm table with complexity, correctness arguments and tests; CLI demo
+  excerpt; a fresh benchmark run; test totals; the accessibility pass; Lighthouse accessibility and
+  performance; screenshot index; the PRODUCT.md "Done when" list with evidence; and what could not
+  be verified.
+- Settings has a "Your data" section (DESIGN.md 11: easy export and delete): save a copy of every
+  `first-step-*` key as a file, or delete them all after one plain question. Tested in
+  `tests/e2e/settings.spec.ts`.
+- New `tests/e2e/screen-reader.spec.ts`: with a screen reader on, the app voice never speaks by
+  itself and the live region carries the words; with reduced motion, no endless animation runs on
+  Today.
+- `scripts/lighthouse.mjs` falls back to the installed Chrome when Playwright's Chromium is missing,
+  and `CATEGORY=performance` reports timings. `.claude/launch.json` has a production server on 3001.
+- Rulings: Lighthouse performance is 49 to 90 on a simulated slow phone; the three.js paper stage
+  (948 KB chunk) on Learn and the demo is the biggest cost. DESIGN.md 12 rules out three.js, so
+  replacing it with SVG is flagged for the owners, not done. Playwright's bundled Chromium is missing
+  from D:\ms-playwright; tests run with `-c playwright.chrome.config.ts` (installed Chrome).

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { SettingsForm } from "./settings-form";
+import { YourData } from "./your-data";
 
 export function SettingsScreen() {
   return (
@@ -19,6 +20,7 @@ export function SettingsScreen() {
       <div className="mt-10">
         <SettingsForm />
       </div>
+      <YourData />
       <p className="mt-16 text-small text-ink-soft">
         For a caregiver or support worker:{" "}
         <Link href="/caregiver" className="inline-flex min-h-12 items-center font-bold text-fold-deep underline decoration-2 underline-offset-4">
