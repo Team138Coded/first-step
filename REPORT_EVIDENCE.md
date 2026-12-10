@@ -117,6 +117,8 @@ Node v24.19.0, 2026-12-09
 | Playwright, final full run on the finished branch (2026-12-10) | 16 | 722 (398 run, 324 skipped) | all pass |
 | Playwright, full run after voice matching and Wren's movement (2026-12-10, `PORT=3100`) | 17 | 730 (406 run, 324 skipped) | 405 pass; 1 failed once: the /design axe check timed out waiting for the page on a slow machine (the run took 58 min); it then passed 12 of 12 over three repeats |
 | Vitest after voice matching | 38 | 747 | all pass |
+| Playwright, full run after the microphone stays on and the help-line loop fix (2026-12-11, `PORT=3100`) | 17 | 738 (414 run, 324 skipped) | 411 pass; 3 failed while another install loaded the machine (demo, learn reply, path stone); those three specs then passed 66 of 66 over three repeats |
+| Vitest after the help-line loop fix | 39 | 752 | all pass |
 | Screenshots for Phase 6 (`SHOTS=1`) | 1 | 18 | all pass |
 
 Lint (`npx eslint .`) and types (`npx tsc --noEmit`) are clean. Line coverage is not measured: the

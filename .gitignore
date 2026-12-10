@@ -51,3 +51,8 @@ next-env.d.ts
 
 # Brainstorm mockups (local only)
 /.superpowers/
+
+# Walkthrough video build
+video/node_modules/
+video/build/
+output/
