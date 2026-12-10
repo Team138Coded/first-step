@@ -26,14 +26,14 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
 | `src/lib/claude-lesson.ts`, `src/app/api/lesson` | ADAPT | Off by default behind a developer flag; sample lesson files are the source | spec 7 | 5 |
 | `src/app/globals.css` | REPLACE tokens (done) | DESIGN 3 tokens in light, dark and high contrast; old names alias the new ones until every screen is rebuilt. `scripts/contrast.ts` checks 45 pairs | DESIGN 3 | 3 |
 | `src/components/paper-stage.tsx`, `stage.tsx` | REPLACED (Phase 7, owner OK 2026-12-09) | Learn and the demo now use `dusk-scene.tsx` + `wren.tsx` like every other story screen; both files deleted | spec 10, 12 | 7 |
-| `src/components/piece.tsx` | REPLACE (in progress) | Today uses the white sheet now; demo, learn and path still use pieces | spec 6 | 3-6 |
-| `src/components/scene-card.tsx` | ADAPT | Card over a blurred still; same idea over the SVG scene | spec 6 | 3 |
+| `src/components/piece.tsx` | REPLACED (owner OK 2026-12-10) | Learn, the demo and `/design` use the flat white `Card`; Path is the tree at night with lanterns; file deleted | spec 6, DESIGN 10.10 | 7 |
+| `src/components/scene-card.tsx` | ADAPTED | Low dusk scene on top, white sheet below (DESIGN.md 10) | spec 6 | 7 |
 | `src/components/welcome-screen.tsx` | ADAPT | "The door"; becomes Chapter 0, The Lowest Branch | spec 5 | 3 |
 | other `src/components/*` | ADAPT | Restyle to tokens; story words only in story moments | DESIGN 5, 10 | 3–6 |
 | `src/experience/scene-layer.tsx`, `scenes.ts` | REPLACED (owner OK 2026-12-10) | `Story` and `SceneCard` now use the dusk scene and the white sheet (DESIGN.md 10); both files deleted | spec 6, 10 | 7 |
 | `src/experience/story.tsx`, `mode.ts`, `use-experience.ts` | KEEP | Beat layout and modes; Movement maps Lively/Calm/Step onto them | DESIGN 9 | 3 |
 | `src/app/onboarding` | KEEP | Redirect to `/setup` for old links | — | — |
-| `src/app/design` | ADAPT | Style page of paper pieces; becomes the token and component page | DESIGN 3, 5 | 3 |
+| `src/app/design` | ADAPTED | Shows the card, the lanterns, type and colour tokens; no paper pieces | DESIGN 3, 5 | 7 |
 | `src/app/*` other routes | ADAPT; add `/tasks` (done) | Today, setup, settings, caregiver, learn, path, baseline, subjects, demo stay. New: `/tasks`, `/more`, `/help`, `/story`, `/first-hop` | DESIGN 10 | 3–6 |
 | `src/components/nav-links.tsx`, `shell.tsx` | ADAPT (done) | Header links became the bottom tab bar: Today, Tasks, Learn, Path, More | DESIGN 5 | 3 |
 | `src/components/today-screen.tsx` | ADAPT (done) | Same reducer and voice loop; now the dusk scene and white sheet, Step n of m, Repeat, Help, Why this step?, job complete, story moments | DESIGN 10.2-10.5 | 3 |
@@ -279,3 +279,18 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
   The photo tests now check the dusk scene: Moving makes Wren blink, less motion stops her, and
   the door's scene is SVG hidden from screen readers. Screenshots: `welcome`, `baseline-intro`,
   `baseline-question`, `subjects`, `lesson-start` in `docs/screenshots/phase-7`.
+
+## Paper pieces replaced by cards and the tree at night (owner approved 2026-12-10)
+
+- Learn and the demo show each step, question and idea on a flat white `Card` (24px radius, ink
+  edge in high contrast). Nothing is tilted and there is no indigo tab. The demo's path shows each
+  subject with its state as a word.
+- Path (DESIGN.md 10.10) is the dusk scene at night with one lantern lit per familiar subject, and
+  an ordered list of buttons below. Owner-approved mapping from the engine's states to the lantern
+  words: comfortable is lit, the next lesson is current, growing is resting, the rest are ahead.
+  Buttons read "Animal names, lit" and so on (`lanternWord`, `stoneLabel` in `src/lib/engine/path.ts`).
+  Tapping still opens the details and the lesson button.
+- `piece.tsx` deleted. `.paper-cut` and `.paper-lift` stay: the caregiver and settings screens
+  still use them as plain soft-card helpers.
+- Tests changed with approval: Path labels (`up next`, `growing now`, `comfortable`, `next when
+  you're ready`) became `current`, `current`, `lit`, `ahead`. Screenshot `path` added to phase 7.

@@ -32,16 +32,17 @@ async function doLesson(page: Page) {
 test("the path grows as lessons are completed", async ({ page }) => {
   await page.goto("/path");
   await expect(stones(page)).toHaveCount(5);
-  await expect(page.getByRole("button", { name: "Animal names, up next" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Animal names, current" })).toBeVisible();
   await expect(page.getByRole("button", { name: /Where animals live/ })).toHaveCount(0);
 
   await page.goto("/learn");
   await page.getByRole("button", { name: "Skip these" }).click();
   await doLesson(page);
 
-  // One lesson in: Animal names is growing, but not yet comfortable.
+  // One lesson in: Animal names is growing, but not yet comfortable, so its lantern isn't lit.
   await page.goto("/path");
-  await expect(page.getByRole("button", { name: "Animal names, growing now" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Animal names, current" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /, lit$/ })).toHaveCount(0);
   await expect(stones(page)).toHaveCount(5);
 
   await page.goto("/learn");
@@ -50,7 +51,7 @@ test("the path grows as lessons are completed", async ({ page }) => {
 
   // Two lessons in: it's comfortable, and the doors it opened are on the path.
   await page.goto("/path");
-  await expect(page.getByRole("button", { name: "Animal names, comfortable" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Animal names, lit" })).toBeVisible();
   await expect(page.getByRole("button", { name: /^Where animals live, / })).toBeVisible();
   await expect(page.getByRole("button", { name: /^What animals eat, / })).toBeVisible();
   await expect(stones(page)).toHaveCount(7);
@@ -58,7 +59,7 @@ test("the path grows as lessons are completed", async ({ page }) => {
 
 test("tapping a stone opens it, and its lesson is one tap away", async ({ page }) => {
   await page.goto("/path");
-  const stone = page.getByRole("button", { name: "Sun and rain, next when you're ready" });
+  const stone = page.getByRole("button", { name: "Sun and rain, ahead" });
   await expect(stone).toHaveAttribute("aria-expanded", "false");
   await stone.click();
   await expect(stone).toHaveAttribute("aria-expanded", "true");

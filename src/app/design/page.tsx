@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Button } from "@/components/button";
-import { PIECE_TILT, Piece, pieceShape } from "@/components/piece";
+import { Card } from "@/components/card";
+import { Lantern } from "@/components/path-screen";
 import { VoiceButton } from "@/components/voice-button";
 import { cn } from "@/lib/utils";
 
@@ -16,24 +17,21 @@ const MODES = [
 ] as const;
 
 const PATH = [
-  { name: "Animals", state: "known", note: "Comfortable: filled" },
-  { name: "Habitats", state: "growing", note: "Growing: a solid ink edge" },
-  { name: "Seasons", state: "now", note: "Up now: the indigo tab" },
-  { name: "Weather", state: "next", note: "Next, when ready: dashed edge" },
+  { name: "Animals", word: "lit", note: "Lit: feels familiar" },
+  { name: "Seasons", word: "current", note: "Current: the next lesson, with a glow" },
+  { name: "Habitats", word: "resting", note: "Resting: growing, a soft fill" },
+  { name: "Weather", word: "ahead", note: "Ahead: a dashed edge" },
 ] as const;
 
 const COLOURS = [
   { token: "board", use: "Kraft board: the page", swatch: "bg-board border-2 border-ink" },
-  { token: "sheet", use: "Paper pieces: panels and controls", swatch: "bg-sheet border-2 border-ink" },
+  { token: "sheet", use: "Panels and controls", swatch: "bg-sheet border-2 border-ink" },
   { token: "paper", use: "Pulp white: the current step", swatch: "bg-paper border-2 border-ink" },
   { token: "ink", use: "Body and headline text", swatch: "bg-ink" },
   { token: "ink-soft", use: "Secondary text", swatch: "bg-ink-soft" },
   { token: "fold", use: "Indigo: the crank, links, focus", swatch: "bg-fold" },
   { token: "fold-deep", use: "Links, pressed states", swatch: "bg-fold-deep" },
 ];
-
-// Offsets so the five pieces sit as if placed by hand, not on a grid.
-const DRIFT = ["mt-0", "mt-6", "mt-2", "mt-8", "mt-3"];
 
 export default function DesignPage() {
   return (
@@ -62,9 +60,9 @@ function Pool({ scheme, name, className }: (typeof MODES)[number]) {
       </h2>
 
       <Part id={id("today")} pool={id("mode")} title="The current step">
-        <Piece state="now" shape={1}>
-          Open the fridge
-        </Piece>
+        <Card>
+          <span className="text-step font-bold">Open the fridge</span>
+        </Card>
         <div className="mt-8 flex flex-wrap items-end justify-between gap-6">
           <div className="flex flex-col items-start gap-4">
             <Button variant="primary">I did it</Button>
@@ -90,35 +88,12 @@ function Pool({ scheme, name, className }: (typeof MODES)[number]) {
         </dl>
       </Part>
 
-      <Part id={id("shapes")} pool={id("mode")} title="Five hand-placed tilts">
-        <ul className="flex flex-col gap-4">
-          {/* Three pieces, then two set off to the side: a procession, not a gallery row. */}
-          {[DRIFT.slice(0, 3), DRIFT.slice(3)].map((row, r) => (
-            <li key={r} className={cn(r === 1 && "sm:ml-16")}>
-              <ul className="flex flex-wrap items-start gap-4">
-                {row.map((drift, j) => {
-                  const i = r * 3 + j;
-                  return (
-                    <li key={drift} className={drift}>
-                      <Piece size="small" shape={pieceShape(i)}>
-                        Shape {i + 1}
-                      </Piece>
-                    </li>
-                  );
-                })}
-              </ul>
-            </li>
-          ))}
-        </ul>
-      </Part>
-
-      <Part id={id("path")} pool={id("mode")} title="Pieces on the path">
+      <Part id={id("path")} pool={id("mode")} title="Lanterns on the path">
         <ol className="grid grid-cols-1 gap-6">
-          {PATH.map((stone, i) => (
-            <li key={stone.name} className={cn("flex flex-wrap items-center gap-x-6 gap-y-2", i === 1 && "sm:ml-16")}>
-              <Piece size="small" state={stone.state} shape={pieceShape(i + 2)}>
-                {stone.name}
-              </Piece>
+          {PATH.map((stone) => (
+            <li key={stone.name} className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <Lantern word={stone.word} />
+              <span className="font-bold">{stone.name}</span>
               <span className="text-small text-ink-soft">{stone.note}</span>
             </li>
           ))}
@@ -138,9 +113,9 @@ function Pool({ scheme, name, className }: (typeof MODES)[number]) {
 
       <Part id={id("colour")} pool={id("mode")} title="Colour">
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {COLOURS.map((colour, i) => (
+          {COLOURS.map((colour) => (
             <li key={colour.token} className="flex items-center gap-4">
-              <span aria-hidden className={cn("size-12 shrink-0", PIECE_TILT[pieceShape(i)], colour.swatch)} />
+              <span aria-hidden className={cn("size-12 shrink-0 rounded-[var(--radius-card)]", colour.swatch)} />
               <span className="min-w-0">
                 <span className="block font-bold">{colour.token}</span>
                 <span className="block text-small text-ink-soft">{colour.use}</span>

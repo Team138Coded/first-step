@@ -54,8 +54,17 @@ export function pathStones(topics: readonly Topic[], m: Mastery, counts: FormatC
 }
 
 /** How a piece reads aloud and to screen readers: "Animals, comfortable". */
+/**
+ * The lantern word for a stone on the tree at night (DESIGN.md 10.10; mapping approved by the
+ * owners 2026-12-10): comfortable is lit, the next lesson is current, growing is resting, and
+ * the rest are ahead.
+ */
+export type LanternWord = "lit" | "current" | "resting" | "ahead";
+export function lanternWord(stone: PathStone): LanternWord {
+  if (stone.now) return "current";
+  return stone.state === "comfortable" ? "lit" : stone.state === "growing" ? "resting" : "ahead";
+}
+
 export function stoneLabel(stone: PathStone): string {
-  if (stone.now) return `${stone.topic.name}, ${stone.state === "growing" ? "growing now" : "up next"}`;
-  if (stone.state === "next") return `${stone.topic.name}, next when you're ready`;
-  return `${stone.topic.name}, ${stone.state}`;
+  return `${stone.topic.name}, ${lanternWord(stone)}`;
 }

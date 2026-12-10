@@ -3,18 +3,18 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { topics } from "@/data";
-import { pathStones, stoneLabel, type PathStone } from "@/lib/engine/path";
+import { lanternWord, pathStones, stoneLabel, type LanternWord, type PathStone } from "@/lib/engine/path";
 import { useLearn } from "@/lib/store/learn";
 import { useSettings } from "@/lib/store/settings";
 import { cancelSpeech, speak } from "@/lib/voice/speak";
 import { cn } from "@/lib/utils";
 import { Button } from "./button";
-import { PIECE_TILT, Piece, pieceShape } from "./piece";
+import { DuskScene } from "./dusk-scene";
 
 const lower = (name: string) => name.charAt(0).toLowerCase() + name.slice(1);
 const joinNames = (names: string[]) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
 
-/** What a piece holds, in one plain line. */
+/** What a lantern means, in one plain line. */
 function detailFor(stone: PathStone): string {
   if (stone.state === "comfortable") return `You know ${lower(stone.topic.name)} well.`;
   if (stone.now) return "This is your next lesson.";
@@ -22,13 +22,26 @@ function detailFor(stone: PathStone): string {
   return `This opens once you know ${joinNames(stone.waitingOn.map((t) => lower(t.name)))} well.`;
 }
 
-/**
- * The stones follow a gentle S-curve down the water. The curve is only CSS: underneath
- * it's an ordered list of buttons, so screen readers hear "Animals, comfortable" in order.
- */
-function curve(index: number): string {
-  const along = (Math.sin(index * 0.6 - 0.8) + 1) / 2; // 0 to 1, a slow sway back and forth
-  return `max(0px, calc((100% - 15rem) * ${along.toFixed(3)}))`;
+/** A small lantern beside each subject, matching the tree. The word next to it says the same. */
+export function Lantern({ word }: { word: LanternWord }) {
+  const on = word === "lit" || word === "current";
+  return (
+    <svg viewBox="0 0 40 48" aria-hidden="true" focusable="false" className="size-10 shrink-0">
+      {word === "current" && <circle cx="20" cy="26" r="19" fill="var(--lantern-lit)" opacity="0.35" />}
+      <line x1="20" y1="2" x2="20" y2="12" stroke="var(--ink)" strokeWidth="2" />
+      <rect
+        x="11"
+        y="12"
+        width="18"
+        height="26"
+        rx="8"
+        fill={on ? "var(--lantern-lit)" : word === "resting" ? "var(--lantern-rest)" : "none"}
+        stroke="var(--ink)"
+        strokeWidth="2"
+        strokeDasharray={word === "ahead" ? "4 3" : undefined}
+      />
+    </svg>
+  );
 }
 
 export function PathScreen() {
@@ -54,38 +67,32 @@ export function PathScreen() {
   }
 
   return (
-    <Frame>
-      {/* One crank line runs the length of the procession; each subject hangs off it on an arm. */}
-      <ol className="relative mx-auto mt-8 grid max-w-4xl grid-cols-1 gap-y-5 overflow-x-clip pb-3 before:absolute before:inset-y-3 before:left-3 before:w-1 before:bg-ink before:content-['']">
-        {stones.map((stone, i) => {
+    <Frame lit={stones.filter((s) => s.state === "comfortable").length}>
+      {/* An ordered list of buttons, so screen readers hear "Animal names, lit" in order. */}
+      <ol className="mt-8 grid grid-cols-1 gap-3">
+        {stones.map((stone) => {
           const id = `stone-${stone.topic.id}`;
           const isOpen = open === stone.topic.id;
-          const shape = pieceShape(i);
+          const word = lanternWord(stone);
           return (
-            <li key={stone.topic.id} className="relative pr-2" style={{ paddingLeft: `calc(2.75rem + ${curve(i)})` }}>
-              <span
-                aria-hidden
-                className={cn("absolute left-3 h-1 bg-ink", stone.now ? "top-[3.4rem]" : "top-[2.4rem]")}
-                style={{ width: `calc(1.75rem + ${curve(i)})` }}
-              />
-              <span
-                aria-hidden
-                className={cn("absolute left-[0.3rem] size-5 rounded-full border-[3px] border-ink bg-paper", stone.now ? "top-[2.9rem]" : "top-[1.9rem]")}
-              />
+            <li key={stone.topic.id}>
               <button
                 type="button"
-                // Starts with the visible name, so "click Animal names" works for voice control too.
+                // Starts with the visible name and holds the visible word, so voice control and axe agree.
                 aria-label={stoneLabel(stone)}
                 aria-expanded={isOpen}
                 aria-controls={`${id}-detail`}
                 onClick={() => tap(stone)}
-                className={cn("block max-w-full text-left", PIECE_TILT[shape])}
+                className={cn(
+                  "flex min-h-14 w-full flex-wrap items-center gap-x-4 gap-y-1 rounded-[var(--radius-card)] px-4 py-2 text-left",
+                  word === "ahead" ? "border-2 border-dashed border-ink-soft" : "sheet-edge bg-card shadow-[0_2px_8px_var(--shadow-ink)]",
+                )}
               >
-                <Piece inline size="small" shape={shape} state={stone.now ? "now" : stone.state === "comfortable" ? "known" : stone.state}>
-                  {stone.topic.name}
-                </Piece>
+                <Lantern word={word} />
+                <span className="min-w-0 font-bold">{stone.topic.name}</span>{" "}
+                <span className="ml-auto text-ink-soft">{word}</span>
               </button>
-              <div id={`${id}-detail`} hidden={!isOpen} className="mt-3 max-w-xs">
+              <div id={`${id}-detail`} hidden={!isOpen} className="mt-3 px-4">
                 <p>{detailFor(stone)}</p>
                 {stone.ready && (
                   <Button className="mt-3" onClick={() => learnAbout(stone)}>
@@ -101,14 +108,20 @@ export function PathScreen() {
   );
 }
 
-function Frame({ children }: { children?: React.ReactNode }) {
+/** The tree at night (DESIGN.md 10.10): a lantern lit for each subject that feels familiar, and the list on the sheet. */
+function Frame({ lit = 0, children }: { lit?: number; children?: React.ReactNode }) {
   return (
-    <div className="w-full px-6 pt-2 pb-16 sm:px-12">
-      <h1 className="pt-6 text-display font-bold">Your path</h1>
-      <p className="mt-3 max-w-prose text-ink-soft">
-        Filled pieces feel familiar. Outlined ones are growing. Dashed ones are next. The one with the indigo tab is up now.
-      </p>
-      {children}
+    <div className="flex flex-1 flex-col">
+      <DuskScene night lit={lit} />
+      <div className="relative z-10 -mt-5 flex-1 rounded-t-[var(--radius-lg)] bg-card px-5 py-8 text-ink shadow-[0_-4px_16px_var(--shadow-ink)] sm:px-10">
+        <div className="mx-auto w-full max-w-prose">
+          <h1 className="text-display font-bold">Your path</h1>
+          <p className="mt-3 text-ink-soft">
+            Each lantern is a subject. Lit ones feel familiar. Current is your next lesson. Resting ones are growing. Ahead ones come later.
+          </p>
+          {children}
+        </div>
+      </div>
     </div>
   );
 }

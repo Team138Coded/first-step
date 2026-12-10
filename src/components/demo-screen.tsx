@@ -9,7 +9,8 @@ import { pathStones, type PathStone } from "@/lib/engine/path";
 import { useLessMotion } from "@/lib/store/settings";
 import { Button } from "./button";
 import { DuskScene } from "./dusk-scene";
-import { Piece, pieceShape } from "./piece";
+import { Card } from "./card";
+import { cn } from "@/lib/utils";
 
 // Built once from the real rules. Pure and the same for every visitor.
 const FRAMES = demoFrames(tasks, topics);
@@ -51,9 +52,9 @@ export function DemoScreen() {
             transition={fade}
             className="flex justify-center"
           >
-            <Piece state="now" shape={pieceShape(index)} className="min-w-0 flex-1">
-              {frame.step}
-            </Piece>
+            <Card className="min-w-0 flex-1">
+              <span className="text-step font-bold">{frame.step}</span>
+            </Card>
           </motion.div>
         </AnimatePresence>
       </div>
@@ -93,7 +94,7 @@ export function DemoScreen() {
         </h2>
         <ol className="mt-4 flex flex-wrap items-start gap-3">
           <AnimatePresence initial={false}>
-            {stones.map((stone, i) => (
+            {stones.map((stone) => (
               <motion.li
                 key={stone.topic.id}
                 layout={!reduce}
@@ -101,11 +102,16 @@ export function DemoScreen() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={fade}
               >
-                {/* The step stone above is the one gold stone; path stones show their state by outline and fill. */}
-                <Piece size="small" shape={pieceShape(i + 1)} state={stone.state === "comfortable" ? "known" : stone.state}>
+                {/* Each subject says its state in words; a dashed edge marks the ones not started. */}
+                <span
+                  className={cn(
+                    "inline-flex min-h-12 flex-wrap items-center gap-x-2 rounded-[var(--radius-pill)] px-4 py-2 font-bold",
+                    stone.state === "next" ? "border-2 border-dashed border-ink-soft" : "sheet-edge bg-card shadow-[0_2px_8px_var(--shadow-ink)]",
+                  )}
+                >
                   {stone.topic.name}
-                </Piece>
-                <span className="sr-only">, {STATE_WORDS[stone.state]}</span>
+                  <span className="font-normal text-ink-soft">{STATE_WORDS[stone.state]}</span>
+                </span>
               </motion.li>
             ))}
           </AnimatePresence>

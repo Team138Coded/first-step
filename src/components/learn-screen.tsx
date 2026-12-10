@@ -22,7 +22,7 @@ import { normalize, parseCommand } from "@/lib/voice/commands";
 import { cancelSpeech, speak } from "@/lib/voice/speak";
 import { useCanListen, useVoiceLoop } from "@/lib/voice/use-voice";
 import { Button } from "./button";
-import { Piece, pieceShape } from "./piece";
+import { Card } from "./card";
 import { DuskScene } from "./dusk-scene";
 import { VoiceButton } from "./voice-button";
 import type { WrenMood } from "./wren";
@@ -328,7 +328,7 @@ function Frame({ spoken, children }: { spoken: { text: string; n: number }; chil
   );
 }
 
-/** One piece, one thing: the question, the idea, or the quiet reply. */
+/** One card, one thing: the question, the idea, or the quiet reply. */
 function StageView({ stage }: { stage: Stage }) {
   const words = (text: string, quiet = false) => (
     <span className={quiet ? "text-heading" : "block text-left text-heading font-normal leading-snug"}>{text}</span>
@@ -338,25 +338,25 @@ function StageView({ stage }: { stage: Stage }) {
       return (
         <>
           <p className="mt-4 text-ink-soft">Getting to know you. Any answer is fine.</p>
-          <Piece shape={pieceShape(stage.index)} className="mt-2">
+          <Card className="mt-2">
             {words(warmup[stage.index].question)}
-          </Piece>
+          </Card>
         </>
       );
     case "intro":
       return (
         <>
           <p className="mt-4 text-ink-soft">{FORMAT_LABEL[stage.plan.format]}</p>
-          <Piece shape={2} className="mt-2">
-            {topicOf(stage.plan.topicId).name}
-          </Piece>
+          <Card className="mt-2">
+            <span className="text-step font-bold">{topicOf(stage.plan.topicId).name}</span>
+          </Card>
         </>
       );
     case "loading":
       return (
-        <Piece shape={3} state="next" className="mt-10">
+        <Card ahead className="mt-10">
           {words("Getting your lesson ready.", true)}
-        </Piece>
+        </Card>
       );
     case "idea":
     case "check":
@@ -369,18 +369,18 @@ function StageView({ stage }: { stage: Stage }) {
         <>
           <Dots index={run.index} total={run.lesson.ideas.length} />
           {stage.kind === "reply" && !stage.fits && <p className="mt-2 text-ink-soft">Let&apos;s look at it another way.</p>}
-          <Piece shape={pieceShape(run.index * 3 + (stage.kind === "idea" ? 0 : stage.kind === "check" ? 1 : 2))} className="mt-2">
+          <Card className="mt-2">
             {words(text)}
-          </Piece>
+          </Card>
         </>
       );
     }
     case "end":
       return (
         <>
-          <Piece shape={4} className="mt-10">
+          <Card className="mt-10">
             {words("That's today's lesson.", true)}
-          </Piece>
+          </Card>
           {stage.door && (
             <p className="mt-6 max-w-prose">
               Since you know {lower(stage.door.from.name)} well, want to see {lower(stage.door.topic.name)}?
@@ -390,9 +390,9 @@ function StageView({ stage }: { stage: Stage }) {
       );
     case "allKnown":
       return (
-        <Piece shape={5} className="mt-10">
+        <Card className="mt-10">
           {words("Everything here feels familiar now.", true)}
-        </Piece>
+        </Card>
       );
   }
 }

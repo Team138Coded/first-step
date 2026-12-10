@@ -68,12 +68,12 @@ describe("pathStones", () => {
 describe("stoneLabel", () => {
   it("reads like 'Animals, comfortable'", () => {
     const m = { "animal-names": 0.8, clouds: 0.3 };
-    expect(stoneLabel(stoneFor(m, "animal-names")!)).toBe("Animal names, comfortable");
-    expect(stoneLabel(stoneFor(m, "sun-and-rain")!)).toBe("Sun and rain, next when you're ready");
+    expect(stoneLabel(stoneFor(m, "animal-names")!)).toBe("Animal names, lit");
+    expect(stoneLabel(stoneFor(m, "sun-and-rain")!)).toBe("Sun and rain, ahead");
   });
 
-  it("names the now stone as growing now once started, up next before", () => {
-    expect(stoneLabel(stoneFor({}, "animal-names")!)).toBe("Animal names, up next");
-    expect(stoneLabel(stoneFor({ "animal-names": 0.3 }, "animal-names")!)).toBe("Animal names, growing now");
+  it("names the next lesson's stone as current, started or not", () => {
+    expect(stoneLabel(stoneFor({}, "animal-names")!)).toBe("Animal names, current");
+    expect(stoneLabel(stoneFor({ "animal-names": 0.3 }, "animal-names")!)).toBe("Animal names, current");
   });
 });

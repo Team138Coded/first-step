@@ -167,6 +167,11 @@ the same day, once the three.js paper stage on Learn and the demo was replaced b
 | **/demo** | **72** | **75** | 776 ms | 789 ms | **2106 ms** | **1302 ms** |
 | /design | 82 | 79 | 787 ms | 784 ms | 719 ms | 909 ms |
 
+A third run on 2026-12-10, after the photo scenes and paper pieces were replaced by the dusk scene,
+white cards and the Path lanterns (owner approved): accessibility 100 on every route; performance
+/onboarding 88, /today 71, /tasks 88, /baseline 73, /learn 77, /path 85, /settings 82,
+/caregiver 88, /demo 84, /design 84. Blocking time is 471 to 818 ms on every route.
+
 First paint is under 1 s everywhere and layout shift is near 0. Routes the change did not touch
 moved by up to about 500 ms of blocking time between the two runs, so only the large changes on
 /learn and /demo are real; one run per route is not enough to rank the others. The largest JS chunk
@@ -182,7 +187,8 @@ All in `docs/screenshots/`, each at 375 and 1280 px in light, dark and high cont
 - Phase 4 (helper): `phase-4/` the Helper screen and a check-in on Today.
 - Phase 5 (learning): `phase-5/` walk intro, a walk question, walk results.
 - Phase 6 (characters and story): `phase-6/` character sheet, Chapter 3, the Storm, sharing a task.
-- Phase 7 (dusk scene on Learn and the demo): `phase-7/` a lesson idea, the demo.
+- Phase 7 (dusk scene everywhere): `phase-7/` the door, the baseline intro and a question,
+  subjects, a lesson start and a lesson idea, the demo, Path at night, story visits, a new branch.
 - The demo walkthrough as an animation: `docs/demo.gif`.
 
 ## 7. "Done when" (PRODUCT.md) and the evidence for each
