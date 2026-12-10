@@ -325,3 +325,15 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
   growing ("not" before "not now") restarts the wait; anything the screen doesn't know waits
   for the browser's pause as before. Tests: `tests/voice/listen.test.ts`.
 
+## Microphone stays on; questions read after an answer (2026-12-10)
+
+- Owner request: once the microphone is on it stays on everywhere. The carry-over between
+  screens moved from `screen-voice.ts` into `useVoiceLoop`, so Today and Learn keep it too
+  (also across screens with no voice of their own, such as Tasks). Silence no longer switches
+  it off; only "stop", the Talk button or a microphone problem does.
+- After an answer the loop waits 250 ms (`REPLY_GAP_MS`) before listening again, so the reply
+  or next question starts first; opening the microphone could cut it off on phones.
+- Learn now reads its first question aloud on arrival (as Today does), unless the person said
+  they use a screen reader.
+- Tests: two new cases in `tests/e2e/voice.spec.ts`; the voice-only setup test is marked slow.
+

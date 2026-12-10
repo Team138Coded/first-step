@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useSettings } from "@/lib/store/settings";
 import { findSpoken, type Spoken } from "./commands";
 import { cancelSpeech, speak } from "./speak";
@@ -11,9 +11,6 @@ export type VoiceAction = Spoken & { run: () => void };
 
 const REPEAT = ["again", "say it again", "say that again", "repeat", "what", "pardon", "read it", "where am i"];
 const STOP = ["stop", "stop listening", "be quiet", "quiet", "cancel", "that's enough"];
-
-/** The person was talking when the screen changed: the next screen keeps listening, with no new tap. */
-let resumeListening = false;
 
 /**
  * Voice for screens with their own choices (setup, the baseline). The screen gives
@@ -38,28 +35,9 @@ export function useScreenVoice({
   const [spoken, setSpoken] = useState({ text: "", n: 0 });
   const loop = useVoiceLoop({ onHeard, onProblem: (message) => tell(message, true), understands: (alts) => findSpoken(alts, allActions()) !== undefined });
 
-  // Leaving the screen stops the voice mid-sentence rather than talking over the next page,
-  // but someone using voice stays heard on the next screen.
-  const listening = useRef(false);
-  const everListened = useRef(false);
-  useEffect(() => {
-    listening.current = loop.listening;
-    if (loop.listening) everListened.current = true;
-  }, [loop.listening]);
-  const { start } = loop;
-  useEffect(() => {
-    let took = false;
-    if (resumeListening) {
-      resumeListening = false;
-      took = true;
-      void start();
-    }
-    return () => {
-      // `took` covers a remount before listening began (React's dev double-mount).
-      resumeListening = listening.current || (took && !everListened.current);
-      cancelSpeech();
-    };
-  }, [start]);
+  // Leaving the screen stops the voice mid-sentence rather than talking over the next page.
+  // The microphone itself carries on to the next screen (useVoiceLoop).
+  useEffect(() => () => cancelSpeech(), []);
 
   // Clear the announcement once read, so browsing the page doesn't meet it twice.
   useEffect(() => {

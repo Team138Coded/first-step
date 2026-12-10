@@ -95,3 +95,39 @@ test("without speech recognition there is no Talk button, and the buttons still 
   await expect(page.getByRole("button", { name: "Talk" })).toHaveCount(0);
   await expect(stone(page)).toBeVisible();
 });
+
+test("the microphone stays on from screen to screen until it is turned off", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("first-step-settings", JSON.stringify({ onboarded: true, story: "off" })));
+  await page.addInitScript(fakeVoice);
+  await page.goto("/today");
+  await page.getByRole("button", { name: "Talk" }).click();
+  await expect(page.getByRole("button", { name: "Talk" })).toHaveAttribute("aria-pressed", "true");
+
+  await page.getByRole("link", { name: "Tasks" }).first().click(); // a screen with no voice of its own
+  await expect(page).toHaveURL(/\/tasks$/);
+  await page.getByRole("link", { name: "Learn" }).first().click();
+  await expect(page).toHaveURL(/\/subjects$/);
+  await expect(page.getByRole("button", { name: "Talk" })).toHaveAttribute("aria-pressed", "true");
+
+  // Long silence no longer switches it off.
+  await page.waitForTimeout(12_000);
+  await expect(page.getByRole("button", { name: "Talk" })).toHaveAttribute("aria-pressed", "true");
+  await say(page, "stop");
+  await expect(page.getByRole("button", { name: "Talk" })).toHaveAttribute("aria-pressed", "false");
+});
+
+test("Learn reads its first question aloud on arrival", async ({ page }) => {
+  await page.addInitScript(fakeVoice);
+  await page.goto("/learn");
+  await expect(page.getByText("Getting to know you.")).toBeVisible();
+  await expect.poll(() => said(page)).toContainEqual(expect.stringMatching(/fish/i));
+});
+
+test("with a screen reader, Learn stays quiet on arrival", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("first-step-settings", JSON.stringify({ story: "off", screenReader: true })));
+  await page.addInitScript(fakeVoice);
+  await page.goto("/learn");
+  await expect(page.getByText("Getting to know you.")).toBeVisible();
+  await page.waitForTimeout(1000);
+  expect(await said(page)).toEqual([]);
+});

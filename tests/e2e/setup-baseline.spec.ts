@@ -147,6 +147,7 @@ test("keyboard only: the door, setup, and the whole baseline shell", async ({ pa
 });
 
 test("voice only: the door, setup, and the baseline shell", async ({ page }) => {
+  test.slow(); // about forty spoken turns, each with a short pause for the reply to start
   await page.addInitScript(fakeVoice);
   await page.goto("/");
 

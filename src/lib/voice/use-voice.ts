@@ -11,8 +11,11 @@ const never = () => () => {};
 export const useCanSpeak = () => useSyncExternalStore(never, canSpeak, () => false);
 export const useCanListen = () => useSyncExternalStore(never, canListen, () => false);
 
-/** Six silent turns in a row (about 40 seconds) and the microphone switches off. */
-const QUIET_TURNS = 6;
+/** After an answer, the screen gets this long to start its reply before the microphone opens again. */
+const REPLY_GAP_MS = 250;
+
+/** The microphone was on when the screen changed: the next screen keeps listening, with no new tap. */
+let resumeListening = false;
 
 type Handlers = {
   onHeard: (alternatives: string[]) => void;
@@ -24,7 +27,8 @@ type Handlers = {
 /**
  * Hands-free listening: listen for a phrase, hand it over, wait until the app has
  * finished speaking, listen again. Recognition stops whenever the app speaks, so it
- * never hears itself. Ends on stop(), on repeated silence, or on a microphone problem.
+ * never hears itself. Silence never switches it off: it stays on, across screens, until
+ * stop() or a microphone problem.
  */
 export function useVoiceLoop(handlers: Handlers) {
   const [listening, setListening] = useState(false);
@@ -49,7 +53,6 @@ export function useVoiceLoop(handlers: Handlers) {
     if (active.current) return;
     active.current = true;
     setListening(true);
-    let quiet = 0;
     while (active.current) {
       await speechIdle();
       if (!active.current) break;
@@ -60,18 +63,38 @@ export function useVoiceLoop(handlers: Handlers) {
       if (!active.current) break;
 
       if (heard.kind === "heard") {
-        quiet = 0;
         latest.current.onHeard(heard.alternatives);
-      } else if (heard.kind === "stopped") {
-        continue; // the app started speaking; listen again once it's done
-      } else if (heard.kind !== "silence" || ++quiet >= QUIET_TURNS) {
+        // Opening the microphone can cut off speech that is just starting (on phones especially),
+        // so let the reply or the next question begin first; speechIdle then waits for its end.
+        await new Promise((ok) => setTimeout(ok, REPLY_GAP_MS));
+      } else if (heard.kind === "stopped" || heard.kind === "silence") {
+        continue; // the app spoke, or nobody did; listen again
+      } else {
         stop();
         latest.current.onProblem(listenProblem(heard.kind));
       }
     }
   }, [stop]);
 
-  useEffect(() => stop, [stop]);
+  const everListened = useRef(false);
+  useEffect(() => {
+    if (listening) everListened.current = true;
+  }, [listening]);
+
+  // Leaving the screen with the microphone on hands it to the next screen.
+  // `took` covers a remount before listening began (React's dev double-mount).
+  useEffect(() => {
+    let took = false;
+    if (resumeListening) {
+      resumeListening = false;
+      took = true;
+      void start();
+    }
+    return () => {
+      resumeListening = active.current || (took && !everListened.current);
+      stop();
+    };
+  }, [start, stop]);
 
   return { listening, start, stop };
 }

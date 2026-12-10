@@ -130,6 +130,16 @@ export function LearnScreen() {
 
   useEffect(() => () => cancelSpeech(), []);
 
+  // Arriving: read the first question or idea aloud, as each later one is (go).
+  const readFirst = useRef(true);
+  useEffect(() => {
+    if (!stage || !readFirst.current) return;
+    readFirst.current = false;
+    tell(lineFor(stage), settings.speak && !settings.screenReader); // a screen reader reads it instead
+    // Once, when the first stage is known; later stages are read by go().
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stage]);
+
   // Clear the announcement once it has been read, so browsing the page doesn't meet it twice.
   useEffect(() => {
     if (!spoken.text) return;
