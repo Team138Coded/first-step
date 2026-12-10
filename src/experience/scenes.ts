@@ -17,14 +17,11 @@ export type Scene = {
    * whose subject would sit under the text card. The card sits low on every screen.
    */
   frame?: string;
-  /** Base path of a muted looping clip for Cinematic: `${clip}.webm` (AV1) and `${clip}.mp4` (H.264). */
-  clip?: string;
 };
 
 export const SCENES: Record<SceneId, Scene> = {
   door: {
     image: "/scenes/door",
-    clip: "/clips/door-720",
     tone: "linear-gradient(180deg, #c9d3da 0%, #e8b98a 45%, #8a5a44 100%)",
     description: "A quiet street at dawn. A brick house with a sage-green front door, closed, and a small plant beside the step.",
     // The door sits low in the picture. Upright screens show the picture short and fade it
@@ -35,7 +32,6 @@ export const SCENES: Record<SceneId, Scene> = {
   },
   hallway: {
     image: "/scenes/hallway",
-    clip: "/clips/hallway-720",
     tone: "linear-gradient(180deg, #3a3632 0%, #6e5a44 55%, #b08a5b 100%)",
     description: "Inside the house: a short hallway with oak floorboards and a long rug. A small lamp glows on a table by the wall, and stairs go up on the right.",
   },

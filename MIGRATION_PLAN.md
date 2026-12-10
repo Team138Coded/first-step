@@ -43,7 +43,7 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
 | `src/lib/store/settings.ts` | ADAPT (done) | Adds tone, reading and story | DESIGN 9 | 3 |
 | `src/data/tasks.json` | ADAPT (done) | Added "Tidy a room" and `status: "sample"` on every task. f_amb and f_sens are the authored `vague` and `sensory` ratings; ladders default to step order. Breakfast, teeth (the morning hygiene routine), dressed stay | spec 9a | 2 |
 | `src/data/lessons`, `items`, `curriculum` | KEEP | Maths end to end, English seeded; other subjects hidden from Learn, not deleted | spec 9a | 5 |
-| `public/scenes/*`, `public/clips/*`, `scripts/flash-check.mjs` | DELETE (owner OK needed) | Photographs and video do not fit the flat illustrated world | spec 6 | 6 |
+| `public/scenes/*` | DELETE (owner OK needed) | Photographs and video do not fit the flat illustrated world | spec 6 | 6 |
 | `three`, `@react-three/fiber`, `@react-three/drei`, `@types/three` | DELETED (Phase 7, owner OK 2026-12-09) | Only `paper-stage.tsx` used them | spec 12 | 7 |
 | `docs/look/`, `docs/art-bible.md` | KEEP until Phase 6 review | Superseded by spec section 6; kept as history | — | 6 |
 
@@ -225,3 +225,11 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
   checks were used; DESIGN.md wins): on phones the lesson's dusk scene is lower (`short`), so more of
   the idea shows above the action band; in sharing, Copy (now the primary button) and Save as a file
   come before the raw text, which is labelled as the manual fallback.
+
+## Video removed (owner approved 2026-12-10)
+
+- `public/clips/*` (two muted loops, 2.2 MB), the `Clip` player in `src/experience/scene-layer.tsx`,
+  the `clip` field in `scenes.ts` and `scripts/flash-check.mjs` (it only checked those clips) are
+  deleted, per DESIGN.md 12 ("no video"). The Moving scene setting stays: every still now drifts
+  slowly, as stills without a clip already did; less motion keeps them still. The e2e test for the
+  loop now checks that no video plays, and the clip-failure test went with the clips.

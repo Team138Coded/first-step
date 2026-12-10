@@ -213,8 +213,7 @@ All in `docs/screenshots/`, each at 375 and 1280 px in light, dark and high cont
   played 50 real steps through to the finale in one go. Later neighbour visits and the "new branch"
   moment have no milestone numbers in DESIGN.md, so they are not built.
 - Legal. Children's privacy law (DESIGN.md 11) has not been checked.
-- Known deviation: DESIGN.md 12 says "no video", but the earlier app's cinematic scene mode (a muted
-  video loop, off by default) is still in the project under the "preserve what works" rule; the
-  owners decide whether to remove it. three.js is gone.
+- DESIGN.md 12 ("no three.js and no video") is now met: the three.js stage and the earlier app's
+  video loops were removed with the owners' approval.
 - Performance was measured on one laptop with Lighthouse's simulated throttling, not on a real
   low-end phone.
