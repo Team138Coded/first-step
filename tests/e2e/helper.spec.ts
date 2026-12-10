@@ -16,8 +16,11 @@ async function seed(page: Page, settings: Record<string, unknown>) {
 test("More leads to the Helper: what they can see, the week's check-ins, and the Keeper's say", async ({ page }) => {
   await seed(page, { name: "Sam", onboarded: true, pinHash: PIN_HASH });
   await page.goto("/more");
-  await page.getByRole("link", { name: /The Helper/ }).click();
-  await expect(page).toHaveURL(/\/helper$/);
+  // A click that lands while the page is still hydrating can be lost (1 run in about 45), so try again.
+  await expect(async () => {
+    if (!/\/helper$/.test(page.url())) await page.getByRole("link", { name: /The Helper/ }).click({ timeout: 2000 });
+    await expect(page).toHaveURL(/\/helper$/, { timeout: 2000 });
+  }).toPass();
   await expect(page.getByRole("heading", { name: "The Helper", level: 1 })).toBeVisible();
   await expect(page.getByText("Check-ins could be every day at ten in the morning.")).toBeVisible();
 
