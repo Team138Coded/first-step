@@ -120,7 +120,7 @@ export function SettingsForm({ idPrefix = "settings" }: { idPrefix?: string }) {
         <Row label="Motion">
           <ChoiceGroup label="Motion" value={settings.motion} options={MOTIONS} onChange={(v) => update({ motion: v })} />
         </Row>
-        <Row label="Scenes" hint="Moving: Wren blinks and breathes. Still: nothing moves. Step by step uses Next and Back.">
+        <Row label="Scenes" hint="Story screens. Moving: Wren moves here too. Still: these stay still. Step by step uses Next and Back. Less motion stops all movement.">
           <SceneChoice />
         </Row>
         <Check id={id("focus")} label="Focus mode: hide everything but the task" checked={settings.focusMode} onChange={(on) => update({ focusMode: on })} />

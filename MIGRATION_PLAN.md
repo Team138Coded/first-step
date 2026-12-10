@@ -310,9 +310,9 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
   toward the lanterns, cheering makes her flap, another mood makes her nod, and she leans in
   while the microphone is on (Today and Learn). One act at a time; a tap replaces the running
   one. Every movement is a CSS class, switched off by reduced motion and the Less motion setting.
-- Not changed: Today, Learn and the demo animate Wren unless motion is reduced, whatever the
-  Scenes setting says (Still is the default). Whether Still should also stop her there is an
-  owner decision. Setup, the first hop and the Welcome Walk do not pass the listening lean yet.
+- Owner decision (2026-12-10): Wren keeps moving on Today, Learn and the demo whatever the
+  Scenes setting says (Still is the default); only reduced motion or Less motion stops her
+  there. The Scenes setting now says it covers the story screens. Setup, the first hop and the Welcome Walk do not pass the listening lean yet.
 - Tests: `tests/voice/commands.test.ts` (near-misses, device English), `tests/e2e/wren.spec.ts`
   (tap hop, idle acts, listening lean, less motion). Playwright now takes `PORT`, because
   another program on this laptop held port 3000.

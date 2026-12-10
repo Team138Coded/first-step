@@ -267,7 +267,7 @@ export function SetupScreen() {
 
           {step === "scenes" && (
             <>
-              <p>The picture above shows your choice. In Moving, Wren blinks and breathes. In Still, nothing moves. Step by step uses Next and Back buttons instead of scrolling.</p>
+              <p>The picture above shows your choice. This is for the story screens. In Moving, Wren moves there too. In Still, they stay still. Step by step uses Next and Back buttons instead of scrolling. On Today and in lessons Wren always moves, unless you turn on Less motion below.</p>
               <SceneChoice />
               <Labelled label="Motion">
                 <ChoiceGroup label="Motion" value={settings.motion} options={MOTIONS} onChange={(v) => update({ motion: v })} />

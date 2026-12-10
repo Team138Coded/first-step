@@ -3,6 +3,13 @@ import { fakeVoice } from "./fake-voice";
 
 // Wren's movement on Today: idle acts, a hop on tap, a lean while listening, and none of it with less motion.
 const wren = (page: Page) => page.locator("main svg[viewBox='0 0 200 200']").first();
+/** The running hop's animation name, or null when no hop is running. */
+const hopAnimation = (page: Page) =>
+  page.evaluate(async () => {
+    await new Promise((ok) => requestAnimationFrame(ok));
+    const el = document.querySelector("main .wren-hop");
+    return el && getComputedStyle(el).animationName;
+  });
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("first-step-settings", JSON.stringify({ onboarded: true, story: "off" })));
@@ -13,11 +20,13 @@ test("a tap makes Wren hop; she breathes and blinks while idle", async ({ page }
   await expect(page.getByRole("button", { name: "Done", exact: true })).toBeVisible();
   await expect(wren(page).locator(".wren-breathe")).toHaveCount(1);
   await expect(wren(page).locator(".wren-blink")).toHaveCount(1);
-  await wren(page).click();
-  const hop = wren(page).locator(".wren-hop");
-  await expect(hop).toHaveCount(1);
-  expect(await hop.evaluate((el) => getComputedStyle(el).animationName)).toBe("wren-hop");
-  await expect(hop).toHaveCount(0); // one short act, then she settles
+  // The hop lasts under half a second, and a tap before the page is interactive does nothing,
+  // so tap again until a hop is caught running.
+  await expect(async () => {
+    await wren(page).click();
+    expect(await hopAnimation(page)).toBe("wren-hop");
+  }).toPass({ timeout: 10_000 });
+  await expect(wren(page).locator(".wren-hop")).toHaveCount(0); // one short act, then she settles
 });
 
 test("every few seconds she does one small thing on her own", async ({ page }) => {
@@ -49,8 +58,8 @@ test("with less motion nothing moves, even after a tap", async ({ page }) => {
   await page.goto("/today");
   await expect(page.getByRole("button", { name: "Done", exact: true })).toBeVisible();
   await expect(wren(page).locator(".wren-breathe, .wren-blink")).toHaveCount(0);
-  await wren(page).click();
-  const hop = wren(page).locator(".wren-hop");
-  await expect(hop).toHaveCount(1);
-  expect(await hop.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
+  await expect(async () => {
+    await wren(page).click();
+    expect(await hopAnimation(page)).toBe("none"); // the class is there, the movement is not
+  }).toPass({ timeout: 10_000 });
 });
