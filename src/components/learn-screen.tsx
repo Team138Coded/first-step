@@ -220,8 +220,11 @@ export function LearnScreen() {
     return stage?.kind === "check" ? stage.run.lesson.ideas[stage.run.index].check.options : undefined;
   }
 
+  const missed = useRef(false);
   function onHeard(alternatives: string[]) {
     if (!stage) return;
+    const missedBefore = missed.current;
+    missed.current = false;
     const command = parseCommand(alternatives);
     if (command === "stop") {
       voice.stop();
@@ -247,7 +250,8 @@ export function LearnScreen() {
     if (stage.kind === "reply" && (forward || skip)) return advance(stage.run, stage.fits ? "fits" : "other");
     if (stage.kind === "end" && forward) return nextLesson(stage.door?.topic.id);
     if (easier) return tell(lineFor(stage), true);
-    tell("Try saying next, another way, or read it.", true);
+    tell("Try saying next, another way, or read it.", !missedBefore); // said once, then only shown
+    missed.current = true;
   }
 
   function toggleTalk() {

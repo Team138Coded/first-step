@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useSettings } from "@/lib/store/settings";
 import { findSpoken, type Spoken } from "./commands";
 import { cancelSpeech, speak } from "./speak";
@@ -69,10 +69,16 @@ export function useScreenVoice({
     return [{ say: STOP, run: stop }, { say: REPEAT, run: () => (onRepeat?.(), tell(line, true)) }, ...actions];
   }
 
+  // The help line is said once; more misses in a row only show it, so it never loops.
+  const missed = useRef(false);
   function onHeard(alternatives: string[]) {
     const hit = findSpoken(alternatives, allActions());
-    if (hit) hit.run();
-    else tell(help, true);
+    if (hit) {
+      missed.current = false;
+      return hit.run();
+    }
+    tell(help, !missed.current);
+    missed.current = true;
   }
 
   function toggle() {

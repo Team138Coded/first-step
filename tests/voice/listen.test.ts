@@ -69,3 +69,16 @@ describe("listenOnce: acting on a steady early guess", () => {
     expect(FakeRecognition.last.interimResults).toBe(false);
   });
 });
+
+describe("isEcho: the app's own words coming back", () => {
+  it("is an echo when every word heard was in the line just said", async () => {
+    const { isEcho } = await import("@/lib/voice/use-voice");
+    const help = "Try saying next or back. Or say again to hear the question.";
+    expect(isEcho("the question", help)).toBe(true);
+    expect(isEcho("Hear the question.", help)).toBe(true);
+    expect(isEcho("banana", help)).toBe(false);
+    expect(isEcho("the question please", help)).toBe(false);
+    expect(isEcho("", help)).toBe(false);
+    expect(isEcho("the question", "")).toBe(false);
+  });
+});

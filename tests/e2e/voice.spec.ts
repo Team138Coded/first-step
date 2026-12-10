@@ -104,7 +104,7 @@ test("the microphone stays on from screen to screen until it is turned off", asy
   await expect(page.getByRole("button", { name: "Talk" })).toHaveAttribute("aria-pressed", "true");
 
   await page.getByRole("link", { name: "Tasks" }).first().click(); // a screen with no voice of its own
-  await expect(page).toHaveURL(/\/tasks$/);
+  await expect(page.getByRole("heading", { name: "Your tasks" })).toBeVisible(); // the URL changes before the page does
   await page.getByRole("link", { name: "Learn" }).first().click();
   await expect(page).toHaveURL(/\/subjects$/);
   await expect(page.getByRole("button", { name: "Talk" })).toHaveAttribute("aria-pressed", "true");
@@ -130,4 +130,26 @@ test("with a screen reader, Learn stays quiet on arrival", async ({ page }) => {
   await expect(page.getByText("Getting to know you.")).toBeVisible();
   await page.waitForTimeout(1000);
   expect(await said(page)).toEqual([]);
+});
+
+test("the help line is said once, and the app's own echo is ignored, so it never loops", async ({ page }) => {
+  await page.addInitScript(fakeVoice);
+  await page.goto("/");
+  await page.getByRole("button", { name: "Talk" }).click();
+  await expect.poll(() => said(page)).toContainEqual(expect.stringMatching(/^First step\./));
+  await say(page, "come in");
+  await expect(page).toHaveURL(/\/setup$/);
+  await expect.poll(() => said(page)).toContain("Do you use a screen reader? Say yes or no.");
+
+  const help = "Try saying next or back. Or say again to hear the question.";
+  const helps = async () => (await said(page)).filter((line) => line === help).length;
+  await say(page, "banana");
+  await expect.poll(helps).toBe(1);
+  await say(page, "hear the question"); // the end of its own help line, heard through the speakers
+  await say(page, "banana");
+  await page.waitForTimeout(1500);
+  expect(await helps()).toBe(1); // shown on screen, not said again
+
+  await say(page, "no"); // still listening, and a real answer still works
+  await expect(page.getByRole("heading", { name: "How do you like to use First Step?" })).toBeVisible();
 });

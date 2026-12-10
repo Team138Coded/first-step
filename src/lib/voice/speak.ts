@@ -29,6 +29,12 @@ const startListeners = new Set<() => void>();
 let speaking = false;
 let active: { stop: () => void } | undefined;
 let pendingStart: ReturnType<typeof setTimeout> | undefined;
+let lastLine = { text: "", at: 0 };
+
+/** The line the app finished saying in the last few seconds, or "". The microphone can hear its echo. */
+export function recentlySaid(withinMs = 4000): string {
+  return Date.now() - lastLine.at < withinMs ? lastLine.text : "";
+}
 
 export function canSpeak(): boolean {
   return typeof window !== "undefined" && "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
@@ -95,6 +101,7 @@ function next() {
     settled = true;
     clearTimeout(timer);
     active = undefined;
+    lastLine = { text: item.text, at: Date.now() };
     item.done();
     if (advance) next();
   };

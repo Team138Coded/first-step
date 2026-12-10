@@ -1,9 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { parseCommand } from "./commands";
+import { normalize, parseCommand } from "./commands";
 import { canListen, listenOnce, listenProblem } from "./listen";
-import { canSpeak, onSpeechStart, speechIdle } from "./speak";
+import { canSpeak, onSpeechStart, recentlySaid, speechIdle } from "./speak";
 
 const never = () => () => {};
 
@@ -13,6 +13,20 @@ export const useCanListen = () => useSyncExternalStore(never, canListen, () => f
 
 /** After an answer, the screen gets this long to start its reply before the microphone opens again. */
 const REPLY_GAP_MS = 250;
+
+/** After the app speaks, wait this long before listening, so the room's echo has died away. */
+const ECHO_GAP_MS = 300;
+
+/**
+ * Whether what was heard is only the app's own last line coming back through the speakers
+ * ("the question" after "...say again to hear the question"). Only used for speech the screen
+ * doesn't understand, so a real "next" is never thrown away.
+ */
+export function isEcho(heard: string, said: string): boolean {
+  const words = normalize(heard).split(" ").filter(Boolean);
+  const own = new Set(normalize(said).split(" "));
+  return words.length > 0 && words.every((w) => own.has(w));
+}
 
 /** The microphone was on when the screen changed: the next screen keeps listening, with no new tap. */
 let resumeListening = false;
@@ -54,14 +68,19 @@ export function useVoiceLoop(handlers: Handlers) {
     active.current = true;
     setListening(true);
     while (active.current) {
+      if (recentlySaid(ECHO_GAP_MS)) await new Promise((ok) => setTimeout(ok, ECHO_GAP_MS));
       await speechIdle();
       if (!active.current) break;
-      const turn = listenOnce(undefined, (alts) => (latest.current.understands ?? ((a) => parseCommand(a) !== undefined))(alts));
+      const turn = listenOnce(undefined, (alts) => (latest.current.understands ?? ((a: string[]) => parseCommand(a) !== undefined))(alts));
       session.current = turn;
       const heard = await turn.result;
       session.current = undefined;
       if (!active.current) break;
 
+      const understood = latest.current.understands ?? ((a: string[]) => parseCommand(a) !== undefined);
+      if (heard.kind === "heard" && !understood(heard.alternatives) && isEcho(heard.alternatives[0], recentlySaid())) {
+        continue; // its own voice, not the person's
+      }
       if (heard.kind === "heard") {
         latest.current.onHeard(heard.alternatives);
         // Opening the microphone can cut off speech that is just starting (on phones especially),

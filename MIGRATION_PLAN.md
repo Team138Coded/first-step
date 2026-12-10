@@ -337,3 +337,13 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
   they use a screen reader.
 - Tests: two new cases in `tests/e2e/voice.spec.ts`; the voice-only setup test is marked slow.
 
+## Voice no longer loops on its own help line (2026-12-10)
+
+- Owner report: "stuck on try saying next or back". The microphone could hear the end of the
+  app's own help line through the speakers, not understand it, and say the help again.
+- Now: the loop waits 300 ms after the app speaks before listening (`ECHO_GAP_MS`); speech
+  the screen doesn't understand and that is made only of words the app just said is ignored
+  (`isEcho` in `use-voice.ts`); and the help line is said once, with further misses in a row
+  only shown on screen (`screen-voice.ts`, Learn). Tests: `tests/voice/listen.test.ts`
+  (isEcho), `tests/e2e/voice.spec.ts` (help said once, echo ignored, real answer still works).
+
