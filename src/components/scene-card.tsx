@@ -1,13 +1,18 @@
-import type { ReactNode, RefObject } from "react";
-import { SceneLayer } from "@/experience/scene-layer";
-import type { SceneId } from "@/experience/scenes";
+"use client";
 
-/** A calm screen: one card of content over a still, blurred scene. */
-export function SceneCard({ scene, children }: { scene: SceneId; children: ReactNode }) {
+import type { ReactNode, RefObject } from "react";
+import { useExperience } from "@/experience/use-experience";
+import { DuskScene } from "./dusk-scene";
+
+/** A calm screen (DESIGN.md 10): a low dusk scene at the top, and one white sheet below with the content. */
+export function SceneCard({ children }: { children: ReactNode }) {
+  const { experience } = useExperience();
   return (
-    <div className="relative flex flex-1 flex-col px-6 py-8 sm:px-12">
-      <SceneLayer scene={scene} backdrop />
-      <div className="mx-auto w-full max-w-prose rounded-xl bg-sheet px-6 py-8 text-ink sm:px-10">{children}</div>
+    <div className="flex flex-1 flex-col">
+      <DuskScene short idle={experience === "cinematic"} />
+      <div className="relative z-10 -mt-5 flex-1 rounded-t-[var(--radius-lg)] bg-card px-5 py-8 text-ink shadow-[0_-4px_16px_var(--shadow-ink)] sm:px-10">
+        <div className="mx-auto w-full max-w-prose">{children}</div>
+      </div>
     </div>
   );
 }

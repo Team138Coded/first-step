@@ -1,23 +1,21 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { Button } from "@/components/button";
 import { SceneChoice } from "@/components/pref-controls";
 import { cn } from "@/lib/utils";
-import { SceneLayer } from "./scene-layer";
-import { SCENES, type SceneId } from "./scenes";
+import { DuskScene } from "@/components/dusk-scene";
 import { useExperience } from "./use-experience";
 
-/** One beat of a story: a scene behind, and a heading and words in front. */
-export type Beat = { id: string; scene: SceneId; heading: string; children: ReactNode };
+/** One beat of a story: a heading and words on the white sheet. */
+export type Beat = { id: string; heading: string; children: ReactNode };
 
 /*
- * The content layer of a story screen. The words, buttons, and scene descriptions are
- * all here, as plain HTML that works with every input and with media off.
+ * A story screen in the DESIGN.md 10 frame: the dusk scene at the top (decorative), and one
+ * white sheet below that holds every word and button.
  *
- * - Cinematic and Calm: the beats sit one under another and scroll normally. The beat
- *   in view picks the scene behind (crossfading in Cinematic, swapping in Calm).
- *   Scrolling is never taken over.
+ * - Moving and Still: the beats sit one under another and scroll normally. In Moving Wren
+ *   blinks and breathes; in Still nothing moves.
  * - Step: one beat at a time, with Back and Next. Focus moves to the new heading.
  *
  * Step mode is controlled by the parent (`beat`, `onBeat`) so its voice commands can
@@ -26,23 +24,8 @@ export type Beat = { id: string; scene: SceneId; heading: string; children: Reac
 export function Story({ beats, beat, onBeat }: { beats: Beat[]; beat: number; onBeat: (i: number) => void }) {
   const { experience } = useExperience();
   const step = experience === "step";
-  const [inView, setInView] = useState(0);
-  const sections = useRef<(HTMLElement | null)[]>([]);
   const heading = useRef<HTMLHeadingElement>(null);
   const lastBeat = useRef(beat);
-
-  // Which beat is in view, for the scene behind. Only when the beats are stacked.
-  useEffect(() => {
-    if (step || beats.length < 2) return;
-    const watch = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) if (e.isIntersecting) setInView(Number((e.target as HTMLElement).dataset.beat));
-      },
-      { threshold: 0.55 },
-    );
-    sections.current.forEach((s) => s && watch.observe(s));
-    return () => watch.disconnect();
-  }, [step, beats.length]);
 
   // Step mode: a new beat (by button or by voice) moves focus to its heading, so a screen reader reads it.
   useEffect(() => {
@@ -52,31 +35,16 @@ export function Story({ beats, beat, onBeat }: { beats: Beat[]; beat: number; on
 
   const current = Math.min(beat, beats.length - 1);
   const shown = step ? [beats[current]] : beats;
-  const sceneNow = beats[step ? current : Math.min(inView, beats.length - 1)].scene;
 
   return (
-    <div className="relative flex flex-1 flex-col">
-      <SceneLayer scene={sceneNow} />
-      {shown.map((b, i) => {
-        const index = step ? current : i;
-        const Heading = step || index === 0 ? "h1" : "h2";
-        return (
-          <section
-            key={b.id}
-            ref={(el) => {
-              sections.current[index] = el;
-            }}
-            data-beat={index}
-            aria-labelledby={`beat-${b.id}`}
-            className={cn("flex items-end px-6 pt-10 pb-4 sm:px-12", step || beats.length === 1 ? "flex-1" : "min-h-[75svh]")}
-          >
-            <div className="w-full max-w-prose rounded-xl bg-sheet px-6 py-8 text-ink sm:px-10">
-              <Heading
-                id={`beat-${b.id}`}
-                ref={step ? heading : undefined}
-                tabIndex={step ? -1 : undefined}
-                className="text-heading font-bold outline-none"
-              >
+    <div className="flex flex-1 flex-col">
+      <DuskScene idle={experience === "cinematic"} />
+      <div className="relative z-10 -mt-5 flex flex-1 flex-col rounded-t-[var(--radius-lg)] bg-card px-5 py-8 text-ink shadow-[0_-4px_16px_var(--shadow-ink)] sm:px-10">
+        {shown.map((b, i) => {
+          const Heading = step || i === 0 ? "h1" : "h2";
+          return (
+            <section key={b.id} aria-labelledby={`beat-${b.id}`} className={cn("mx-auto w-full max-w-prose", i > 0 && "mt-12")}>
+              <Heading id={`beat-${b.id}`} ref={step ? heading : undefined} tabIndex={step ? -1 : undefined} className="text-heading font-bold outline-none">
                 {b.heading}
               </Heading>
               <div className="mt-4">{b.children}</div>
@@ -86,19 +54,11 @@ export function Story({ beats, beat, onBeat }: { beats: Beat[]; beat: number; on
                   {current < beats.length - 1 && <Button onClick={() => onBeat(current + 1)}>Next</Button>}
                 </div>
               )}
-              <details className="mt-6 text-small">
-                <summary className="flex min-h-12 cursor-pointer items-center font-bold text-fold-deep underline decoration-2 underline-offset-4">
-                  Describe this scene
-                </summary>
-                <p className="mt-2">{SCENES[b.scene].description}</p>
-              </details>
-            </div>
-          </section>
-        );
-      })}
-      {/* After the words in reading order, so the heading always comes first. */}
-      <div data-chrome className="flex justify-end px-6 pb-6 sm:px-12">
-        <div className="rounded-lg bg-sheet p-2">
+            </section>
+          );
+        })}
+        {/* After the words in reading order, so the heading always comes first. */}
+        <div data-chrome className="mx-auto mt-12 w-full max-w-prose">
           <SceneChoice />
         </div>
       </div>

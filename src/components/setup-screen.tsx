@@ -267,7 +267,7 @@ export function SetupScreen() {
 
           {step === "scenes" && (
             <>
-              <p>The picture above shows your choice. Moving scenes drift slowly. Still scenes never move. Step by step uses Next and Back buttons instead of scrolling.</p>
+              <p>The picture above shows your choice. In Moving, Wren blinks and breathes. In Still, nothing moves. Step by step uses Next and Back buttons instead of scrolling.</p>
               <SceneChoice />
               <Labelled label="Motion">
                 <ChoiceGroup label="Motion" value={settings.motion} options={MOTIONS} onChange={(v) => update({ motion: v })} />

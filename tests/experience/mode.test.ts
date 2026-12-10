@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { effectiveExperience, scenesAnimate } from "@/experience/mode";
+import { effectiveExperience } from "@/experience/mode";
 
 describe("effectiveExperience", () => {
   it("keeps the person's choice when motion is fine", () => {
@@ -17,11 +17,3 @@ describe("effectiveExperience", () => {
   });
 });
 
-describe("scenesAnimate", () => {
-  it("crossfades only in Cinematic and Step, and never with less motion", () => {
-    expect(scenesAnimate("cinematic", false)).toBe(true);
-    expect(scenesAnimate("step", false)).toBe(true);
-    expect(scenesAnimate("calm", false)).toBe(false);
-    expect(scenesAnimate("step", true)).toBe(false);
-  });
-});

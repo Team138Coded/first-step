@@ -30,7 +30,7 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
 | `src/components/scene-card.tsx` | ADAPT | Card over a blurred still; same idea over the SVG scene | spec 6 | 3 |
 | `src/components/welcome-screen.tsx` | ADAPT | "The door"; becomes Chapter 0, The Lowest Branch | spec 5 | 3 |
 | other `src/components/*` | ADAPT | Restyle to tokens; story words only in story moments | DESIGN 5, 10 | 3–6 |
-| `src/experience/scene-layer.tsx`, `scenes.ts` | REPLACE (in progress) | Setup no longer uses it; the welcome door and story beats still do | spec 6 | 3-6 |
+| `src/experience/scene-layer.tsx`, `scenes.ts` | REPLACED (owner OK 2026-12-10) | `Story` and `SceneCard` now use the dusk scene and the white sheet (DESIGN.md 10); both files deleted | spec 6, 10 | 7 |
 | `src/experience/story.tsx`, `mode.ts`, `use-experience.ts` | KEEP | Beat layout and modes; Movement maps Lively/Calm/Step onto them | DESIGN 9 | 3 |
 | `src/app/onboarding` | KEEP | Redirect to `/setup` for old links | — | — |
 | `src/app/design` | ADAPT | Style page of paper pieces; becomes the token and component page | DESIGN 3, 5 | 3 |
@@ -43,7 +43,7 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
 | `src/lib/store/settings.ts` | ADAPT (done) | Adds tone, reading and story | DESIGN 9 | 3 |
 | `src/data/tasks.json` | ADAPT (done) | Added "Tidy a room" and `status: "sample"` on every task. f_amb and f_sens are the authored `vague` and `sensory` ratings; ladders default to step order. Breakfast, teeth (the morning hygiene routine), dressed stay | spec 9a | 2 |
 | `src/data/lessons`, `items`, `curriculum` | KEEP | Maths end to end, English seeded; other subjects hidden from Learn, not deleted | spec 9a | 5 |
-| `public/scenes/*` | DELETE (owner OK needed) | Photographs and video do not fit the flat illustrated world | spec 6 | 6 |
+| `public/scenes/*` | DELETED (owner OK 2026-12-10) | Photographs do not fit the flat illustrated world; nothing uses them now | spec 6 | 7 |
 | `three`, `@react-three/fiber`, `@react-three/drei`, `@types/three` | DELETED (Phase 7, owner OK 2026-12-09) | Only `paper-stage.tsx` used them | spec 12 | 7 |
 | `docs/look/`, `docs/art-bible.md` | KEEP until Phase 6 review | Superseded by spec section 6; kept as history | — | 6 |
 
@@ -265,3 +265,17 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
 - People who opened subjects before this change have no `branches` yet, so the next subject they
   open counts as their first and gets no moment.
 - Tests: three unit tests, one e2e test, `new-branch` screenshots in `docs/screenshots/phase-7`.
+
+## Photo scenes replaced by the dusk scene (owner approved 2026-12-10)
+
+- `Story` (the door, the baseline intro) and `SceneCard` (subjects, baseline questions, lessons)
+  now use the DESIGN.md 10 frame: the dusk scene at the top and one white sheet below. Every word,
+  button and voice command is unchanged. Step by step (Next and Back) stays.
+- The Scenes setting keeps its three choices. Moving now means Wren blinks and breathes; Still
+  means nothing moves. The scroll-driven scene swap, the drift animation, `scenesAnimate`, the
+  "Describe this scene" text (the dusk scene is decorative) and the nine photographs (299 KB) are
+  gone, with `scene-layer.tsx` and `scenes.ts`.
+- Tests: the existing door, baseline and scene-mode e2e tests served as characterization tests.
+  The photo tests now check the dusk scene: Moving makes Wren blink, less motion stops her, and
+  the door's scene is SVG hidden from screen readers. Screenshots: `welcome`, `baseline-intro`,
+  `baseline-question`, `subjects`, `lesson-start` in `docs/screenshots/phase-7`.

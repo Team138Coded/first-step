@@ -31,7 +31,6 @@ export function WelcomeScreen() {
         beats={[
           {
             id: "door",
-            scene: "door",
             heading: "First step.",
             children: (
               <>

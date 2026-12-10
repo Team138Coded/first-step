@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { seedFinishedBaseline, seedMathsWalk } from "./seed";
+import { seedChapter3Seen, seedFinishedBaseline, seedMathsWalk } from "./seed";
 
 /*
  * The DESIGN.md 13 review gate: each Phase 3 screen at 375 and 1280 px, in light, dark and
@@ -70,6 +70,20 @@ const SCREENS: { name: string; phase?: string; go: (p: Page) => Promise<void> }[
   { name: "walk-question", phase: "phase-5", go: async (p) => { await seedMathsWalk(p, "asking"); await p.goto("/learn/numbers"); await expect(p.getByRole("button", { name: "I need a break" })).toBeVisible(); } },
   { name: "walk-results", phase: "phase-5", go: async (p) => { await seedMathsWalk(p, "done"); await p.goto("/learn/numbers"); await expect(p.getByRole("list", { name: "What Wren found" })).toBeVisible(); } },
   { name: "characters", phase: "phase-6", go: async (p) => { await p.goto("/characters"); await expect(p.getByRole("heading", { name: "Characters", level: 1 })).toBeVisible(); } },
+  { name: "welcome", phase: "phase-7", go: async (p) => { await p.goto("/"); await expect(p.getByRole("button", { name: "Come in" })).toBeVisible(); } },
+  { name: "baseline-intro", phase: "phase-7", go: async (p) => { await seedChapter3Seen(p); await p.goto("/baseline"); await expect(p.getByRole("heading", { name: "Getting to know you" })).toBeVisible(); } },
+  {
+    name: "baseline-question",
+    phase: "phase-7",
+    go: async (p) => {
+      await seedChapter3Seen(p);
+      await p.goto("/baseline");
+      await p.getByRole("button", { name: "Start" }).click();
+      await expect(p.getByText("Sample question")).toBeVisible();
+    },
+  },
+  { name: "subjects", phase: "phase-7", go: async (p) => { await seedFinishedBaseline(p); await p.goto("/subjects"); await expect(p.getByRole("heading", { level: 1 })).toBeVisible(); } },
+  { name: "lesson-start", phase: "phase-7", go: async (p) => { await seedFinishedBaseline(p); await p.goto("/learn/routines"); await expect(p.getByRole("button", { name: "Begin" })).toBeVisible(); } },
   {
     name: "new-branch",
     phase: "phase-7",

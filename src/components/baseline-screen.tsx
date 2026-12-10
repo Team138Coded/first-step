@@ -143,13 +143,11 @@ export function BaselineScreen() {
           beats={[
             {
               id: "why",
-              scene: "hallway",
               heading: "Getting to know you",
               children: <p>This helps us start you in the right place. Nothing here is a test you can fail.</p>,
             },
             {
               id: "how",
-              scene: "hallway",
               heading: "How it works",
               children: (
                 <>
@@ -174,7 +172,7 @@ export function BaselineScreen() {
 
   return (
     <>
-      <SceneCard scene="hallway">
+      <SceneCard>
         {view.kind === "item" && item && (
           <>
             <Eyebrow>Sample question</Eyebrow>

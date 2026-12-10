@@ -231,7 +231,7 @@ test.describe("scene modes", () => {
     await page.goto("/baseline");
     await expect(page.getByRole("heading", { name: "Getting to know you", level: 1 })).toBeVisible();
     await expect(page.getByRole("heading", { name: "How it works", level: 2 })).toBeVisible();
-    await expect(page.locator(".scene-drift, video")).toHaveCount(0);
+    await expect(page.locator(".wren-blink")).toHaveCount(0);
 
     await page.getByRole("radio", { name: "Step by step" }).click();
     await expect(page.getByRole("heading", { name: "How it works" })).toHaveCount(0);
@@ -241,28 +241,25 @@ test.describe("scene modes", () => {
     await expect(page.getByRole("heading", { name: "Getting to know you", level: 1 })).toBeFocused();
   });
 
-  test("Moving drifts the scene with no video; less motion keeps it still and says so", async ({ page }) => {
+  test("Moving: Wren blinks and breathes in the dusk scene; less motion keeps her still and says so", async ({ page }) => {
     await setUp(page, { experience: "cinematic" });
+    await seedChapter3Seen(page);
     await page.goto("/baseline");
-    await expect(page.locator("video")).toHaveCount(0);
-    await expect(page.locator("[aria-hidden] img.scene-drift")).toHaveCount(1);
+    await expect(page.locator("video, main img")).toHaveCount(0);
+    await expect(page.locator("main svg[aria-hidden=true] .wren-blink")).toHaveCount(1);
 
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await expect(page.locator(".scene-drift, video")).toHaveCount(0);
+    await expect(page.locator(".wren-blink")).toHaveCount(0);
     await expect(page.getByText("Less motion is on, so scenes stay still.")).toBeVisible();
   });
 
-  test("the scene layer is hidden from screen readers, and a failed picture leaves a finished page", async ({ page }) => {
-    await page.route("**/scenes/**", (route) => route.abort());
+  test("the door's scene is drawn in code and hidden from screen readers; the words are on the sheet", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "First step." })).toBeVisible();
-    const layer = page.locator("main [aria-hidden].fixed");
-    await expect(layer).toHaveCount(1);
-    await expect(layer.locator("img")).toHaveCount(0);
-    expect(await layer.locator("div").first().evaluate((el) => getComputedStyle(el).backgroundImage)).toContain("gradient");
-    // The scene is described in words, in the content layer.
-    await page.getByText("Describe this scene").click();
-    await expect(page.getByText(/^A quiet street at dawn./)).toBeVisible();
+    await expect(page.locator("main img")).toHaveCount(0);
+    const scene = page.locator("main svg[viewBox='0 0 400 170']");
+    await expect(scene).toHaveAttribute("aria-hidden", "true");
+    await expect(page.getByRole("button", { name: "Come in" })).toBeVisible();
   });
 });
 

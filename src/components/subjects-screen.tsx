@@ -74,7 +74,7 @@ export function SubjectsScreen() {
 
   return (
     <>
-      <SceneCard scene="hallway">
+      <SceneCard>
         <FocusHeading refTo={heading}>Where would you like to start?</FocusHeading>
         {carryOn && (
           <div className="mt-6">

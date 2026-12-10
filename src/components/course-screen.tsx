@@ -3,7 +3,6 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { baselineBank, curriculumFor } from "@/data";
-import { ROOMS } from "@/experience/scenes";
 import { baselineProfile, baselineView } from "@/lib/engine/baseline";
 import { courseView, lessonsOf, type CourseView, type Note, type Outcome } from "@/lib/engine/course";
 import type { CourseLesson, Subject, TryItem } from "@/lib/engine/types";
@@ -176,7 +175,7 @@ function Lessons({ subjectId, focusFirst, moment }: { subjectId: string; focusFi
 
   if (!subject) {
     return (
-      <SceneCard scene="hallway">
+      <SceneCard>
         <FocusHeading refTo={heading}>These lessons aren&apos;t written yet</FocusHeading>
         <div className="mt-8">
           <Button variant="primary" onClick={() => router.push("/subjects")}>
@@ -197,7 +196,7 @@ function Lessons({ subjectId, focusFirst, moment }: { subjectId: string; focusFi
 
   return (
     <>
-      <SceneCard scene={ROOMS[subjectId] ?? "hallway"}>
+      <SceneCard>
         {view.kind === "start" && (
           <>
             <Eyebrow>
