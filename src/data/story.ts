@@ -19,7 +19,10 @@ export type MomentId =
   | "level-up"
   | "kind-reset"
   | "smaller"
-  | "helper";
+  | "helper"
+  | "sparrow-visit"
+  | "heron-visit"
+  | "magpie-visit";
 
 export type Moment = {
   id: MomentId;
@@ -36,7 +39,11 @@ export type Moment = {
   lit: number;
   /** Rain and wind over the scene (DESIGN.md 7: the Storm). */
   rain?: boolean;
+  /** A neighbour on the hill, back from the warm side of the valley (DESIGN.md 7.2). */
+  neighbour?: Neighbour;
 };
+
+export type Neighbour = "sparrow" | "heron" | "magpie";
 
 export const STORY_STATUS = "sample" as const;
 
@@ -171,6 +178,41 @@ export const MOMENTS: Record<MomentId, Moment> = {
     easy: "A friend is waving. Do you want to wave back?",
     mood: "curious",
     lit: 0,
+  },
+  // Neighbour visits (DESIGN.md 7.5 and 7.7): after Owl's letter, one returns every 15 finished
+  // steps, each leaving a small note. Not chapters, so Light leaves them out.
+  "sparrow-visit": {
+    id: "sparrow-visit",
+    chapter: false,
+    title: "A visit from Sparrow",
+    line: "Sparrow came back and left a note: Some seeds for your breakfast.",
+    narration: "A small bird lands on the hill with a bundle of seeds. Sparrow came back from the warm side of the valley and left a note: Some seeds for your breakfast. I saw the lanterns.",
+    easy: "Sparrow comes back. Sparrow leaves seeds and a note.",
+    mood: "cheering",
+    lit: 5,
+    neighbour: "sparrow",
+  },
+  "heron-visit": {
+    id: "heron-visit",
+    chapter: false,
+    title: "A visit from Heron",
+    line: "Heron came back and left a note: Slow is a good speed.",
+    narration: "A tall bird walks quietly up the hill and stands by the tree on one leg for a while. Heron came back and left a note: Slow is a good speed.",
+    easy: "Heron comes back. Heron leaves a note. It says slow is good.",
+    mood: "calm",
+    lit: 5,
+    neighbour: "heron",
+  },
+  "magpie-visit": {
+    id: "magpie-visit",
+    chapter: false,
+    title: "A visit from Magpie",
+    line: "Magpie came back and left a note: I counted every lantern.",
+    narration: "A black and white bird lands on the hill, holding a shiny coin. Magpie came back and left a note: I counted every lantern. There are a lot.",
+    easy: "Magpie comes back. Magpie leaves a note. Magpie counted the lanterns.",
+    mood: "cheering",
+    lit: 5,
+    neighbour: "magpie",
   },
 };
 

@@ -241,3 +241,17 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
   (`rain-fall`, 1.8 s, linear). Reduced motion and the less-motion setting hold it still. Drawn
   in code, no generation credits. The Storm e2e test checks the rain and that reduced motion
   stops it; the Storm screenshots in `docs/screenshots/phase-6` were retaken.
+
+## Neighbour visits (owners chose "every 15 steps", 2026-12-10)
+
+- After Owl's letter (35), a neighbour returns every 15 finished steps: Sparrow at 50, Heron at
+  65, Magpie at 80 (`VISITS` in `src/lib/engine/story.ts`). First Flight is also due at 50 and
+  comes first; Sparrow shows on the next finished step. `milestone` stays O(1): three fixed checks.
+- Each visit is a story moment (`sparrow-visit`, `heron-visit`, `magpie-visit` in
+  `src/data/story.ts`), not a chapter, so the Light story setting leaves them out (DESIGN.md 7.7
+  lists "a neighbour visit" apart from "each chapter"). Each leaves a short note; the neighbour
+  stands on the hill in the dusk scene, drawn from `characters/neighbours.tsx`. SAMPLE CONTENT.
+- Tests: three new unit tests (order, First Flight first, Light and Off), one changed assertion
+  (after the finale Sparrow is now due, not nothing), a Heron e2e test, and `magpie-visit`
+  screenshots in `docs/screenshots/phase-7`.
+- Still not built: the "new branch" moment.

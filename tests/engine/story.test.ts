@@ -98,7 +98,32 @@ describe("chapters by finished small things (DESIGN.md 7.5)", () => {
     const letterSeen = markSeen(stormSeen, "chapter-5", DAY);
     expect(milestone(letterSeen, 49, false)).toBeUndefined();
     expect(milestone(letterSeen, 50, false)).toBe("chapter-6");
-    expect(milestone(markSeen(letterSeen, "chapter-6", DAY), 500, true)).toBeUndefined();
+    expect(milestone(markSeen(letterSeen, "chapter-6", DAY), 500, true)).toBe("sparrow-visit");
+  });
+
+  it("after the finale a neighbour returns every 15 steps: Sparrow 50, Heron 65, Magpie 80", () => {
+    const chaptersSeen = ["chapter-4", "chapter-5", "chapter-6"].reduce((l, id) => markSeen(l, id as "chapter-4", DAY), FRESH_STORY);
+    expect(milestone(chaptersSeen, 49, true)).toBeUndefined();
+    expect(milestone(chaptersSeen, 50, false)).toBe("sparrow-visit");
+    const sparrow = markSeen(chaptersSeen, "sparrow-visit", DAY);
+    expect(milestone(sparrow, 64, false)).toBeUndefined();
+    expect(milestone(sparrow, 65, false)).toBe("heron-visit");
+    const heron = markSeen(sparrow, "heron-visit", DAY);
+    expect(milestone(heron, 79, false)).toBeUndefined();
+    expect(milestone(heron, 80, false)).toBe("magpie-visit");
+    expect(milestone(markSeen(heron, "magpie-visit", DAY), 500, false)).toBeUndefined();
+  });
+
+  it("at 50 First Flight comes first and Sparrow the time after", () => {
+    const log = markSeen(markSeen(FRESH_STORY, "chapter-4", DAY), "chapter-5", DAY);
+    expect(milestone(log, 50, false)).toBe("chapter-6");
+    expect(milestone(markSeen(log, "chapter-6", DAY), 50, false)).toBe("sparrow-visit");
+  });
+
+  it("a visit is not a chapter: On shows it, Light and Off do not", () => {
+    expect(due(FRESH_STORY, "heron-visit", DAY, "on")).toBe(true);
+    expect(due(FRESH_STORY, "heron-visit", DAY, "light")).toBe(false);
+    expect(due(FRESH_STORY, "heron-visit", DAY, "off")).toBe(false);
   });
 
   it("the finale comes at 40 once a learning path has started", () => {

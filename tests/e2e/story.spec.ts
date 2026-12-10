@@ -98,3 +98,23 @@ test("the 20th small thing brings the Storm instead of the small moment, and it 
   await expect(page.getByRole("button", { name: "Done", exact: true })).toBeVisible();
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
+
+test("after the chapters, the 65th small thing brings Heron on a visit, drawn on the hill", async ({ page }) => {
+  await page.addInitScript(() => {
+    if (localStorage.getItem("first-step-today")) return;
+    const day = new Date().toLocaleDateString("en-CA");
+    const fresh = { done: {}, finishedToday: [], lastStarted: {}, mvt: {}, splits: {}, decay: {}, skips: {}, outcomes: {}, hours: {} };
+    localStorage.setItem("first-step-today", JSON.stringify({ version: 2, day, ...fresh, practice: { "earlier/step": 64 } }));
+    const seen = Object.fromEntries(["chapter-3", "chapter-4", "chapter-5", "chapter-6", "sparrow-visit"].map((id) => [id, "2026-01-01"]));
+    localStorage.setItem("first-step-story", JSON.stringify({ version: 1, seen, levels: {}, firstHop: true }));
+  });
+  await page.goto("/today");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.getByRole("button", { name: "Done", exact: true }).click();
+  const visit = page.getByRole("dialog", { name: "A visit from Heron" });
+  await expect(visit).toBeVisible();
+  await expect(visit.getByText("Heron came back and left a note: Slow is a good speed.")).toBeVisible();
+  await expect(visit.locator("svg svg svg")).toHaveCount(1); // Heron, inside the scene
+  await visit.getByRole("button", { name: "Skip" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});

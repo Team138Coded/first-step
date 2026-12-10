@@ -56,16 +56,22 @@ export const LETTER_AT = 35;
 export const FLIGHT_AT = 50;
 /** The finale comes earlier, at this many, once a learning path has started. */
 export const FLIGHT_WITH_PATH_AT = 40;
+/** After Owl's letter a neighbour returns every 15 finished steps (owners' choice, 2026-12-10). */
+export const VISITS: readonly (readonly [MomentId, number])[] = [
+  ["sparrow-visit", 50],
+  ["heron-visit", 65],
+  ["magpie-visit", 80],
+];
 
 /**
- * The next chapter that `steps` finished small things have earned and the log has not shown,
+ * The next chapter or neighbour visit that `steps` finished small things have earned and the log has not shown,
  * in story order, so a big jump (a seeded demo) still plays them one at a time. O(1).
  */
 export function milestone(log: StoryLog, steps: number, pathStarted: boolean): MomentId | undefined {
   if (steps >= STORM_AT && !log.seen["chapter-4"]) return "chapter-4";
   if (steps >= LETTER_AT && !log.seen["chapter-5"]) return "chapter-5";
   if ((steps >= FLIGHT_AT || (pathStarted && steps >= FLIGHT_WITH_PATH_AT)) && !log.seen["chapter-6"]) return "chapter-6";
-  return undefined;
+  return VISITS.find(([id, at]) => steps >= at && !log.seen[id])?.[0];
 }
 
 /** A level up (Chapter 2 the first time) or a kind reset since Today was last open. */

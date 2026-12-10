@@ -71,6 +71,21 @@ const SCREENS: { name: string; phase?: string; go: (p: Page) => Promise<void> }[
   { name: "walk-results", phase: "phase-5", go: async (p) => { await seedMathsWalk(p, "done"); await p.goto("/learn/numbers"); await expect(p.getByRole("list", { name: "What Wren found" })).toBeVisible(); } },
   { name: "characters", phase: "phase-6", go: async (p) => { await p.goto("/characters"); await expect(p.getByRole("heading", { name: "Characters", level: 1 })).toBeVisible(); } },
   {
+    name: "magpie-visit",
+    phase: "phase-7",
+    go: async (p) => {
+      await p.addInitScript(() => {
+        const day = new Date().toLocaleDateString("en-CA");
+        const fresh = { done: {}, finishedToday: [], lastStarted: {}, mvt: {}, splits: {}, decay: {}, skips: {}, outcomes: {}, hours: {} };
+        localStorage.setItem("first-step-today", JSON.stringify({ version: 2, day, ...fresh, practice: { "earlier/step": 80 } }));
+        const seen = Object.fromEntries(["chapter-3", "chapter-4", "chapter-5", "chapter-6", "sparrow-visit", "heron-visit"].map((id) => [id, "2026-01-01"]));
+        localStorage.setItem("first-step-story", JSON.stringify({ version: 1, seen, levels: {}, firstHop: true }));
+      });
+      await p.goto("/today");
+      await expect(p.getByRole("dialog", { name: "A visit from Magpie" })).toBeVisible();
+    },
+  },
+  {
     name: "lesson-idea",
     phase: "phase-7",
     go: async (p) => {

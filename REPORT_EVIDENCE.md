@@ -210,9 +210,9 @@ All in `docs/screenshots/`, each at 375 and 1280 px in light, dark and high cont
   checked by an Easy Read specialist.
 - Content. Every task, lesson, question, concept graph and story line is sample content. No
   specialist, teacher or clinician has reviewed it.
-- The Storm, Owl's letter and First Flight were tested by seeding the step count; nobody has
-  played 50 real steps through to the finale in one go. Later neighbour visits and the "new branch"
-  moment have no milestone numbers in DESIGN.md, so they are not built.
+- The Storm, Owl's letter, First Flight and the neighbour visits (Sparrow 50, Heron 65, Magpie 80,
+  set by the owners) were tested by seeding the step count; nobody has played 80 real steps
+  through in one go. The "new branch" moment has no trigger in DESIGN.md, so it is not built.
 - Legal. Children's privacy law (DESIGN.md 11) has not been checked.
 - DESIGN.md 12 ("no three.js and no video") is now met: the three.js stage and the earlier app's
   video loops were removed with the owners' approval.

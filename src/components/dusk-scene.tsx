@@ -3,6 +3,8 @@
 import { useId, type ReactNode } from "react";
 import { useSettings } from "@/lib/store/settings";
 import { cn } from "@/lib/utils";
+import type { Neighbour } from "@/data/story";
+import { Heron, Magpie, Sparrow } from "./characters/neighbours";
 import { HelperArt } from "./characters/person";
 import { Wren, type WrenMood } from "./wren";
 
@@ -30,6 +32,7 @@ export function DuskScene({
   helper = false,
   short = false,
   rain = false,
+  neighbour,
   className,
 }: {
   lit?: number;
@@ -43,6 +46,8 @@ export function DuskScene({
   short?: boolean;
   /** Rain blown in on the wind, for the Storm. Falls slowly; holds still with less motion. */
   rain?: boolean;
+  /** A neighbour standing on the hill, on a visit. */
+  neighbour?: Neighbour;
   className?: string;
 }) {
   const id = useId();
@@ -101,6 +106,11 @@ export function DuskScene({
               <line key={`${x},${y}`} x1={x} y1={y} x2={x - 7} y2={y + 14} />
             ))}
           </g>
+        )}
+        {neighbour && (
+          <svg x="38" y="92" width="64" height="72" overflow="visible">
+            {{ sparrow: <Sparrow />, heron: <Heron />, magpie: <Magpie /> }[neighbour]}
+          </svg>
         )}
         {helper && (
           <svg x="322" y="116" width="42" height="55" viewBox="0 0 200 260" overflow="visible">

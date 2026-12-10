@@ -58,7 +58,7 @@ export function StoryMoment({
       }}
       className="m-auto w-[min(100%-2rem,560px)] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[var(--radius-lg)] bg-card p-0 text-ink shadow-[0_8px_32px_var(--shadow-ink)] sheet-edge backdrop:bg-[rgb(27_21_48/0.55)]"
     >
-      <DuskScene lit={m.lit} mood={m.mood} idle={settings.motion !== "less"} helper={id === "helper"} rain={m.rain} />
+      <DuskScene lit={m.lit} mood={m.mood} idle={settings.motion !== "less"} helper={id === "helper"} rain={m.rain} neighbour={m.neighbour} />
       <div className="flex flex-col gap-4 px-5 pt-4 pb-5 sm:px-7">
         {!plain && <p className="w-fit rounded-[var(--radius-pill)] border-2 border-ink px-3 text-label font-bold">Sample story</p>}
         <h2 id={`moment-${id}`} className="text-heading font-bold">
