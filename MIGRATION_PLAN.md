@@ -233,3 +233,11 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
   deleted, per DESIGN.md 12 ("no video"). The Moving scene setting stays: every still now drifts
   slowly, as stills without a clip already did; less motion keeps them still. The e2e test for the
   loop now checks that no video plays, and the clip-failure test went with the clips.
+
+## The Storm's rain (2026-12-10)
+
+- DESIGN.md 7 says rain and wind arrive in Chapter 4. `DuskScene` takes `rain`, set only on the
+  Storm moment: slanted SVG lines in the ink token at low opacity, falling one slow even step
+  (`rain-fall`, 1.8 s, linear). Reduced motion and the less-motion setting hold it still. Drawn
+  in code, no generation credits. The Storm e2e test checks the rain and that reduced motion
+  stops it; the Storm screenshots in `docs/screenshots/phase-6` were retaken.

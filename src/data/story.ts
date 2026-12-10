@@ -34,6 +34,8 @@ export type Moment = {
   easy: string;
   mood: WrenMood;
   lit: number;
+  /** Rain and wind over the scene (DESIGN.md 7: the Storm). */
+  rain?: boolean;
 };
 
 export const STORY_STATUS = "sample" as const;
@@ -88,6 +90,7 @@ export const MOMENTS: Record<MomentId, Moment> = {
     easy: "A storm comes. Wren is scared. You breathe slowly with Wren. The storm goes away. Wren says thank you.",
     mood: "worried",
     lit: 5,
+    rain: true,
   },
   "chapter-5": {
     id: "chapter-5",

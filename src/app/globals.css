@@ -235,7 +235,7 @@
   }
 }
 
-/* Cinematic only: the still drifts slowly, standing in for the looping clip. */
+/* Moving scenes only: the still drifts slowly. */
 @keyframes scene-drift {
   from {
     transform: scale(1.02) translate3d(0, 0, 0);
@@ -295,6 +295,25 @@
   }
   :root[data-motion="less"] .wren-blink,
   :root[data-motion="less"] .wren-tilt {
+    animation: none;
+  }
+}
+
+/* The Storm's rain: one tile (60 units) down and a little sideways, slow and even. */
+@keyframes rain-fall {
+  from { transform: translate(0, 0); }
+  to { transform: translate(-30px, 60px); }
+}
+@layer utilities {
+  .rain {
+    animation: rain-fall 1.8s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rain {
+      animation: none;
+    }
+  }
+  :root[data-motion="less"] .rain {
     animation: none;
   }
 }

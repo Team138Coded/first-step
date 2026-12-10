@@ -107,6 +107,7 @@ Node v24.19.0, 2026-12-09
 | Playwright, re-run of the 8 changed specs after the fix (setup-baseline, a11y, story, share, screen-reader, settings, learn-subject, walk) | 8 | 224 | 222 pass; the long keyboard-only baseline test hit the 30 s limit after its new Chapter 3 step, so it is marked slow |
 | Playwright, setup-baseline again after that | 1 | 14 | all pass |
 | Playwright, full run after the paper stage was replaced | 16 | 600 (396 run, 204 skipped) | all pass |
+| Playwright, full run after the video loops were removed | 16 | 622 (394 run, 228 skipped) | all pass |
 | Screenshots for Phase 6 (`SHOTS=1`) | 1 | 18 | all pass |
 
 Lint (`npx eslint .`) and types (`npx tsc --noEmit`) are clean. Line coverage is not measured: the

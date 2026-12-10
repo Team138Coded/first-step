@@ -16,6 +16,11 @@ const LANTERNS = [30, 67, 104, 141, 178, 215, 252];
  * and stay visible (lanterns never go out). `bubble` is Wren's line, shown as plain text
  * on a solid panel, never on the gradient.
  */
+/** Raindrops, slanted by the wind, tiled every 60 units down so the fall loops without a seam. */
+const RAIN: readonly (readonly [number, number])[] = Array.from({ length: 22 }, (_, i) => i).flatMap((i) =>
+  [-60, 0, 60, 120, 180].map((row) => [-20 + i * 21 + (i % 3) * 6, row + ((i * 23) % 60)] as const),
+);
+
 export function DuskScene({
   lit = 0,
   mood = "calm",
@@ -24,6 +29,7 @@ export function DuskScene({
   night = false,
   helper = false,
   short = false,
+  rain = false,
   className,
 }: {
   lit?: number;
@@ -35,6 +41,8 @@ export function DuskScene({
   helper?: boolean;
   /** A lower frame on phones, for screens whose text needs the room (a lesson). */
   short?: boolean;
+  /** Rain blown in on the wind, for the Storm. Falls slowly; holds still with less motion. */
+  rain?: boolean;
   className?: string;
 }) {
   const id = useId();
@@ -87,6 +95,13 @@ export function DuskScene({
             </g>
           );
         })}
+        {rain && (
+          <g className="rain" stroke="var(--ink)" strokeWidth="1.5" strokeLinecap="round" opacity="0.35">
+            {RAIN.map(([x, y]) => (
+              <line key={`${x},${y}`} x1={x} y1={y} x2={x - 7} y2={y + 14} />
+            ))}
+          </g>
+        )}
         {helper && (
           <svg x="322" y="116" width="42" height="55" viewBox="0 0 200 260" overflow="visible">
             <HelperArt />

@@ -84,6 +84,12 @@ test("the 20th small thing brings the Storm instead of the small moment, and it 
   await page.getByRole("button", { name: "Done", exact: true }).click();
   const storm = page.getByRole("dialog", { name: "Chapter 4: The Storm" });
   await expect(storm).toBeVisible();
+  // Rain and wind arrive (DESIGN.md 7), drawn in the scene and falling slowly.
+  const rain = storm.locator("svg .rain");
+  await expect(rain).toHaveCount(1);
+  expect(await rain.evaluate((el) => getComputedStyle(el).animationName)).toBe("rain-fall");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  expect(await rain.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
   await storm.getByRole("button", { name: "Read the words" }).click();
   await expect(storm.getByText(/I couldn't have done that alone/).first()).toBeVisible();
   await storm.getByRole("button", { name: "Skip" }).click();
