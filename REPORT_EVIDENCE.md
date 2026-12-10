@@ -115,6 +115,8 @@ Node v24.19.0, 2026-12-09
 | Playwright, full run after that fix (2026-12-10) | 16 | 722 (398 run, 324 skipped) | 397 pass; 1 failed once: More to Helper on mobile timed out (screens not touched); the helper spec then passed 42 of 42 over three repeats |
 | Playwright, helper spec after the More-to-Helper click was made to retry while still on More (2026-12-10) | 1 | 70 per run (5 repeats x 7 tests x 2 sizes) | 70 of 70, two runs in a row |
 | Playwright, final full run on the finished branch (2026-12-10) | 16 | 722 (398 run, 324 skipped) | all pass |
+| Playwright, full run after voice matching and Wren's movement (2026-12-10, `PORT=3100`) | 17 | 730 (406 run, 324 skipped) | 405 pass; 1 failed once: the /design axe check timed out waiting for the page on a slow machine (the run took 58 min); it then passed 12 of 12 over three repeats |
+| Vitest after voice matching | 38 | 747 | all pass |
 | Screenshots for Phase 6 (`SHOTS=1`) | 1 | 18 | all pass |
 
 Lint (`npx eslint .`) and types (`npx tsc --noEmit`) are clean. Line coverage is not measured: the

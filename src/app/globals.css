@@ -256,6 +256,36 @@
   0%, 100% { transform: rotate(0deg); }
   50% { transform: rotate(-4deg); }
 }
+/* Wren's acts, one at a time (see useActs in wren.tsx; lengths match ACT_MS there). */
+@keyframes wren-breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.015, 1.025); }
+}
+@keyframes wren-look {
+  0%, 100% { transform: translateX(0); }
+  15%, 45% { transform: translateX(-5px); }
+  60%, 85% { transform: translateX(5px); }
+}
+@keyframes wren-ruffle {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(-10deg); }
+  65% { transform: rotate(6deg); }
+}
+@keyframes wren-hop {
+  0%, 100% { transform: translate(0, 0); }
+  45% { transform: translate(-14px, -18px); }
+  75% { transform: translate(-6px, 0); }
+}
+@keyframes wren-flap {
+  0%, 100% { transform: rotate(0deg); }
+  25%, 75% { transform: rotate(-22deg); }
+  50% { transform: rotate(8deg); }
+}
+@keyframes wren-nod {
+  0%, 100% { transform: rotate(0deg); }
+  35% { transform: rotate(7deg); }
+  70% { transform: rotate(-2deg); }
+}
 @layer utilities {
   .wren-blink {
     animation: wren-blink 5s var(--ease) infinite;
@@ -263,18 +293,57 @@
   .wren-tilt {
     animation: wren-tilt 9s var(--ease) infinite;
   }
+  .wren-breathe {
+    animation: wren-breathe 4s ease-in-out infinite;
+  }
+  .wren-look .wren-eyes {
+    animation: wren-look 1.4s var(--ease);
+  }
+  .wren-ruffle .wren-wing {
+    animation: wren-ruffle 0.5s var(--ease);
+  }
+  .wren-hop {
+    animation: wren-hop 0.45s var(--ease);
+  }
+  .wren-cheer {
+    animation: wren-hop 0.45s var(--ease);
+  }
+  .wren-cheer .wren-wing {
+    animation: wren-flap 0.7s var(--ease);
+  }
+  .wren-nod {
+    animation: wren-nod 0.5s var(--ease);
+  }
+  /* Listening: she leans in toward the Keeper. A pose, not a loop. */
+  .wren-listen {
+    transform: rotate(-7deg) translateY(2px);
+    transition: transform var(--dur) var(--ease);
+  }
   .lantern {
     transition: fill var(--dur-slow) var(--ease);
   }
   @media (prefers-reduced-motion: reduce) {
     .wren-blink,
-    .wren-tilt {
+    .wren-tilt,
+    .wren-breathe,
+    .wren-hop,
+    .wren-cheer,
+    .wren-nod,
+    .wren-look .wren-eyes,
+    .wren-ruffle .wren-wing,
+    .wren-cheer .wren-wing {
       animation: none;
     }
+    .wren-listen {
+      transition: none;
+    }
   }
-  :root[data-motion="less"] .wren-blink,
-  :root[data-motion="less"] .wren-tilt {
+  :root[data-motion="less"] :is(.wren-blink, .wren-tilt, .wren-breathe, .wren-hop, .wren-cheer, .wren-nod),
+  :root[data-motion="less"] :is(.wren-look .wren-eyes, .wren-ruffle .wren-wing, .wren-cheer .wren-wing) {
     animation: none;
+  }
+  :root[data-motion="less"] .wren-listen {
+    transition: none;
   }
 }
 

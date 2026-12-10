@@ -294,3 +294,26 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
   still use them as plain soft-card helpers.
 - Tests changed with approval: Path labels (`up next`, `growing now`, `comfortable`, `next when
   you're ready`) became `current`, `current`, `lit`, `ahead`. Screenshot `path` added to phase 7.
+
+## Voice matching and a livelier Wren (owner approved 2026-12-10)
+
+- Voice: the browser's recogniser has no sensitivity setting, so the app now reads what it
+  hears more kindly. Commands and screen choices accept known sound-alikes ("dun", "necks",
+  "hep") and one-letter slips of words 4 letters or longer ("nest" for "next"), but only after
+  exact words were tried in every guess, and never by changing a word the screen itself
+  listens for ("step" stays "step"). 5 guesses instead of 3; the microphone waits about 40
+  seconds of silence instead of 20; listening uses the device's English (en-IN, en-GB) when
+  it has one (`deviceEnglish` in `src/lib/voice/listen.ts`).
+- Wren (`src/components/wren.tsx`): besides the blink she breathes, and every 4 to 9 seconds
+  does one small thing (looks around, ruffles her wings, or takes a little hop). A tap makes
+  her hop and chirp (the chirp follows the Chime setting). A newly lit lantern makes her hop
+  toward the lanterns, cheering makes her flap, another mood makes her nod, and she leans in
+  while the microphone is on (Today and Learn). One act at a time; a tap replaces the running
+  one. Every movement is a CSS class, switched off by reduced motion and the Less motion setting.
+- Not changed: Today, Learn and the demo animate Wren unless motion is reduced, whatever the
+  Scenes setting says (Still is the default). Whether Still should also stop her there is an
+  owner decision. Setup, the first hop and the Welcome Walk do not pass the listening lean yet.
+- Tests: `tests/voice/commands.test.ts` (near-misses, device English), `tests/e2e/wren.spec.ts`
+  (tap hop, idle acts, listening lean, less motion). Playwright now takes `PORT`, because
+  another program on this laptop held port 3000.
+

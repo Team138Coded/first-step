@@ -244,6 +244,7 @@ export function TodayScreen() {
         lit={lit}
         mood={mood}
         idle={!reduce}
+        listening={voice.listening}
         bubble={settings.story !== "off" && v ? line : undefined}
       />
       {/* A no-break space on every other message makes a repeated line count as new. */}

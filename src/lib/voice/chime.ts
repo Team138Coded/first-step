@@ -1,7 +1,7 @@
 /*
  * The optional "step done" chime: two soft rising sine notes (G4 then C5), about half
- * a second in all, made with Web Audio so there is no sound file to load. There is no
- * other sound in the app: no buzzers, no failure sounds.
+ * a second in all, made with Web Audio so there is no sound file to load. The only other
+ * sound is Wren's chirp when she is tapped. No buzzers, no failure sounds.
  */
 
 let context: AudioContext | undefined;
@@ -19,6 +19,19 @@ export function chime(volume: keyof typeof PEAK = "medium"): void {
   const now = context.currentTime;
   note(context, 392, now, 0.22, PEAK[volume]);
   note(context, 523.25, now + 0.16, 0.36, PEAK[volume]);
+}
+
+/** Wren's chirp when tapped (DESIGN.md 7.6): two quick, quiet high notes. Same switch as the chime. */
+export function chirp(volume: keyof typeof PEAK = "medium"): void {
+  try {
+    context ??= new AudioContext();
+    void context.resume();
+  } catch {
+    return;
+  }
+  const now = context.currentTime;
+  note(context, 1318.5, now, 0.09, PEAK[volume] * 0.6);
+  note(context, 1568, now + 0.08, 0.12, PEAK[volume] * 0.6);
 }
 
 /** A short buzz on devices that can (many phones; not iPhone Safari). Silent elsewhere. */

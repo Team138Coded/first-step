@@ -33,6 +33,7 @@ export function DuskScene({
   short = false,
   rain = false,
   neighbour,
+  listening = false,
   className,
 }: {
   lit?: number;
@@ -48,6 +49,8 @@ export function DuskScene({
   rain?: boolean;
   /** A neighbour standing on the hill, on a visit. */
   neighbour?: Neighbour;
+  /** The microphone is on: Wren leans in to listen. */
+  listening?: boolean;
   className?: string;
 }) {
   const id = useId();
@@ -120,7 +123,7 @@ export function DuskScene({
       </svg>
       {/* Wren and her line sit over the drawn scene, which is at most about 490px wide. */}
       <div className="absolute inset-y-0 left-1/2 w-full max-w-[490px] -translate-x-1/2">
-        <Wren mood={mood} idle={idle} className={cn("absolute top-3 right-[8%]", tone === "younger" ? "h-28 w-28 sm:h-36 sm:w-36" : "h-24 w-24 sm:h-28 sm:w-28")} />
+        <Wren mood={mood} idle={idle} cue={shown} listening={listening} className={cn("absolute top-3 right-[8%]", tone === "younger" ? "h-28 w-28 sm:h-36 sm:w-36" : "h-24 w-24 sm:h-28 sm:w-28")} />
         {bubble && (
           <div className="absolute bottom-7 left-4 max-w-[62%] rounded-[var(--radius-card)] bg-card px-4 py-2 text-body text-ink shadow-[0_2px_8px_var(--shadow-ink)] sheet-edge">
             {bubble}
