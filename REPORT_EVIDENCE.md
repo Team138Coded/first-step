@@ -108,6 +108,7 @@ Node v24.19.0, 2026-12-09
 | Playwright, setup-baseline again after that | 1 | 14 | all pass |
 | Playwright, full run after the paper stage was replaced | 16 | 600 (396 run, 204 skipped) | all pass |
 | Playwright, full run after the video loops were removed | 16 | 622 (394 run, 228 skipped) | all pass |
+| Playwright, full run after the Storm rain and neighbour visits | 16 | 636 (396 run, 240 skipped) | all pass |
 | Screenshots for Phase 6 (`SHOTS=1`) | 1 | 18 | all pass |
 
 Lint (`npx eslint .`) and types (`npx tsc --noEmit`) are clean. Line coverage is not measured: the
