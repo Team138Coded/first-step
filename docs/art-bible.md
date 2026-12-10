@@ -1,5 +1,9 @@
 # Art bible: The House
 
+> **Retired 2026-12-10.** The photographs this file describes were removed from the app
+> (owner approved). Every scene is now the SVG dusk scene in `src/components/dusk-scene.tsx`;
+> DESIGN.md sections 3 and 10 are the rules. This file is kept as history only.
+
 Every scene in First Step is the same house, photographed the same way. This file is
 pasted into every image prompt, and every candidate is checked against it. Nothing
 generated ships until the owner approves the look (CINEMATIC.md, phase 3 review gate).

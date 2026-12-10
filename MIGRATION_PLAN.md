@@ -45,7 +45,7 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
 | `src/data/lessons`, `items`, `curriculum` | KEEP | Maths end to end, English seeded; other subjects hidden from Learn, not deleted | spec 9a | 5 |
 | `public/scenes/*` | DELETED (owner OK 2026-12-10) | Photographs do not fit the flat illustrated world; nothing uses them now | spec 6 | 7 |
 | `three`, `@react-three/fiber`, `@react-three/drei`, `@types/three` | DELETED (Phase 7, owner OK 2026-12-09) | Only `paper-stage.tsx` used them | spec 12 | 7 |
-| `docs/look/`, `docs/art-bible.md` | KEEP until Phase 6 review | Superseded by spec section 6; kept as history | — | 6 |
+| `docs/look/`, `docs/art-bible.md` | KEEP (history) | Photos retired 2026-12-10; the art bible is marked retired. `docs/look/originals` (61 MB) is git-ignored and local only | — | 7 |
 
 ## Baseline
 

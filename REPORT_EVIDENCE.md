@@ -114,6 +114,7 @@ Node v24.19.0, 2026-12-09
 | Playwright, full run after the paper pieces were replaced (2026-12-10) | 16 | 720 (398 run, 324 skipped) | 396 pass; 2 failed: Path ran past 320 px at 200% text. Fixed with a one-column grid and wrapping buttons |
 | Playwright, full run after that fix (2026-12-10) | 16 | 722 (398 run, 324 skipped) | 397 pass; 1 failed once: More to Helper on mobile timed out (screens not touched); the helper spec then passed 42 of 42 over three repeats |
 | Playwright, helper spec after the More-to-Helper click was made to retry while still on More (2026-12-10) | 1 | 70 per run (5 repeats x 7 tests x 2 sizes) | 70 of 70, two runs in a row |
+| Playwright, final full run on the finished branch (2026-12-10) | 16 | 722 (398 run, 324 skipped) | all pass |
 | Screenshots for Phase 6 (`SHOTS=1`) | 1 | 18 | all pass |
 
 Lint (`npx eslint .`) and types (`npx tsc --noEmit`) are clean. Line coverage is not measured: the
