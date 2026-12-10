@@ -30,6 +30,9 @@ let speaking = false;
 let active: { stop: () => void } | undefined;
 let pendingStart: ReturnType<typeof setTimeout> | undefined;
 let lastLine = { text: "", at: 0 };
+/** When the engine was last cancelled mid-line. Chrome drops a line queued right after that. */
+let cutAt = -Infinity;
+const CUT_GAP_MS = 250;
 
 /** The line the app finished saying in the last few seconds, or "". The microphone can hear its echo. */
 export function recentlySaid(withinMs = 4000): string {
@@ -50,21 +53,24 @@ export function clampRate(rate: number): number {
  */
 export function speak(text: string, { rate = DEFAULT_RATE, interrupt = true } = {}): Promise<void> {
   if (!canSpeak() || !text.trim()) return Promise.resolve();
-  const wasBusy = speaking;
   if (interrupt) cancelSpeech();
+  // A cut just now, here or by the screen we came from, needs a beat before the next line.
+  const justCut = Date.now() - cutAt < CUT_GAP_MS;
   return new Promise((done) => {
     queue.push({ text, rate: clampRate(rate), done });
     if (speaking) return;
     speaking = true;
     startListeners.forEach((notify) => notify());
     // Chrome can drop an utterance queued in the same tick as cancel(); give it a beat.
-    if (wasBusy && interrupt) pendingStart = setTimeout(next, 50);
+    if (justCut) pendingStart = setTimeout(next, 50);
     else next();
   });
 }
 
 /** Stop talking now and drop everything queued. */
 export function cancelSpeech(): void {
+  const engine = canSpeak() ? window.speechSynthesis : undefined;
+  if (speaking || engine?.speaking || engine?.pending) cutAt = Date.now();
   clearTimeout(pendingStart);
   queue.splice(0).forEach((item) => item.done());
   active?.stop();

@@ -56,6 +56,22 @@ describe("speak", () => {
     await speechIdle();
   });
 
+  it("after a screen cuts its own line, the next screen's first line still gets a beat before it starts", async () => {
+    const { speak, cancelSpeech } = await load();
+    void speak("Reading: Easy Read.");
+    cancelSpeech(); // the old screen leaves mid-line
+    void speak("There's one small thing to do. Go to a window.");
+    expect(said.map((u) => u.text)).toEqual(["Reading: Easy Read."]); // not queued in the same tick as cancel
+    vi.advanceTimersByTime(60);
+    expect(said.map((u) => u.text)).toEqual(["Reading: Easy Read.", "There's one small thing to do. Go to a window."]);
+  });
+
+  it("starts at once when nothing was cut", async () => {
+    const { speak } = await load();
+    void speak("Go to a window.");
+    expect(said.map((u) => u.text)).toEqual(["Go to a window."]);
+  });
+
   it("keeps the rate between 0.6 and 1.4", async () => {
     const { speak } = await load();
     void speak("Slow", { rate: 0.1 });

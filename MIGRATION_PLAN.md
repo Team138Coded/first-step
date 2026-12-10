@@ -347,3 +347,11 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
   only shown on screen (`screen-voice.ts`, Learn). Tests: `tests/voice/listen.test.ts`
   (isEcho), `tests/e2e/voice.spec.ts` (help said once, echo ignored, real answer still works).
 
+## First Hop was silent after setup (2026-12-11)
+
+- Owner report: no speech on "Go to a window". Leaving setup cuts its own line (cancelSpeech),
+  and First Hop queued its first line in the same tick; Chrome drops an utterance queued right
+  after cancel(). `speak.ts` now remembers when speech was last cut and waits 50 ms before
+  starting a line queued within 250 ms of a cut, whichever screen made the cut.
+  Tests: two cases in `tests/voice/speak.test.ts`.
+
