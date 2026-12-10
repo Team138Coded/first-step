@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { parseCommand } from "./commands";
 import { canListen, listenOnce, listenProblem } from "./listen";
 import { canSpeak, onSpeechStart, speechIdle } from "./speak";
 
@@ -13,7 +14,12 @@ export const useCanListen = () => useSyncExternalStore(never, canListen, () => f
 /** Six silent turns in a row (about 40 seconds) and the microphone switches off. */
 const QUIET_TURNS = 6;
 
-type Handlers = { onHeard: (alternatives: string[]) => void; onProblem: (message: string) => void };
+type Handlers = {
+  onHeard: (alternatives: string[]) => void;
+  onProblem: (message: string) => void;
+  /** Whether an early guess already names something this screen does. Default: a voice command. */
+  understands?: (alternatives: string[]) => boolean;
+};
 
 /**
  * Hands-free listening: listen for a phrase, hand it over, wait until the app has
@@ -47,7 +53,7 @@ export function useVoiceLoop(handlers: Handlers) {
     while (active.current) {
       await speechIdle();
       if (!active.current) break;
-      const turn = listenOnce();
+      const turn = listenOnce(undefined, (alts) => (latest.current.understands ?? ((a) => parseCommand(a) !== undefined))(alts));
       session.current = turn;
       const heard = await turn.result;
       session.current = undefined;

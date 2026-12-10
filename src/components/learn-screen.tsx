@@ -124,7 +124,7 @@ export function LearnScreen() {
   const [spoken, setSpoken] = useState({ text: "", n: 0 });
   const actionsRef = useRef<HTMLDivElement>(null);
   const focusPending = useRef(false);
-  const voice = useVoiceLoop({ onHeard, onProblem: (message) => tell(message, true) });
+  const voice = useVoiceLoop({ onHeard, onProblem: (message) => tell(message, true), understands: (alts) => parseCommand(alts) !== undefined || heardOption(alts, optionsNow() ?? []) !== undefined });
 
   const stage = chosen ?? (learn ? firstStage(learn, favourite) : undefined);
 
@@ -204,6 +204,12 @@ export function LearnScreen() {
   }
 
   // ---- voice: the same actions as the buttons ----
+  /** The answers on screen now (a warm-up question or a check), if any. */
+  function optionsNow(): Check["options"] | undefined {
+    if (stage?.kind === "warmup") return warmup[stage.index].options;
+    return stage?.kind === "check" ? stage.run.lesson.ideas[stage.run.index].check.options : undefined;
+  }
+
   function onHeard(alternatives: string[]) {
     if (!stage) return;
     const command = parseCommand(alternatives);
@@ -214,8 +220,7 @@ export function LearnScreen() {
     }
     if (command === "readIt") return tell(lineFor(stage), true);
 
-    const options: Check["options"] | undefined =
-      stage.kind === "warmup" ? warmup[stage.index].options : stage.kind === "check" ? stage.run.lesson.ideas[stage.run.index].check.options : undefined;
+    const options = optionsNow();
     const picked = options && heardOption(alternatives, options);
     if (picked !== undefined) return stage.kind === "warmup" ? warmupAnswer(picked) : stage.kind === "check" && answerCheck(stage.run, picked);
 

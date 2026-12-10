@@ -36,7 +36,7 @@ export function useScreenVoice({
 }) {
   const [settings] = useSettings();
   const [spoken, setSpoken] = useState({ text: "", n: 0 });
-  const loop = useVoiceLoop({ onHeard, onProblem: (message) => tell(message, true) });
+  const loop = useVoiceLoop({ onHeard, onProblem: (message) => tell(message, true), understands: (alts) => findSpoken(alts, allActions()) !== undefined });
 
   // Leaving the screen stops the voice mid-sentence rather than talking over the next page,
   // but someone using voice stays heard on the next screen.
@@ -87,9 +87,12 @@ export function useScreenVoice({
     tell("Stopped listening.", false);
   }
 
+  function allActions(): VoiceAction[] {
+    return [{ say: STOP, run: stop }, { say: REPEAT, run: () => (onRepeat?.(), tell(line, true)) }, ...actions];
+  }
+
   function onHeard(alternatives: string[]) {
-    const all: VoiceAction[] = [{ say: STOP, run: stop }, { say: REPEAT, run: () => (onRepeat?.(), tell(line, true)) }, ...actions];
-    const hit = findSpoken(alternatives, all);
+    const hit = findSpoken(alternatives, allActions());
     if (hit) hit.run();
     else tell(help, true);
   }

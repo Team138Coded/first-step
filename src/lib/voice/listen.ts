@@ -10,7 +10,7 @@ type Recognition = {
   continuous: boolean;
   interimResults: boolean;
   maxAlternatives: number;
-  onresult: ((event: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+  onresult: ((event: { results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal?: boolean }> }) => void) | null;
   onerror: ((event: { error: string }) => void) | null;
   onend: (() => void) | null;
   start(): void;
@@ -40,30 +40,47 @@ export function deviceEnglish(languages: readonly string[] = typeof navigator ==
   return languages.find((l) => /^en-[A-Za-z]{2}$/.test(l)) ?? "en-US";
 }
 
-/** Listen for one phrase. `result` always resolves; `stop()` ends it early. */
-export function listenOnce(lang = deviceEnglish()): { result: Promise<Heard>; stop: () => void } {
+/** How long a guess must stay the same before it is acted on, without waiting for the pause. */
+export const STEADY_MS = 300;
+
+/**
+ * Listen for one phrase. `result` always resolves; `stop()` ends it early.
+ * The browser only calls a phrase finished after about a second of quiet. With `accept`,
+ * a guess it accepts (a command the screen knows) is acted on once it has stayed the same
+ * for STEADY_MS, so the app answers while the person is still near the microphone.
+ */
+export function listenOnce(lang = deviceEnglish(), accept?: (alternatives: string[]) => boolean): { result: Promise<Heard>; stop: () => void } {
   const Recognizer = recognitionClass();
   if (!Recognizer) return { result: Promise.resolve({ kind: "failed" }), stop: () => {} };
 
   const rec = new Recognizer();
   rec.lang = lang;
   rec.continuous = false;
-  rec.interimResults = false;
+  rec.interimResults = !!accept; // early guesses, so a known command needn't wait for the pause
   rec.maxAlternatives = 5; // more guesses give the matcher more chances to find a command
 
   let outcome: Heard = { kind: "silence" };
   let stopped = false;
+  let steady: ReturnType<typeof setTimeout> | undefined;
   const result = new Promise<Heard>((resolve) => {
     rec.onresult = (event) => {
-      const guesses = event.results[0];
-      outcome = { kind: "heard", alternatives: Array.from(guesses, (g) => g.transcript) };
+      const guesses = event.results[event.results.length - 1];
+      const alternatives = Array.from(guesses, (g) => g.transcript);
+      const same = outcome.kind === "heard" && outcome.alternatives[0] === alternatives[0];
+      outcome = { kind: "heard", alternatives };
+      if (guesses.isFinal || same) return;
+      clearTimeout(steady);
+      if (accept?.(alternatives)) steady = setTimeout(() => rec.abort(), STEADY_MS); // onend then hands over `outcome`
     };
     rec.onerror = ({ error }) => {
       if (error === "not-allowed" || error === "service-not-allowed") outcome = { kind: "blocked" };
       else if (error === "audio-capture") outcome = { kind: "noMic" };
       else if (error !== "no-speech" && error !== "aborted") outcome = { kind: "failed" };
     };
-    rec.onend = () => resolve(stopped ? { kind: "stopped" } : outcome);
+    rec.onend = () => {
+      clearTimeout(steady);
+      resolve(stopped ? { kind: "stopped" } : outcome);
+    };
   });
 
   try {

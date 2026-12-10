@@ -317,3 +317,11 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
   (tap hop, idle acts, listening lean, less motion). Playwright now takes `PORT`, because
   another program on this laptop held port 3000.
 
+## Faster voice answers (2026-12-10)
+
+- The browser only finishes a phrase after about a second of quiet. Now a guess that already
+  names something the screen does (a command, an answer, a setup choice) is acted on once it
+  has stayed the same for 0.3 s (`STEADY_MS` in `src/lib/voice/listen.ts`). A guess still
+  growing ("not" before "not now") restarts the wait; anything the screen doesn't know waits
+  for the browser's pause as before. Tests: `tests/voice/listen.test.ts`.
+
