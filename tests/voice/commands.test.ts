@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { findSpoken, matchCommand, normalize, optionPhrases, parseCommand } from "@/lib/voice/commands";
+import { deviceEnglish } from "@/lib/voice/listen";
 
 describe("matchCommand", () => {
   it.each([
@@ -108,5 +109,41 @@ describe("optionPhrases", () => {
   it("accepts the label with or without its article", () => {
     expect(optionPhrases("A fish")).toEqual(["a fish", "fish"]);
     expect(optionPhrases("Start")).toEqual(["start"]);
+  });
+});
+
+describe("near-misses", () => {
+  it("hears common sound-alikes and one-letter slips of command words", () => {
+    expect(matchCommand("dun")).toBe("done");
+    expect(matchCommand("necks")).toBe("done"); // "next" means done
+    expect(matchCommand("nest step")).toBe("done");
+    expect(matchCommand("hep")).toBe("help");
+    expect(matchCommand("reed it to me")).toBe("readIt");
+    expect(matchCommand("smallet")).toBe("smaller");
+  });
+
+  it("never turns a real word into a different command", () => {
+    expect(matchCommand("step")).toBeUndefined(); // not "stop"
+    expect(matchCommand("dumb")).toBeUndefined();
+    expect(matchCommand("ready")).toBeUndefined(); // a longer word is not a slip
+    expect(matchCommand("i didn't dun it")).not.toBe("done");
+  });
+
+  it("prefers an exact command in any guess over a near-miss in an earlier one", () => {
+    expect(parseCommand(["stip", "help"])).toBe("help");
+  });
+
+  it("finds a near-miss of a screen's own choices, exact words first", () => {
+    const actions = [{ say: ["seven"], id: 7 }, { say: ["eleven"], id: 11 }];
+    expect(findSpoken(["sevan"], actions)?.id).toBe(7);
+    expect(findSpoken(["eleven"], actions)?.id).toBe(11);
+  });
+});
+
+describe("deviceEnglish", () => {
+  it("uses the device's English, or US English", () => {
+    expect(deviceEnglish(["ur-PK", "en-IN", "en-US"])).toBe("en-IN");
+    expect(deviceEnglish(["fr-FR"])).toBe("en-US");
+    expect(deviceEnglish([])).toBe("en-US");
   });
 });

@@ -10,8 +10,8 @@ const never = () => () => {};
 export const useCanSpeak = () => useSyncExternalStore(never, canSpeak, () => false);
 export const useCanListen = () => useSyncExternalStore(never, canListen, () => false);
 
-/** Three silent turns in a row (about 20 seconds) and the microphone switches off. */
-const QUIET_TURNS = 3;
+/** Six silent turns in a row (about 40 seconds) and the microphone switches off. */
+const QUIET_TURNS = 6;
 
 type Handlers = { onHeard: (alternatives: string[]) => void; onProblem: (message: string) => void };
 

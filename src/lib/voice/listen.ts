@@ -35,8 +35,13 @@ export function canListen(): boolean {
   return recognitionClass() !== undefined;
 }
 
+/** The device's own English (en-IN, en-GB, ...) suits the speaker's accent better; US English otherwise. */
+export function deviceEnglish(languages: readonly string[] = typeof navigator === "undefined" ? [] : navigator.languages): string {
+  return languages.find((l) => /^en-[A-Za-z]{2}$/.test(l)) ?? "en-US";
+}
+
 /** Listen for one phrase. `result` always resolves; `stop()` ends it early. */
-export function listenOnce(lang = "en-US"): { result: Promise<Heard>; stop: () => void } {
+export function listenOnce(lang = deviceEnglish()): { result: Promise<Heard>; stop: () => void } {
   const Recognizer = recognitionClass();
   if (!Recognizer) return { result: Promise.resolve({ kind: "failed" }), stop: () => {} };
 
@@ -44,7 +49,7 @@ export function listenOnce(lang = "en-US"): { result: Promise<Heard>; stop: () =
   rec.lang = lang;
   rec.continuous = false;
   rec.interimResults = false;
-  rec.maxAlternatives = 3;
+  rec.maxAlternatives = 5; // more guesses give the matcher more chances to find a command
 
   let outcome: Heard = { kind: "silence" };
   let stopped = false;
