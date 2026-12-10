@@ -71,6 +71,19 @@ const SCREENS: { name: string; phase?: string; go: (p: Page) => Promise<void> }[
   { name: "walk-results", phase: "phase-5", go: async (p) => { await seedMathsWalk(p, "done"); await p.goto("/learn/numbers"); await expect(p.getByRole("list", { name: "What Wren found" })).toBeVisible(); } },
   { name: "characters", phase: "phase-6", go: async (p) => { await p.goto("/characters"); await expect(p.getByRole("heading", { name: "Characters", level: 1 })).toBeVisible(); } },
   {
+    name: "new-branch",
+    phase: "phase-7",
+    go: async (p) => {
+      await p.addInitScript(() => {
+        if (localStorage.getItem("first-step-story")) return;
+        localStorage.setItem("first-step-story", JSON.stringify({ version: 1, seen: { "chapter-3": "2026-01-01" }, levels: {}, firstHop: true, branches: ["numbers"] }));
+      });
+      await seedFinishedBaseline(p);
+      await p.goto("/learn/routines");
+      await expect(p.getByRole("dialog", { name: "A new branch" })).toBeVisible();
+    },
+  },
+  {
     name: "magpie-visit",
     phase: "phase-7",
     go: async (p) => {

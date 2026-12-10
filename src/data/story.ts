@@ -22,7 +22,8 @@ export type MomentId =
   | "helper"
   | "sparrow-visit"
   | "heron-visit"
-  | "magpie-visit";
+  | "magpie-visit"
+  | "new-branch";
 
 export type Moment = {
   id: MomentId;
@@ -213,6 +214,18 @@ export const MOMENTS: Record<MomentId, Moment> = {
     mood: "cheering",
     lit: 5,
     neighbour: "magpie",
+  },
+  // A subject opened for the first time (owners' choice, 2026-12-10). The first branch belongs
+  // to Chapter 3, so this greets the second subject and later ones.
+  "new-branch": {
+    id: "new-branch",
+    chapter: false,
+    title: "A new branch",
+    line: "A new branch to walk along. Wren hops on first.",
+    narration: "Wren looks along a branch you haven't walked before, then hops onto it and looks back at you. A new branch to walk along. Wren hops on first.",
+    easy: "You start something new. Wren hops onto a new branch.",
+    mood: "curious",
+    lit: 5,
   },
 };
 

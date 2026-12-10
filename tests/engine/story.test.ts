@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { tasks } from "@/data";
 import { MOMENTS } from "@/data/story";
-import { FRESH_STORY, due, levelChange, markSeen, milestone, momentAfter, answerCheckIn, noteCheckIn, shownToday } from "@/lib/engine/story";
+import { FRESH_STORY, due, levelChange, markSeen, milestone, momentAfter, answerCheckIn, noteCheckIn, openBranch, shownToday } from "@/lib/engine/story";
 import { act, openToday } from "@/lib/engine/today";
 
 const DAY = "2026-11-29";
@@ -141,5 +141,32 @@ describe("chapters by finished small things (DESIGN.md 7.5)", () => {
     expect(due(FRESH_STORY, "chapter-6", DAY, "off")).toBe(false);
     const worried = Object.values(MOMENTS).filter((m) => m.mood === "worried").map((m) => m.id);
     expect(worried).toEqual(["chapter-4"]);
+  });
+});
+
+describe("a new branch: a subject opened for the first time", () => {
+  it("the first subject is Chapter 3's branch: remembered, no moment", () => {
+    const log = openBranch(FRESH_STORY, "numbers", DAY, "on");
+    expect(log.branches).toEqual(["numbers"]);
+    expect(log.showing).toBeUndefined();
+  });
+
+  it("a second subject brings the moment; opening it again changes nothing", () => {
+    const one = openBranch(FRESH_STORY, "numbers", DAY, "on");
+    const two = openBranch(one, "english", DAY, "on");
+    expect(two.showing).toBe("new-branch");
+    expect(two.branches).toEqual(["numbers", "english"]);
+    expect(openBranch(two, "english", DAY, "on")).toBe(two);
+  });
+
+  it("at most once a day, never over another moment, and not in Light or Off", () => {
+    const two = openBranch(openBranch(FRESH_STORY, "a", DAY, "on"), "b", DAY, "on");
+    const closed = { ...two, showing: undefined };
+    expect(openBranch(closed, "c", DAY, "on").showing).toBeUndefined();
+    expect(openBranch(closed, "c", "2026-03-02", "on").showing).toBe("new-branch");
+    expect(openBranch({ ...closed, showing: "chapter-4" }, "c", "2026-03-02", "on").showing).toBe("chapter-4");
+    const one = openBranch(FRESH_STORY, "a", DAY, "light");
+    expect(openBranch(one, "b", DAY, "light").showing).toBeUndefined();
+    expect(openBranch(one, "b", DAY, "off").branches).toEqual(["a", "b"]);
   });
 });

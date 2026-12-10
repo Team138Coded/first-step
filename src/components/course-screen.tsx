@@ -19,6 +19,7 @@ import { Button } from "./button";
 import { Eyebrow, FocusHeading, SceneCard } from "./scene-card";
 import { VoiceButton } from "./voice-button";
 import { WelcomeWalk } from "./welcome-walk";
+import { MOMENT_LINE, useBranchMoment } from "./chapter-on-open";
 
 /** Kind words about the last answer, never "right" or "wrong". */
 const NOTES: Record<Note, string> = {
@@ -94,8 +95,15 @@ export function CourseScreen({ subjectId }: { subjectId: string }) {
   // After the walk, focus goes to the first lesson's heading, as on every new screen.
   const [placed, setPlaced] = useState(false);
   const walking = subject && course && hasWalk(subjectId) && !course.known && !course.run && !course.last && course.done.length === 0;
+  // A new subject's branch is greeted when its lessons open (after any Welcome Walk).
+  const branch = useBranchMoment(subjectId, !!subject && !!course && !walking);
   if (walking) return <WelcomeWalk subject={subject} onPlaced={(known) => (setPlaced(true), act(subjectId, { type: "placed", known }))} />;
-  return <Lessons subjectId={subjectId} focusFirst={placed} />;
+  return (
+    <>
+      <Lessons subjectId={subjectId} focusFirst={placed} moment={branch.showing ? branch.actions : undefined} />
+      {branch.moment}
+    </>
+  );
 }
 
 /**
@@ -104,7 +112,7 @@ export function CourseScreen({ subjectId }: { subjectId: string }) {
  * (lib/engine/course.ts). Answers are never marked right or wrong, and nothing is
  * counted on screen. The lessons are SAMPLES, and say so.
  */
-function Lessons({ subjectId, focusFirst }: { subjectId: string; focusFirst: boolean }) {
+function Lessons({ subjectId, focusFirst, moment }: { subjectId: string; focusFirst: boolean; moment?: VoiceAction[] }) {
   const router = useRouter();
   const subject = curriculumFor(subjectId);
   const [baseline] = useBaseline();
@@ -153,7 +161,8 @@ function Lessons({ subjectId, focusFirst }: { subjectId: string; focusFirst: boo
   if (view?.kind === "finished") actions = [{ say: ["subjects", "choose another subject", ...CARRY_ON], run: () => router.push("/subjects") }];
 
   const line = subject && view ? lineFor(subject, view) : "";
-  const voice = useScreenVoice({ line, actions, help: "Say again to hear it once more." });
+  // While a story moment is open, the voice only hears "skip" and its friends.
+  const voice = useScreenVoice({ line: moment ? MOMENT_LINE : line, actions: moment ?? actions, help: "Say again to hear it once more." });
 
   // Each new screen: focus its heading so a screen reader reads it, and say it aloud when read-aloud is on.
   const say = voice.say;

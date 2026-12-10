@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { seedFinishedBaseline } from "./seed";
 
 // DESIGN.md 7.7: moments are skippable, replayable, and have their words. Sample content.
 test("finishing the first small thing of a job shows a story moment, once", async ({ page }) => {
@@ -116,5 +117,21 @@ test("after the chapters, the 65th small thing brings Heron on a visit, drawn on
   await expect(visit.getByText("Heron came back and left a note: Slow is a good speed.")).toBeVisible();
   await expect(visit.locator("svg svg svg")).toHaveCount(1); // Heron, inside the scene
   await visit.getByRole("button", { name: "Skip" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("opening a second subject brings the new branch moment, once", async ({ page }) => {
+  await page.addInitScript(() => {
+    if (localStorage.getItem("first-step-story")) return;
+    localStorage.setItem("first-step-story", JSON.stringify({ version: 1, seen: { "chapter-3": "2026-01-01" }, levels: {}, firstHop: true, branches: ["numbers"] }));
+  });
+  await seedFinishedBaseline(page);
+  await page.goto("/learn/routines");
+  const moment = page.getByRole("dialog", { name: "A new branch" });
+  await expect(moment).toBeVisible();
+  await moment.getByRole("button", { name: "Skip" }).click();
+  await expect(page.getByRole("button", { name: "Begin" })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Begin" })).toBeVisible();
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });

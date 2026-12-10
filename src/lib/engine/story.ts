@@ -19,6 +19,8 @@ export type StoryLog = {
   showing?: MomentId;
   /** Today's helper check-ins: the minutes they showed, and the Keeper's last answer. */
   checkins?: { day: string; shown: number[]; answer?: CheckInAnswer };
+  /** Subjects already opened, in order: each is a branch of the tree. */
+  branches?: string[];
 };
 
 /** Wave back (say hello), wait (answer later from Today), or not now. */
@@ -48,6 +50,18 @@ export function momentAfter(prev: TodayState, next: TodayState, action: TodayAct
   if (next.finished === prev.current.taskId) return "job-done";
   if (prev.lastStarted[prev.current.taskId] !== prev.day) return "first-step";
   return undefined;
+}
+
+/**
+ * A subject opened: remember its branch, and greet a new one with the "new branch" moment.
+ * The first branch is Chapter 3's, so only the second and later get it; like every moment it
+ * waits for nothing else on screen and follows the story setting. Unchanged if already known.
+ */
+export function openBranch(log: StoryLog, subjectId: string, day: string, setting: StorySetting): StoryLog {
+  const branches = log.branches ?? [];
+  if (branches.includes(subjectId)) return log;
+  const next = { ...log, branches: [...branches, subjectId] };
+  return branches.length > 0 && !log.showing && due(log, "new-branch", day, setting) ? showMoment(next, "new-branch", day) : next;
 }
 
 /** Chapters 4 to 6 unlock by finished small things, never by days (DESIGN.md 7.5). */

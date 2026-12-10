@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import type { MomentId } from "@/data/story";
-import { due, showMoment } from "@/lib/engine/story";
+import { due, openBranch, showMoment } from "@/lib/engine/story";
 import { useSettings } from "@/lib/store/settings";
 import { useStory } from "@/lib/store/story";
 import { localDay } from "@/lib/store/today";
@@ -34,5 +34,27 @@ export function useChapterOnOpen(id: MomentId) {
     showing,
     actions: [{ say: SKIP, run: close }] satisfies VoiceAction[],
     moment: showing ? <StoryMoment id={id} onClose={close} /> : null,
+  };
+}
+
+/**
+ * A subject's lessons opening: the "new branch" moment the first time a second or later
+ * subject opens (lib/engine/story.ts openBranch). Skippable the same ways as a chapter.
+ */
+export function useBranchMoment(subjectId: string, open: boolean) {
+  const [log, updateLog] = useStory();
+  const [settings] = useSettings();
+
+  useEffect(() => {
+    if (!open || !log || log.branches?.includes(subjectId)) return;
+    updateLog((l) => openBranch(l, subjectId, localDay(), settings.story));
+  }, [open, log, subjectId, settings.story, updateLog]);
+
+  const showing = log?.showing === "new-branch";
+  const close = () => updateLog((l) => ({ ...l, showing: undefined }));
+  return {
+    showing,
+    actions: [{ say: SKIP, run: close }] satisfies VoiceAction[],
+    moment: showing ? <StoryMoment id="new-branch" onClose={close} /> : null,
   };
 }

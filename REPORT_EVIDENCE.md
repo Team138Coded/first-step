@@ -109,6 +109,7 @@ Node v24.19.0, 2026-12-09
 | Playwright, full run after the paper stage was replaced | 16 | 600 (396 run, 204 skipped) | all pass |
 | Playwright, full run after the video loops were removed | 16 | 622 (394 run, 228 skipped) | all pass |
 | Playwright, full run after the Storm rain and neighbour visits | 16 | 636 (396 run, 240 skipped) | all pass |
+| Playwright, full run after the new branch moment | 16 | 650 (398 run, 252 skipped) | all pass |
 | Screenshots for Phase 6 (`SHOTS=1`) | 1 | 18 | all pass |
 
 Lint (`npx eslint .`) and types (`npx tsc --noEmit`) are clean. Line coverage is not measured: the
@@ -213,7 +214,8 @@ All in `docs/screenshots/`, each at 375 and 1280 px in light, dark and high cont
   specialist, teacher or clinician has reviewed it.
 - The Storm, Owl's letter, First Flight and the neighbour visits (Sparrow 50, Heron 65, Magpie 80,
   set by the owners) were tested by seeding the step count; nobody has played 80 real steps
-  through in one go. The "new branch" moment has no trigger in DESIGN.md, so it is not built.
+  through in one go. The "new branch" moment (a second or later subject opened, set by the
+  owners) was tested by seeding the subjects already opened.
 - Legal. Children's privacy law (DESIGN.md 11) has not been checked.
 - DESIGN.md 12 ("no three.js and no video") is now met: the three.js stage and the earlier app's
   video loops were removed with the owners' approval.

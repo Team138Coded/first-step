@@ -254,4 +254,15 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
 - Tests: three new unit tests (order, First Flight first, Light and Off), one changed assertion
   (after the finale Sparrow is now due, not nothing), a Heron e2e test, and `magpie-visit`
   screenshots in `docs/screenshots/phase-7`.
-- Still not built: the "new branch" moment.
+
+## The new branch moment (owners chose "starting a new subject", 2026-12-10)
+
+- The story log keeps `branches`: the subjects opened, in order (optional field, checked at the
+  trust boundary). `openBranch` in `src/lib/engine/story.ts` adds a subject the first time its
+  lessons open (after any Welcome Walk) and plays `new-branch` for the second subject and later
+  ones; the first branch is Chapter 3's. Like other moments it is at most once a day, never over
+  another moment, On only. Wired through `useBranchMoment` on the course screen, whose voice hears
+  only "skip" while it is open. SAMPLE CONTENT.
+- People who opened subjects before this change have no `branches` yet, so the next subject they
+  open counts as their first and gets no moment.
+- Tests: three unit tests, one e2e test, `new-branch` screenshots in `docs/screenshots/phase-7`.
