@@ -188,9 +188,8 @@ DELETE (remove; only with the owner's OK). Updated at the end of every phase.
 - Tests: `tests/engine/story.test.ts` (milestones), `tests/engine/share.test.ts` (round trip, no
   personal data, refusals), `tests/e2e/story.spec.ts` (Chapter 3, the Storm), `tests/e2e/share.spec.ts`.
   The e2e seed for a finished baseline now also marks Chapter 3 as seen, as it would be in real use.
-- Rulings: the later neighbour visits (Sparrow, Heron, Magpie "at later milestones") and the "new
-  branch" moment have no milestone numbers in DESIGN.md, so they are not built; the owners decide
-  when they come. Real-user testing (co-design, DESIGN.md 7.7) cannot be done by Claude Code and is
+- Rulings: the later neighbour visits and the "new branch" moment had no milestone numbers in
+  DESIGN.md; the owners chose them on 2026-12-10 and both are now built (see below). Real-user testing (co-design, DESIGN.md 7.7) cannot be done by Claude Code and is
   still a release gate.
 
 ## Phase 7 results (hardening and report evidence; Prompt H)
