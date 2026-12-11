@@ -1,0 +1,232 @@
+{
+  "voice": "Microsoft Zira Desktop",
+  "rate": 1,
+  "segments": [
+    {
+      "id": "hook",
+      "title": "The problem: starting",
+      "sentences": [
+        {
+          "text": "Seven thirty in the morning. The plan says: make breakfast.",
+          "cue": "c730"
+        },
+        {
+          "text": "Seven forty-five. The plan still says: make breakfast.",
+          "cue": "c745"
+        },
+        {
+          "text": "Eight ten. Breakfast is still just a plan.",
+          "cue": "c810"
+        },
+        {
+          "text": "Remembering the task is not the problem. Starting it is.",
+          "cue": "flip"
+        },
+        {
+          "text": "This is First Step, our project for Design and Analysis of Algorithms.",
+          "cue": "title"
+        },
+        {
+          "text": "It breaks a task into tiny steps, offers the easiest one right now, and adjusts as you succeed or stall.",
+          "cue": "steps"
+        },
+        {
+          "text": "It is voice first, and it also works by touch, by keyboard, and with a screen reader.",
+          "cue": "modes"
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "title": "One tap, followed",
+      "sentences": [
+        {
+          "text": "To see the architecture, we follow a single tap on Done.",
+          "cue": "tap"
+        },
+        {
+          "text": "The screen hands the action to a small reducer in the engine folder, which returns the next state.",
+          "cue": "engine"
+        },
+        {
+          "text": "To decide, the reducer calls the core: a pure TypeScript library with no interface code.",
+          "cue": "core"
+        },
+        {
+          "text": "All seven algorithms live there, and every tuning number sits in one config file.",
+          "cue": "config"
+        },
+        {
+          "text": "The new state is saved to the browser's local storage, and the screen shows one step and says it aloud.",
+          "cue": "store"
+        },
+        {
+          "text": "There is no database, so personal data stays on the device.",
+          "cue": "nodb"
+        },
+        {
+          "text": "The one server route writes lessons: Claude drafts one when a key is set, otherwise a hand-written lesson comes back. Both are checked before use.",
+          "cue": "api"
+        }
+      ]
+    },
+    {
+      "id": "demo",
+      "title": "Live walkthrough",
+      "sentences": [
+        {
+          "text": "Here is a real run of the application, driven by a script.",
+          "action": "open"
+        },
+        {
+          "text": "The microphone is simulated here. The panel on the right shows what the engine just did."
+        },
+        {
+          "text": "The Today screen shows one step, never a list: take off your nightclothes."
+        },
+        {
+          "text": "This step was chosen because it has the lowest friction of every step that is ready.",
+          "action": "why"
+        },
+        {
+          "text": "Tapping Talk turns on the microphone, and the step is read aloud.",
+          "action": "talk"
+        },
+        {
+          "text": "The user says: not now.",
+          "action": "notNow"
+        },
+        {
+          "text": "Nothing is lost. The skip count and failure score go up, and the scheduler offers another task."
+        },
+        {
+          "text": "Walk to the kitchen: the first step of making breakfast."
+        },
+        {
+          "text": "That still feels too large, so the user asks for it smaller.",
+          "action": "smaller"
+        },
+        {
+          "text": "The step is replaced by its finer steps, and the first is shown: stand up. Yes, standing up counts."
+        },
+        {
+          "text": "I did it.",
+          "action": "didIt"
+        },
+        {
+          "text": "The failure score halves, and the scheduler picks again from what is ready now."
+        },
+        {
+          "text": "Take one step toward the door. Done.",
+          "action": "done1"
+        },
+        {
+          "text": "Both finer steps are finished, so walking to the kitchen counts as done, and a breakfast streak begins."
+        },
+        {
+          "text": "Get a bowl. Done.",
+          "action": "done2"
+        },
+        {
+          "text": "Open the fridge. Done.",
+          "action": "done3"
+        },
+        {
+          "text": "Each answer is saved to local storage immediately. Breakfast is getting closer."
+        }
+      ]
+    },
+    {
+      "id": "algorithms",
+      "title": "Seven algorithms",
+      "sentences": [
+        {
+          "text": "Underneath are seven algorithms, all deterministic, with no machine learning.",
+          "cue": "intro"
+        },
+        {
+          "text": "One. What can I do now? Breakfast is a directed acyclic graph of steps.",
+          "cue": "dag"
+        },
+        {
+          "text": "Kahn's algorithm rejects cycles in linear time, and in-degree counters keep the ready set current.",
+          "cue": "dag2"
+        },
+        {
+          "text": "Two. How hard does it feel? Friction averages four features: vague, physical, new and sensory.",
+          "cue": "friction"
+        },
+        {
+          "text": "Walk to the kitchen scores point four five, mostly because it is new.",
+          "cue": "friction2"
+        },
+        {
+          "text": "Three. Which step wins? Add recent success and success at this hour, subtract skips: point eight.",
+          "cue": "scheduler"
+        },
+        {
+          "text": "Go to the room ties it. The older task wins, and walk to the kitchen tops a max-heap.",
+          "cue": "scheduler2"
+        },
+        {
+          "text": "Four. How stuck is it? A failure score fades with a three-day half-life.",
+          "cue": "decay"
+        },
+        {
+          "text": "Two not nows in one morning cross the split line. Two a week apart do not.",
+          "cue": "decay2"
+        },
+        {
+          "text": "Five. Where should tomorrow start? After three good days, the entry point climbs one rung.",
+          "cue": "mvt"
+        },
+        {
+          "text": "After a quiet spell it steps back one, never below the first.",
+          "cue": "mvt2"
+        },
+        {
+          "text": "Six. When should a helper check in? That is a constraint problem, solved with arc consistency and backtracking.",
+          "cue": "csp"
+        },
+        {
+          "text": "Seven. What does the learner already know? Like a game of twenty questions, the check asks about the concept that splits the prerequisite graph most evenly.",
+          "cue": "learning"
+        },
+        {
+          "text": "So each answer settles several concepts. Here, eight questions were enough.",
+          "cue": "learning2"
+        }
+      ]
+    },
+    {
+      "id": "decisions",
+      "title": "Decisions and next steps",
+      "sentences": [
+        {
+          "text": "Three decisions shaped the project.",
+          "cue": "decisions"
+        },
+        {
+          "text": "A pure core, so every algorithm is tested on its own: over seven hundred unit tests, and about four hundred browser tests.",
+          "cue": "tests"
+        },
+        {
+          "text": "State in the browser: private, but nothing syncs between devices.",
+          "cue": "limits"
+        },
+        {
+          "text": "The steps and lessons are samples until a specialist reviews them, and speech recognition depends on the browser.",
+          "cue": "samples"
+        },
+        {
+          "text": "Next, we would add sync with consent, more languages, and testing with real users.",
+          "cue": "next"
+        },
+        {
+          "text": "First Step: start with the smallest thing.",
+          "cue": "end"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="assets/film.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #fbf8f3; }
+      #ground { position: absolute; inset: 0; background: #fbf8f3; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="280.588" data-width="1920" data-height="1080">
+      <div id="ground"></div>
+      <div id="hook" class="clip" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="35.999" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 2"></div>
+      <div id="arch" class="clip" data-composition-id="arch" data-composition-src="compositions/arch.html" data-start="35.999" data-duration="40.954" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 3"></div>
+      <div id="demo" class="clip" data-composition-id="demo" data-composition-src="compositions/demo.html" data-start="76.953" data-duration="77.502" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 4"></div>
+      <div id="alg-intro" class="clip" data-composition-id="alg-intro" data-composition-src="compositions/alg-intro.html" data-start="154.455" data-duration="5.344" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 5"></div>
+      <div id="alg-dag" class="clip" data-composition-id="alg-dag" data-composition-src="compositions/alg-dag.html" data-start="159.799" data-duration="12.154" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 6"></div>
+      <div id="alg-friction" class="clip" data-composition-id="alg-friction" data-composition-src="compositions/alg-friction.html" data-start="171.953" data-duration="12.818" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 7"></div>
+      <div id="alg-scheduler" class="clip" data-composition-id="alg-scheduler" data-composition-src="compositions/alg-scheduler.html" data-start="184.771" data-duration="14.308" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 8"></div>
+      <div id="alg-decay" class="clip" data-composition-id="alg-decay" data-composition-src="compositions/alg-decay.html" data-start="199.079" data-duration="11.344" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 9"></div>
+      <div id="alg-mvt" class="clip" data-composition-id="alg-mvt" data-composition-src="compositions/alg-mvt.html" data-start="210.423" data-duration="11.633" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 10"></div>
+      <div id="alg-csp" class="clip" data-composition-id="alg-csp" data-composition-src="compositions/alg-csp.html" data-start="222.056" data-duration="8.179" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 11"></div>
+      <div id="alg-learning" class="clip" data-composition-id="alg-learning" data-composition-src="compositions/alg-learning.html" data-start="230.235" data-duration="15.973" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 12"></div>
+      <div id="decisions" class="clip" data-composition-id="decisions" data-composition-src="compositions/decisions.html" data-start="246.208" data-duration="34.38" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 13"></div>
+      <div id="captions" class="clip" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="280.588" data-track-index="3" data-track-kind="captions" data-width="1920" data-height="1080" style="z-index: 50"></div>
+      <audio id="voice" class="clip" src="assets/narration.wav" data-start="0" data-duration="277.588" data-track-index="4" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

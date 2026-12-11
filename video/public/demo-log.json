@@ -1,0 +1,111 @@
+{
+ "offset": 2.137,
+ "log": [
+  {
+   "action": "open",
+   "at": 0.41,
+   "title": "GET /today",
+   "step": "Take off your nightclothes",
+   "lines": [
+    "page served; state read from local storage"
+   ]
+  },
+  {
+   "action": "why",
+   "at": 15.48,
+   "title": "Why this step?",
+   "step": "Take off your nightclothes",
+   "lines": [
+    "no state change: the reason saved with the step"
+   ]
+  },
+  {
+   "action": "talk",
+   "at": 20.15,
+   "title": "Talk: microphone on",
+   "step": "Take off your nightclothes",
+   "lines": [
+    "useVoiceLoop starts listening",
+    "said aloud: \"Your first step is: Take off your nightclothes.\""
+   ]
+  },
+  {
+   "action": "notNow",
+   "at": 24.46,
+   "title": "heard \"not now\" → act(state, \"notNow\")",
+   "step": "Walk to the kitchen",
+   "lines": [
+    "K skips Take off your nightclothes: 0 → 1",
+    "D failure Take off your nightclothes: 0 → 1",
+    "R Get dressed: skip noted",
+    "next: Walk to the kitchen (Make breakfast)",
+    "saved first-step-today, 581 bytes",
+    "said aloud: \"Your first step is: Walk to the kitchen.\""
+   ]
+  },
+  {
+   "action": "smaller",
+   "at": 37.68,
+   "title": "heard \"make it smaller\" → act(state, \"smaller\")",
+   "step": "Stand up",
+   "lines": [
+    "D failure Walk to the kitchen: 0 → 1",
+    "split Walk to the kitchen → finer steps",
+    "next: Stand up (Make breakfast)",
+    "saved first-step-today, 679 bytes",
+    "said aloud: \"Let's make that smaller. Stand up.\""
+   ]
+  },
+  {
+   "action": "didIt",
+   "at": 49.98,
+   "title": "heard \"I did it\" → act(state, \"done\")",
+   "step": "Take one step toward the door",
+   "lines": [
+    "D failure Walk to the kitchen: 1 → 0.5",
+    "R Make breakfast: start noted",
+    "next: Take one step toward the door (Make breakfast)",
+    "saved first-step-today, 815 bytes",
+    "said aloud: \"Your next step is: Take one step toward the door.\""
+   ]
+  },
+  {
+   "action": "done1",
+   "at": 56.23,
+   "title": "tap Done → act(state, \"done\")",
+   "step": "Get a bowl",
+   "lines": [
+    "D failure Walk to the kitchen: 0.5 → 0.25",
+    "MVT Make breakfast: level 1, streak 1",
+    "R Make breakfast: start noted",
+    "next: Get a bowl (Make breakfast)",
+    "saved first-step-today, 892 bytes",
+    "said aloud: \"Your next step is: Get a bowl.\""
+   ]
+  },
+  {
+   "action": "done2",
+   "at": 66.28,
+   "title": "tap Done → act(state, \"done\")",
+   "step": "Open the fridge",
+   "lines": [
+    "R Make breakfast: start noted",
+    "next: Open the fridge (Make breakfast)",
+    "saved first-step-today, 991 bytes",
+    "said aloud: \"Your next step is: Open the fridge.\""
+   ]
+  },
+  {
+   "action": "done3",
+   "at": 69.02,
+   "title": "tap Done → act(state, \"done\")",
+   "step": "Take out the milk",
+   "lines": [
+    "R Make breakfast: start noted",
+    "next: Take out the milk (Make breakfast)",
+    "saved first-step-today, 1098 bytes",
+    "said aloud: \"Your next step is: Take out the milk.\""
+   ]
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+<template>
+  <style>
+    @font-face { font-family: "Atkinson Hyperlegible Next"; src: url("assets/fonts/ahn.woff2"); font-weight: 200 800; }
+    #root { position: absolute; inset: 0; background: #fbf8f3; color: #2a2140; font-family: "Atkinson Hyperlegible Next", sans-serif; overflow: hidden; }
+    .node { position: absolute; top: 150px; width: 340px; height: 290px; background: #fff; border-radius: 28px; box-shadow: 0 8px 24px rgba(42, 33, 64, 0.1); padding: 24px 26px; border: 4px solid transparent; }
+    .node h3 { font-size: 38px; font-weight: 700; }
+    .node .path { font-family: "JetBrains Mono", monospace; font-size: 20px; color: #5b3fa8; margin-top: 4px; }
+    .node .say { font-size: 26px; color: #4a4060; margin-top: 14px; line-height: 1.3; }
+    .mono { font-family: "JetBrains Mono", monospace; }
+    #a-screen { left: 110px; } #a-engine { left: 550px; } #a-core { left: 990px; } #a-store { left: 1430px; }
+    #a-phone { margin-top: 16px; background: #fbf8f3; border-radius: 16px; padding: 14px 16px; }
+    #a-phone p { font-size: 24px; font-weight: 700; }
+    #a-done { margin-top: 10px; display: inline-block; background: #5b3fa8; color: #fff; font-weight: 700; font-size: 24px; padding: 8px 26px; border-radius: 12px; }
+    #a-code { margin-top: 16px; background: #1b1530; color: #f4effa; border-radius: 14px; padding: 12px 14px; font-size: 20px; line-height: 1.45; }
+    #a-code .k { color: #c9b6f2; }
+    #a-algos { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px 8px; }
+    #a-algos span { white-space: nowrap; font-size: 22px; background: #f3eefc; border-radius: 10px; padding: 4px 10px; }
+    #a-config { position: absolute; left: 990px; top: 462px; font-size: 26px; background: #ffc56b; padding: 8px 18px; border-radius: 12px; font-weight: 700; }
+    #a-config .mono { font-size: 24px; }
+    #a-key { margin-top: 14px; background: #fbf8f3; border-radius: 12px; padding: 10px 12px; font-size: 21px; }
+    #a-wires { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+    #a-dot { position: absolute; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: #5b3fa8; box-shadow: 0 0 0 8px rgba(91, 63, 168, 0.18); }
+    #a-speak { position: absolute; left: 380px; top: 192px; display: flex; gap: 6px; align-items: center; }
+    #a-speak i { display: block; width: 9px; height: 40px; border-radius: 5px; background: #5b3fa8; }
+    #a-nodb { position: absolute; left: 1430px; top: 530px; width: 340px; display: flex; gap: 18px; align-items: center; }
+    #a-nodb p { font-size: 28px; line-height: 1.25; }
+    #a-api { position: absolute; left: 110px; top: 640px; width: 1700px; height: 260px; }
+    .lane { position: absolute; background: #fff; border-radius: 22px; box-shadow: 0 6px 18px rgba(42, 33, 64, 0.1); padding: 16px 22px; font-size: 28px; }
+    .lane b { display: block; font-size: 30px; }
+    .lane .mono { font-size: 22px; color: #5b3fa8; }
+    #a-route { left: 0; top: 70px; width: 380px; }
+    #a-claude { left: 560px; top: 0; width: 440px; }
+    #a-fallback { left: 560px; top: 140px; width: 440px; background: #cdebc8; }
+    #a-check { left: 1180px; top: 70px; width: 520px; }
+    #a-ran { position: absolute; left: 560px; top: 268px; font-size: 24px; color: #4a4060; }
+  </style>
+  <div id="root" data-composition-id="arch" data-width="1920" data-height="1080">
+    <svg id="a-wires" viewBox="0 0 1920 1080">
+      <g fill="none" stroke="#2a2140" stroke-width="5" stroke-linecap="round">
+        <path id="a-w1" pathLength="100" d="M450 285 L550 285" />
+        <path id="a-w2" pathLength="100" d="M890 285 L990 285" />
+        <path id="a-w3" pathLength="100" d="M1330 285 L1430 285" />
+        <path id="a-w4" pathLength="100" d="M1600 150 C1600 70 280 70 280 150" stroke="#5b3fa8" stroke-dasharray="100 120" />
+        <path id="a-w5" pathLength="100" d="M490 785 L670 715" />
+        <path id="a-w6" pathLength="100" d="M490 785 L670 855" />
+        <path id="a-w7" pathLength="100" d="M1110 715 L1290 785" />
+        <path id="a-w8" pathLength="100" d="M1110 855 L1290 785" />
+      </g>
+    </svg>
+    <div id="a-screen" class="node">
+      <h3>Screen</h3>
+      <p class="path">src/components/today-screen.tsx</p>
+      <div id="a-phone"><p>Walk to the kitchen</p><span id="a-done">Done</span></div>
+    </div>
+    <div id="a-speak"><i></i><i></i><i></i></div>
+    <div id="a-engine" class="node">
+      <h3>Engine</h3>
+      <p class="path">src/lib/engine/today.ts</p>
+      <div id="a-code" class="mono"><span class="k">act</span>(state, "done")<br />→ next state</div>
+    </div>
+    <div id="a-core" class="node">
+      <h3>Core</h3>
+      <p class="path">src/core</p>
+      <div id="a-algos"><span>DAG</span><span>friction</span><span>scheduler</span><span>decay</span><span>MVT ladder</span><span>CSP</span><span>learning</span></div>
+    </div>
+    <p id="a-config">every tuning number: <span class="mono">src/core/config.ts</span></p>
+    <div id="a-store" class="node">
+      <h3>Local storage</h3>
+      <p class="path">in the browser</p>
+      <div id="a-key" class="mono">first-step-today<br />{ done, decay, skips, mvt … }</div>
+    </div>
+    <div id="a-nodb">
+      <svg width="86" height="96" viewBox="0 0 86 96"><g fill="#fff" stroke="#2a2140" stroke-width="4"><ellipse cx="43" cy="18" rx="36" ry="13" /><path d="M7 18 V76 C7 94 79 94 79 76 V18" /><path d="M7 47 C7 63 79 63 79 47" fill="none" /></g><path id="a-x" pathLength="100" d="M6 10 L80 90" stroke="#5b3fa8" stroke-width="8" stroke-linecap="round" /></svg>
+      <p><b>No database.</b><br />Personal data stays on the device.</p>
+    </div>
+    <div id="a-api">
+      <div id="a-route" class="lane"><b>Lesson route</b><span class="mono">GET /api/lesson</span></div>
+      <div id="a-claude" class="lane"><b>Key set: Claude drafts it</b><span class="mono">ANTHROPIC_API_KEY</span></div>
+      <div id="a-fallback" class="lane"><b>No key: hand-written lesson</b><span class="mono">fallbackLesson()</span></div>
+      <div id="a-check" class="lane"><b>Checked before use: <span class="mono">isLesson()</span></b><span style="font-size:22px;color:#4a4060">Claude at run time · hand-written ones in tests</span></div>
+      <p id="a-ran">In this recording: no key set, so the route answered 200 with the hand-written lesson.</p>
+    </div>
+    <div id="a-dot"></div>
+  </div>
+  <script>
+    (function () {
+      const F = window.FILM, S = F.scenes["arch"].start;
+      const at = (n, f = 0) => F.cue[n].s - S + (F.cue[n].e - F.cue[n].s) * f;
+      const tl = gsap.timeline({ paused: true });
+      const card = (id, t) => tl.fromTo(id, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, t);
+      const wire = (id, t, d = 0.45) => tl.fromTo(id, { strokeDasharray: "100 120", strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: d, ease: "power2.inOut" }, t);
+      const focus = (id, t) => {
+        tl.to(".node", { borderColor: "rgba(0,0,0,0)", duration: 0.25 }, t);
+        tl.to(id, { borderColor: "#5b3fa8", duration: 0.25 }, t);
+      };
+      tl.set(["#a-engine", "#a-core", "#a-store", "#a-config", "#a-nodb", "#a-api > *", "#a-dot", "#a-speak"], { opacity: 0 }, 0);
+      tl.set(["#a-w1", "#a-w2", "#a-w3", "#a-w4", "#a-w5", "#a-w6", "#a-w7", "#a-w8"], { strokeDasharray: "100 120", strokeDashoffset: 110 }, 0);
+      tl.set("#a-x", { strokeDasharray: "100 120", strokeDashoffset: 110 }, 0);
+
+      // the tap
+      card("#a-screen", 0.3);
+      focus("#a-screen", 0.5);
+      tl.to("#a-done", { scale: 0.88, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out" }, at("tap", 0.62));
+      tl.fromTo("#a-dot", { x: 215, y: 330, opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, at("tap", 0.66));
+      tl.to("#a-dot", { x: 450, y: 285, duration: 0.5, ease: "power2.inOut" }, at("tap", 0.8));
+
+      // to the engine
+      card("#a-engine", at("engine"));
+      wire("#a-w1", at("engine") + 0.2);
+      tl.to("#a-dot", { x: 720, y: 285, duration: 0.6, ease: "power2.inOut" }, at("engine") + 0.4);
+      focus("#a-engine", at("engine") + 0.6);
+      tl.fromTo("#a-code", { opacity: 0 }, { opacity: 1, duration: 0.4 }, at("engine", 0.35));
+
+      // the core
+      card("#a-core", at("core"));
+      wire("#a-w2", at("core") + 0.2);
+      tl.to("#a-dot", { x: 1160, y: 285, duration: 0.6, ease: "power2.inOut" }, at("core") + 0.4);
+      focus("#a-core", at("core") + 0.6);
+      tl.fromTo("#a-algos span", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.35, stagger: 0.12, ease: "back.out(1.6)" }, at("config"));
+      tl.fromTo("#a-config", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, at("config", 0.55));
+
+      // saved, shown, said
+      card("#a-store", at("store"));
+      wire("#a-w3", at("store") + 0.2);
+      tl.to("#a-dot", { x: 1600, y: 285, duration: 0.6, ease: "power2.inOut" }, at("store") + 0.4);
+      focus("#a-store", at("store") + 0.6);
+      wire("#a-w4", at("store", 0.5), 0.9);
+      tl.to("#a-dot", {
+        keyframes: [
+          { x: 1600, y: 150, duration: 0.2 },
+          { x: 940, y: 90, duration: 0.45 },
+          { x: 280, y: 150, duration: 0.45 },
+        ],
+        ease: "power1.inOut",
+      }, at("store", 0.5));
+      focus("#a-screen", at("store", 0.5) + 1.1);
+      tl.to("#a-dot", { opacity: 0, scale: 0.3, duration: 0.25 }, at("store", 0.5) + 1.15);
+      tl.fromTo("#a-speak", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("store", 0.78));
+      [0.5, 1, 0.7].forEach((h, i) => tl.fromTo(`#a-speak i:nth-child(${i + 1})`, { scaleY: 0.3 }, { scaleY: h, duration: 0.3, yoyo: true, repeat: 5, ease: "sine.inOut" }, at("store", 0.78) + i * 0.08));
+
+      // no database
+      tl.fromTo("#a-nodb", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, at("nodb"));
+      tl.to("#a-x", { strokeDashoffset: 0, duration: 0.4, ease: "power2.inOut" }, at("nodb") + 0.5);
+
+      // the one server route
+      tl.to(".node", { borderColor: "rgba(0,0,0,0)", duration: 0.25 }, at("api"));
+      tl.fromTo("#a-route", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, at("api"));
+      wire("#a-w5", at("api", 0.2)); wire("#a-w6", at("api", 0.4));
+      tl.fromTo("#a-claude", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, at("api", 0.22));
+      tl.fromTo("#a-fallback", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, at("api", 0.42));
+      wire("#a-w7", at("api", 0.56)); wire("#a-w8", at("api", 0.56));
+      tl.fromTo("#a-check", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, at("api", 0.6));
+      tl.fromTo("#a-ran", { opacity: 0 }, { opacity: 1, duration: 0.4 }, at("api", 0.7));
+      window.__timelines["arch"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,135 @@
+<template>
+  <style>
+    @font-face { font-family: "Atkinson Hyperlegible Next"; src: url("assets/fonts/ahn.woff2"); font-weight: 200 800; }
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .cap { position: absolute; left: 0; right: 0; bottom: 64px; text-align: center; }
+    .cap span { display: inline-block; max-width: 1500px; padding: 12px 28px 14px; border-radius: 18px;
+      background: rgba(255, 255, 255, 0.94); box-shadow: 0 6px 18px rgba(42, 33, 64, 0.14);
+      font-family: "Atkinson Hyperlegible Next", sans-serif; font-size: 40px; line-height: 1.25; color: #2a2140; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080" data-layout-allow-caption-zone>
+    <div id="cap-0" class="cap clip" data-start="0.400" data-duration="2.232" data-track-index="0"><span>Seven thirty in the morning.</span></div>
+    <div id="cap-1" class="cap clip" data-start="2.632" data-duration="2.642" data-track-index="0"><span>The plan says: make breakfast.</span></div>
+    <div id="cap-2" class="cap clip" data-start="5.374" data-duration="4.965" data-track-index="0"><span>Seven forty-five. The plan still says: make breakfast.</span></div>
+    <div id="cap-3" class="cap clip" data-start="10.439" data-duration="3.714" data-track-index="0"><span>Eight ten. Breakfast is still just a plan.</span></div>
+    <div id="cap-4" class="cap clip" data-start="14.253" data-duration="3.061" data-track-index="0"><span>Remembering the task is not the problem.</span></div>
+    <div id="cap-5" class="cap clip" data-start="17.314" data-duration="1.398" data-track-index="0"><span>Starting it is.</span></div>
+    <div id="cap-6" class="cap clip" data-start="18.812" data-duration="1.251" data-track-index="0"><span>This is First Step,</span></div>
+    <div id="cap-7" class="cap clip" data-start="20.063" data-duration="3.543" data-track-index="0"><span>our project for Design and Analysis of Algorithms.</span></div>
+    <div id="cap-8" class="cap clip" data-start="23.706" data-duration="2.095" data-track-index="0"><span>It breaks a task into tiny steps,</span></div>
+    <div id="cap-9" class="cap clip" data-start="25.801" data-duration="2.095" data-track-index="0"><span>offers the easiest one right now,</span></div>
+    <div id="cap-10" class="cap clip" data-start="27.895" data-duration="2.535" data-track-index="0"><span>and adjusts as you succeed or stall.</span></div>
+    <div id="cap-11" class="cap clip" data-start="30.530" data-duration="1.110" data-track-index="0"><span>It is voice first,</span></div>
+    <div id="cap-12" class="cap clip" data-start="31.640" data-duration="1.665" data-track-index="0"><span>and it also works by touch,</span></div>
+    <div id="cap-13" class="cap clip" data-start="33.305" data-duration="2.594" data-track-index="0"><span>by keyboard, and with a screen reader.</span></div>
+    <div id="cap-14" class="cap clip" data-start="36.399" data-duration="1.639" data-track-index="0"><span>To see the architecture,</span></div>
+    <div id="cap-15" class="cap clip" data-start="38.038" data-duration="2.366" data-track-index="0"><span>we follow a single tap on Done.</span></div>
+    <div id="cap-16" class="cap clip" data-start="40.504" data-duration="2.630" data-track-index="0"><span>The screen hands the action to a small reducer</span></div>
+    <div id="cap-17" class="cap clip" data-start="43.134" data-duration="1.201" data-track-index="0"><span>in the engine folder,</span></div>
+    <div id="cap-18" class="cap clip" data-start="44.335" data-duration="1.908" data-track-index="0"><span>which returns the next state.</span></div>
+    <div id="cap-19" class="cap clip" data-start="46.343" data-duration="2.485" data-track-index="0"><span>To decide, the reducer calls the core:</span></div>
+    <div id="cap-20" class="cap clip" data-start="48.828" data-duration="3.454" data-track-index="0"><span>a pure TypeScript library with no interface code.</span></div>
+    <div id="cap-21" class="cap clip" data-start="52.382" data-duration="1.954" data-track-index="0"><span>All seven algorithms live there,</span></div>
+    <div id="cap-22" class="cap clip" data-start="54.336" data-duration="3.180" data-track-index="0"><span>and every tuning number sits in one config file.</span></div>
+    <div id="cap-23" class="cap clip" data-start="57.616" data-duration="2.490" data-track-index="0"><span>The new state is saved to the browser's local</span></div>
+    <div id="cap-24" class="cap clip" data-start="60.106" data-duration="3.404" data-track-index="0"><span>storage, and the screen shows one step and says it aloud.</span></div>
+    <div id="cap-25" class="cap clip" data-start="63.610" data-duration="1.464" data-track-index="0"><span>There is no database,</span></div>
+    <div id="cap-26" class="cap clip" data-start="65.074" data-duration="2.830" data-track-index="0"><span>so personal data stays on the device.</span></div>
+    <div id="cap-27" class="cap clip" data-start="68.004" data-duration="2.165" data-track-index="0"><span>The one server route writes lessons:</span></div>
+    <div id="cap-28" class="cap clip" data-start="70.169" data-duration="2.165" data-track-index="0"><span>Claude drafts one when a key is set,</span></div>
+    <div id="cap-29" class="cap clip" data-start="72.334" data-duration="2.586" data-track-index="0"><span>otherwise a hand-written lesson comes back.</span></div>
+    <div id="cap-30" class="cap clip" data-start="74.919" data-duration="1.934" data-track-index="0"><span>Both are checked before use.</span></div>
+    <div id="cap-31" class="cap clip" data-start="77.353" data-duration="2.543" data-track-index="0"><span>Here is a real run of the application,</span></div>
+    <div id="cap-32" class="cap clip" data-start="79.896" data-duration="1.521" data-track-index="0"><span>driven by a script.</span></div>
+    <div id="cap-33" class="cap clip" data-start="81.517" data-duration="2.014" data-track-index="0"><span>The microphone is simulated here.</span></div>
+    <div id="cap-34" class="cap clip" data-start="83.531" data-duration="3.546" data-track-index="0"><span>The panel on the right shows what the engine just did.</span></div>
+    <div id="cap-35" class="cap clip" data-start="87.177" data-duration="2.173" data-track-index="0"><span>The Today screen shows one step,</span></div>
+    <div id="cap-36" class="cap clip" data-start="89.350" data-duration="0.883" data-track-index="0"><span>never a list:</span></div>
+    <div id="cap-37" class="cap clip" data-start="90.233" data-duration="2.083" data-track-index="0"><span>take off your nightclothes.</span></div>
+    <div id="cap-38" class="cap clip" data-start="92.416" data-duration="2.402" data-track-index="0"><span>This step was chosen because it has the lowest</span></div>
+    <div id="cap-39" class="cap clip" data-start="94.818" data-duration="2.182" data-track-index="0"><span>friction of every step that is ready.</span></div>
+    <div id="cap-40" class="cap clip" data-start="97.100" data-duration="2.289" data-track-index="0"><span>Tapping Talk turns on the microphone,</span></div>
+    <div id="cap-41" class="cap clip" data-start="99.389" data-duration="1.920" data-track-index="0"><span>and the step is read aloud.</span></div>
+    <div id="cap-42" class="cap clip" data-start="101.409" data-duration="2.620" data-track-index="0"><span>The user says: not now.</span></div>
+    <div id="cap-43" class="cap clip" data-start="104.129" data-duration="1.073" data-track-index="0"><span>Nothing is lost.</span></div>
+    <div id="cap-44" class="cap clip" data-start="105.202" data-duration="2.614" data-track-index="0"><span>The skip count and failure score go up,</span></div>
+    <div id="cap-45" class="cap clip" data-start="107.816" data-duration="2.797" data-track-index="0"><span>and the scheduler offers another task.</span></div>
+    <div id="cap-46" class="cap clip" data-start="110.713" data-duration="1.298" data-track-index="0"><span>Walk to the kitchen:</span></div>
+    <div id="cap-47" class="cap clip" data-start="112.011" data-duration="2.521" data-track-index="0"><span>the first step of making breakfast.</span></div>
+    <div id="cap-48" class="cap clip" data-start="114.632" data-duration="1.841" data-track-index="0"><span>That still feels too large,</span></div>
+    <div id="cap-49" class="cap clip" data-start="116.473" data-duration="2.433" data-track-index="0"><span>so the user asks for it smaller.</span></div>
+    <div id="cap-50" class="cap clip" data-start="119.006" data-duration="3.158" data-track-index="0"><span>The step is replaced by its finer steps,</span></div>
+    <div id="cap-51" class="cap clip" data-start="122.164" data-duration="1.816" data-track-index="0"><span>and the first is shown:</span></div>
+    <div id="cap-52" class="cap clip" data-start="123.980" data-duration="1.105" data-track-index="0"><span>stand up. Yes,</span></div>
+    <div id="cap-53" class="cap clip" data-start="125.085" data-duration="1.750" data-track-index="0"><span>standing up counts.</span></div>
+    <div id="cap-54" class="cap clip" data-start="126.935" data-duration="1.470" data-track-index="0"><span>I did it.</span></div>
+    <div id="cap-55" class="cap clip" data-start="128.505" data-duration="1.387" data-track-index="0"><span>The failure score halves,</span></div>
+    <div id="cap-56" class="cap clip" data-start="129.892" data-duration="3.192" data-track-index="0"><span>and the scheduler picks again from what is ready now.</span></div>
+    <div id="cap-57" class="cap clip" data-start="133.184" data-duration="3.524" data-track-index="0"><span>Take one step toward the door. Done.</span></div>
+    <div id="cap-58" class="cap clip" data-start="136.808" data-duration="1.803" data-track-index="0"><span>Both finer steps are finished,</span></div>
+    <div id="cap-59" class="cap clip" data-start="138.611" data-duration="2.464" data-track-index="0"><span>so walking to the kitchen counts as done,</span></div>
+    <div id="cap-60" class="cap clip" data-start="141.074" data-duration="2.053" data-track-index="0"><span>and a breakfast streak begins.</span></div>
+    <div id="cap-61" class="cap clip" data-start="143.227" data-duration="2.645" data-track-index="0"><span>Get a bowl. Done.</span></div>
+    <div id="cap-62" class="cap clip" data-start="145.972" data-duration="2.939" data-track-index="0"><span>Open the fridge. Done.</span></div>
+    <div id="cap-63" class="cap clip" data-start="149.011" data-duration="3.265" data-track-index="0"><span>Each answer is saved to local storage immediately.</span></div>
+    <div id="cap-64" class="cap clip" data-start="152.276" data-duration="2.079" data-track-index="0"><span>Breakfast is getting closer.</span></div>
+    <div id="cap-65" class="cap clip" data-start="154.855" data-duration="2.061" data-track-index="0"><span>Underneath are seven algorithms,</span></div>
+    <div id="cap-66" class="cap clip" data-start="156.916" data-duration="3.083" data-track-index="0"><span>all deterministic, with no machine learning.</span></div>
+    <div id="cap-67" class="cap clip" data-start="160.099" data-duration="1.935" data-track-index="0"><span>One. What can I do now?</span></div>
+    <div id="cap-68" class="cap clip" data-start="162.034" data-duration="4.205" data-track-index="0"><span>Breakfast is a directed acyclic graph of steps.</span></div>
+    <div id="cap-69" class="cap clip" data-start="166.339" data-duration="2.696" data-track-index="0"><span>Kahn's algorithm rejects cycles in linear time,</span></div>
+    <div id="cap-70" class="cap clip" data-start="169.035" data-duration="3.118" data-track-index="0"><span>and in-degree counters keep the ready set current.</span></div>
+    <div id="cap-71" class="cap clip" data-start="172.253" data-duration="2.293" data-track-index="0"><span>Two. How hard does it feel?</span></div>
+    <div id="cap-72" class="cap clip" data-start="174.546" data-duration="2.718" data-track-index="0"><span>Friction averages four features:</span></div>
+    <div id="cap-73" class="cap clip" data-start="177.264" data-duration="3.053" data-track-index="0"><span>vague, physical, new and sensory.</span></div>
+    <div id="cap-74" class="cap clip" data-start="180.417" data-duration="2.722" data-track-index="0"><span>Walk to the kitchen scores point four five,</span></div>
+    <div id="cap-75" class="cap clip" data-start="183.139" data-duration="1.832" data-track-index="0"><span>mostly because it is new.</span></div>
+    <div id="cap-76" class="cap clip" data-start="185.071" data-duration="1.875" data-track-index="0"><span>Three. Which step wins?</span></div>
+    <div id="cap-77" class="cap clip" data-start="186.946" data-duration="3.587" data-track-index="0"><span>Add recent success and success at this hour,</span></div>
+    <div id="cap-78" class="cap clip" data-start="190.533" data-duration="2.532" data-track-index="0"><span>subtract skips: point eight.</span></div>
+    <div id="cap-79" class="cap clip" data-start="193.165" data-duration="1.625" data-track-index="0"><span>Go to the room ties it.</span></div>
+    <div id="cap-80" class="cap clip" data-start="194.790" data-duration="1.413" data-track-index="0"><span>The older task wins,</span></div>
+    <div id="cap-81" class="cap clip" data-start="196.203" data-duration="3.076" data-track-index="0"><span>and walk to the kitchen tops a max-heap.</span></div>
+    <div id="cap-82" class="cap clip" data-start="199.379" data-duration="1.747" data-track-index="0"><span>Four. How stuck is it?</span></div>
+    <div id="cap-83" class="cap clip" data-start="201.126" data-duration="4.142" data-track-index="0"><span>A failure score fades with a three-day half-life.</span></div>
+    <div id="cap-84" class="cap clip" data-start="205.368" data-duration="2.948" data-track-index="0"><span>Two not nows in one morning cross the split</span></div>
+    <div id="cap-85" class="cap clip" data-start="208.316" data-duration="2.307" data-track-index="0"><span>line. Two a week apart do not.</span></div>
+    <div id="cap-86" class="cap clip" data-start="210.723" data-duration="2.652" data-track-index="0"><span>Five. Where should tomorrow start?</span></div>
+    <div id="cap-87" class="cap clip" data-start="213.375" data-duration="1.716" data-track-index="0"><span>After three good days,</span></div>
+    <div id="cap-88" class="cap clip" data-start="215.091" data-duration="2.746" data-track-index="0"><span>the entry point climbs one rung.</span></div>
+    <div id="cap-89" class="cap clip" data-start="217.937" data-duration="2.577" data-track-index="0"><span>After a quiet spell it steps back one,</span></div>
+    <div id="cap-90" class="cap clip" data-start="220.514" data-duration="1.742" data-track-index="0"><span>never below the first.</span></div>
+    <div id="cap-91" class="cap clip" data-start="222.356" data-duration="2.514" data-track-index="0"><span>Six. When should a helper check in?</span></div>
+    <div id="cap-92" class="cap clip" data-start="224.870" data-duration="2.083" data-track-index="0"><span>That is a constraint problem,</span></div>
+    <div id="cap-93" class="cap clip" data-start="226.953" data-duration="3.482" data-track-index="0"><span>solved with arc consistency and backtracking.</span></div>
+    <div id="cap-94" class="cap clip" data-start="230.535" data-duration="2.641" data-track-index="0"><span>Seven. What does the learner already know?</span></div>
+    <div id="cap-95" class="cap clip" data-start="233.176" data-duration="2.012" data-track-index="0"><span>Like a game of twenty questions,</span></div>
+    <div id="cap-96" class="cap clip" data-start="235.187" data-duration="3.018" data-track-index="0"><span>the check asks about the concept that splits the</span></div>
+    <div id="cap-97" class="cap clip" data-start="238.205" data-duration="2.199" data-track-index="0"><span>prerequisite graph most evenly.</span></div>
+    <div id="cap-98" class="cap clip" data-start="240.504" data-duration="2.894" data-track-index="0"><span>So each answer settles several concepts.</span></div>
+    <div id="cap-99" class="cap clip" data-start="243.398" data-duration="2.710" data-track-index="0"><span>Here, eight questions were enough.</span></div>
+    <div id="cap-100" class="cap clip" data-start="246.608" data-duration="2.619" data-track-index="0"><span>Three decisions shaped the project.</span></div>
+    <div id="cap-101" class="cap clip" data-start="249.327" data-duration="0.784" data-track-index="0"><span>A pure core,</span></div>
+    <div id="cap-102" class="cap clip" data-start="250.111" data-duration="2.613" data-track-index="0"><span>so every algorithm is tested on its own:</span></div>
+    <div id="cap-103" class="cap clip" data-start="252.724" data-duration="1.960" data-track-index="0"><span>over seven hundred unit tests,</span></div>
+    <div id="cap-104" class="cap clip" data-start="254.684" data-duration="2.667" data-track-index="0"><span>and about four hundred browser tests.</span></div>
+    <div id="cap-105" class="cap clip" data-start="257.451" data-duration="1.463" data-track-index="0"><span>State in the browser:</span></div>
+    <div id="cap-106" class="cap clip" data-start="258.914" data-duration="3.247" data-track-index="0"><span>private, but nothing syncs between devices.</span></div>
+    <div id="cap-107" class="cap clip" data-start="262.261" data-duration="2.829" data-track-index="0"><span>The steps and lessons are samples until a specialist</span></div>
+    <div id="cap-108" class="cap clip" data-start="265.090" data-duration="3.515" data-track-index="0"><span>reviews them, and speech recognition depends on the browser.</span></div>
+    <div id="cap-109" class="cap clip" data-start="268.705" data-duration="2.331" data-track-index="0"><span>Next, we would add sync with consent,</span></div>
+    <div id="cap-110" class="cap clip" data-start="271.036" data-duration="3.023" data-track-index="0"><span>more languages, and testing with real users.</span></div>
+    <div id="cap-111" class="cap clip" data-start="274.159" data-duration="3.329" data-track-index="0"><span>First Step: start with the smallest thing.</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      document.querySelectorAll('[data-composition-id="captions"] .cap').forEach((cap) => {
+        const s = +cap.dataset.start, d = +cap.dataset.duration, span = cap.firstElementChild;
+        tl.fromTo(span, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power2.out" }, s);
+        tl.set(span, { opacity: 0 }, s + d - 0.02);
+      });
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

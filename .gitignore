@@ -56,3 +56,14 @@ next-env.d.ts
 video/node_modules/
 video/build/
 output/
+# HyperFrames: copies made by pipeline/build-hf.mjs, and the CLI's own state
+video/hf/.hyperframes/
+video/hf/renders/
+video/hf/assets/narration.wav
+video/hf/assets/demo.mp4
+video/hf/.thumbnails/
+video/hf/.waveform-cache/
+
+# Presentation: the video is copied in from output/, screenshots are local checks
+presentation/walkthrough.mp4
+presentation/.shots/

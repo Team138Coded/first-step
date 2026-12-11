@@ -1,0 +1,77 @@
+<template>
+  <style>
+    @font-face { font-family: "Atkinson Hyperlegible Next"; src: url("assets/fonts/ahn.woff2"); font-weight: 200 800; }
+    #root { position: absolute; inset: 0; background: #fbf8f3; color: #2a2140; font-family: "Atkinson Hyperlegible Next", sans-serif; overflow: hidden; }
+    .hdr { position: absolute; left: 96px; top: 56px; display: flex; align-items: baseline; gap: 26px; }
+    .hdr .num { font-size: 100px; font-weight: 700; color: #5b3fa8; line-height: 1; }
+    .hdr .name { font-size: 64px; font-weight: 700; }
+    .hdr .q { font-size: 40px; color: #4a4060; }
+    .file { position: absolute; right: 96px; top: 70px; font-family: "JetBrains Mono", monospace; font-size: 28px; color: #5b3fa8; background: #f3eefc; padding: 6px 14px; border-radius: 10px; }
+    .pips { position: absolute; right: 96px; top: 124px; display: flex; gap: 12px; }
+    .pips i { display: block; width: 18px; height: 18px; border-radius: 50%; background: #e4dcf5; }
+    .pips i.done { background: #c9b6f2; } .pips i.now { background: #5b3fa8; }
+    .card { position: absolute; background: #fff; border-radius: 24px; box-shadow: 0 8px 24px rgba(42, 33, 64, 0.1); }
+    .mono { font-family: "JetBrains Mono", monospace; }
+
+    .dn { width: 244px; height: 108px; padding: 14px 18px; display: flex; align-items: center; font-size: 27px; line-height: 1.2; border: 3px solid #2a2140; }
+    .deg, .deg0 { position: absolute; left: -16px; top: -16px; width: 50px; height: 50px; border-radius: 50%; background: #cfe3f5; display: grid; place-items: center; font-size: 28px; }
+    .deg0 { background: #cdebc8; }
+    #d-wires { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
+    #d-kahn { left: 110px; top: 760px; padding: 18px 26px; font-size: 32px; }
+    #d-kahn b { color: #5b3fa8; }
+    #d-ready { position: absolute; left: 110px; top: 250px; font-size: 30px; color: #4a4060; }
+    #d-ready b { color: #2a2140; background: #cdebc8; padding: 2px 10px; border-radius: 8px; }
+
+  </style>
+  <div id="root" data-composition-id="alg-dag" data-width="1920" data-height="1080">
+    <div class="hdr" id="d-hdr"><span class="num">1</span><span class="name">Task graph</span><span class="q">What can I do now?</span></div>
+    <p class="file" id="d-file">src/core/dag.ts:21</p>
+    <div class="pips"><i class="now"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+    <svg id="d-wires" viewBox="0 0 1920 1080"><g fill="none" stroke="#2a2140" stroke-width="4" stroke-linecap="round"><path class="de" id="d-e-walk-to-kitchen--open-fridge" data-from="walk-to-kitchen" pathLength="100" d="M354 524.0 C376.0 524.0 376.0 404.0 398 404.0" /><path class="de" id="d-e-open-fridge--take-out-milk" data-from="open-fridge" pathLength="100" d="M642 404.0 C664.0 404.0 664.0 404.0 686 404.0" /><path class="de" id="d-e-walk-to-kitchen--get-bowl" data-from="walk-to-kitchen" pathLength="100" d="M354 524.0 C376.0 524.0 376.0 644.0 398 644.0" /><path class="de" id="d-e-get-bowl--pour-cereal" data-from="get-bowl" pathLength="100" d="M642 644.0 C664.0 644.0 664.0 644.0 686 644.0" /><path class="de" id="d-e-take-out-milk--pour-milk" data-from="take-out-milk" pathLength="100" d="M930 404.0 C952.0 404.0 952.0 524.0 974 524.0" /><path class="de" id="d-e-pour-cereal--pour-milk" data-from="pour-cereal" pathLength="100" d="M930 644.0 C952.0 644.0 952.0 524.0 974 524.0" /><path class="de" id="d-e-pour-milk--sit-and-eat" data-from="pour-milk" pathLength="100" d="M1218 524.0 C1240.0 524.0 1240.0 524.0 1262 524.0" /><path class="de" id="d-e-sit-and-eat--bowl-in-sink" data-from="sit-and-eat" pathLength="100" d="M1506 524.0 C1528.0 524.0 1528.0 524.0 1550 524.0" /></g></svg>
+    <div class="card dn" id="d-walk-to-kitchen" style="left:110px;top:470px"><span>Walk to the kitchen</span><b class="deg" id="d-deg-walk-to-kitchen">0</b><b class="deg0" id="d-zero-walk-to-kitchen">0</b></div>
+    <div class="card dn" id="d-open-fridge" style="left:398px;top:350px"><span>Open the fridge</span><b class="deg" id="d-deg-open-fridge">1</b><b class="deg0" id="d-zero-open-fridge">0</b></div>
+    <div class="card dn" id="d-get-bowl" style="left:398px;top:590px"><span>Get a bowl</span><b class="deg" id="d-deg-get-bowl">1</b><b class="deg0" id="d-zero-get-bowl">0</b></div>
+    <div class="card dn" id="d-take-out-milk" style="left:686px;top:350px"><span>Take out the milk</span><b class="deg" id="d-deg-take-out-milk">1</b><b class="deg0" id="d-zero-take-out-milk">0</b></div>
+    <div class="card dn" id="d-pour-cereal" style="left:686px;top:590px"><span>Pour cereal into the bowl</span><b class="deg" id="d-deg-pour-cereal">1</b><b class="deg0" id="d-zero-pour-cereal">0</b></div>
+    <div class="card dn" id="d-pour-milk" style="left:974px;top:470px"><span>Pour in the milk</span><b class="deg" id="d-deg-pour-milk">2</b><b class="deg0" id="d-zero-pour-milk">0</b></div>
+    <div class="card dn" id="d-sit-and-eat" style="left:1262px;top:470px"><span>Sit down and eat</span><b class="deg" id="d-deg-sit-and-eat">1</b><b class="deg0" id="d-zero-sit-and-eat">0</b></div>
+    <div class="card dn" id="d-bowl-in-sink" style="left:1550px;top:470px"><span>Put the bowl in the sink</span><b class="deg" id="d-deg-bowl-in-sink">1</b><b class="deg0" id="d-zero-bowl-in-sink">0</b></div>
+    <p id="d-ready">ready now: <b id="d-r1">Walk to the kitchen</b> <b id="d-r2">Open the fridge</b> <b id="d-r3">Get a bowl</b></p>
+    <div id="d-kahn" class="card">Kahn's algorithm: <b>no cycle</b>, checked in <b>O(V + E)</b></div>
+  </div>
+  <script>
+    (function () {
+      const F = window.FILM, S = F.scenes["alg-dag"].start, D = F.data;
+      const at = (n, f = 0) => F.cue[n].s - S + (F.cue[n].e - F.cue[n].s) * f;
+      const tl = gsap.timeline({ paused: true });
+      const IN = { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out" };
+      tl.fromTo("#d-hdr", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 0.1);
+      tl.fromTo("#d-file", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.4);
+
+      const layer = {"walk-to-kitchen": 0, "open-fridge": 1, "take-out-milk": 2, "get-bowl": 1, "pour-cereal": 2, "pour-milk": 3, "sit-and-eat": 4, "bowl-in-sink": 5};
+      tl.set(".de", { strokeDasharray: "100 120", strokeDashoffset: 110 }, 0);
+      tl.set([".deg", ".deg0", "#d-kahn", "#d-ready", "#d-r2", "#d-r3"], { opacity: 0 }, 0);
+      Object.entries(layer).forEach(([id, l]) => {
+        tl.fromTo("#d-" + id, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, at("dag", 0.45) + l * 0.35);
+        const out = '.de[data-from="' + id + '"]';
+        if (document.querySelector(out)) tl.to(out, { strokeDashoffset: 0, duration: 0.4, ease: "power2.inOut" }, at("dag", 0.45) + l * 0.35 + 0.25);
+      });
+      tl.fromTo("#d-kahn", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, at("dag2", 0.05));
+      tl.fromTo(".deg", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, stagger: 0.05, ease: "back.out(2)" }, at("dag2", 0.5));
+      tl.to("#d-walk-to-kitchen", { backgroundColor: "#cdebc8", duration: 0.3 }, at("dag2", 0.68));
+      tl.fromTo("#d-ready", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("dag2", 0.68));
+      // walk to the kitchen is done: its edges go, and two counters drop to zero
+      tl.to("#d-walk-to-kitchen", { opacity: 0.35, duration: 0.4 }, at("dag2", 0.84));
+      tl.to('.de[data-from="walk-to-kitchen"]', { opacity: 0.15, duration: 0.4 }, at("dag2", 0.84));
+      tl.to("#d-r1", { opacity: 0.35, duration: 0.3 }, at("dag2", 0.84));
+      ["open-fridge", "get-bowl"].forEach((id) => {
+        tl.to("#d-deg-" + id, { opacity: 0, duration: 0.2 }, at("dag2", 0.88));
+        tl.fromTo("#d-zero-" + id, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, at("dag2", 0.88));
+        tl.to("#d-" + id, { backgroundColor: "#cdebc8", duration: 0.3 }, at("dag2", 0.9));
+      });
+      tl.fromTo(["#d-r2", "#d-r3"], { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("dag2", 0.92));
+
+      window.__timelines["alg-dag"] = tl;
+    })();
+  </script>
+</template>

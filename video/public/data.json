@@ -1,0 +1,323 @@
+{
+ "dag": {
+  "nodes": [
+   {
+    "id": "walk-to-kitchen",
+    "label": "Walk to the kitchen",
+    "needs": []
+   },
+   {
+    "id": "open-fridge",
+    "label": "Open the fridge",
+    "needs": [
+     "walk-to-kitchen"
+    ]
+   },
+   {
+    "id": "take-out-milk",
+    "label": "Take out the milk",
+    "needs": [
+     "open-fridge"
+    ]
+   },
+   {
+    "id": "get-bowl",
+    "label": "Get a bowl",
+    "needs": [
+     "walk-to-kitchen"
+    ]
+   },
+   {
+    "id": "pour-cereal",
+    "label": "Pour cereal into the bowl",
+    "needs": [
+     "get-bowl"
+    ]
+   },
+   {
+    "id": "pour-milk",
+    "label": "Pour in the milk",
+    "needs": [
+     "take-out-milk",
+     "pour-cereal"
+    ]
+   },
+   {
+    "id": "sit-and-eat",
+    "label": "Sit down and eat",
+    "needs": [
+     "pour-milk"
+    ]
+   },
+   {
+    "id": "bowl-in-sink",
+    "label": "Put the bowl in the sink",
+    "needs": [
+     "sit-and-eat"
+    ]
+   }
+  ],
+  "ready": [
+   "walk-to-kitchen"
+  ]
+ },
+ "walk": {
+  "features": {
+   "amb": 0.2,
+   "phys": 0.4,
+   "nov": 1,
+   "sens": 0.2
+  },
+  "F": 0.45,
+  "dominant": "nov"
+ },
+ "candidates": [
+  {
+   "task": "Make breakfast",
+   "label": "Walk to the kitchen",
+   "F": 0.45,
+   "P": 0.8,
+   "order": 0
+  },
+  {
+   "task": "Tidy a room",
+   "label": "Go to the room",
+   "F": 0.45,
+   "P": 0.8,
+   "order": 1
+  }
+ ],
+ "decay": [
+  {
+   "label": "One morning",
+   "D1": 1,
+   "D2": 1.98,
+   "split": true
+  },
+  {
+   "label": "A week apart",
+   "D1": 1,
+   "D2": 1.2,
+   "split": false
+  }
+ ],
+ "ladder": [
+  "Walk to the kitchen",
+  "Open the fridge",
+  "Take out the milk",
+  "Get a bowl",
+  "Pour cereal into the bowl",
+  "Pour in the milk",
+  "Sit down and eat",
+  "Put the bowl in the sink"
+ ],
+ "mvt": [
+  {
+   "day": "Mon",
+   "level": 1,
+   "sigma": 1,
+   "note": "entry step done"
+  },
+  {
+   "day": "Mon",
+   "level": 1,
+   "sigma": 1,
+   "note": "entry step done"
+  },
+  {
+   "day": "Tue",
+   "level": 1,
+   "sigma": 2,
+   "note": "entry step done"
+  },
+  {
+   "day": "Wed",
+   "level": 2,
+   "sigma": 0,
+   "note": "entry step done"
+  },
+  {
+   "day": "Next Mon",
+   "level": 1,
+   "sigma": 0,
+   "note": "after a quiet spell"
+  }
+ ],
+ "csp": {
+  "caregiverFree": [
+   {
+    "start": 420,
+    "end": 540
+   },
+   {
+    "start": 1020,
+    "end": 1140
+   }
+  ],
+  "userBusy": [
+   {
+    "start": 420,
+    "end": 450
+   }
+  ],
+  "times": [
+   {
+    "id": "morning hello",
+    "day": 1,
+    "minute": 450
+   },
+   {
+    "id": "breakfast follow-up",
+    "day": 2,
+    "minute": 450
+   },
+   {
+    "id": "tidy follow-up",
+    "day": 3,
+    "minute": 450
+   }
+  ],
+  "tight": "blocked by gap"
+ },
+ "learning": {
+  "concepts": [
+   {
+    "id": "count-to-10",
+    "needs": [],
+    "difficulty": 1
+   },
+   {
+    "id": "add-small",
+    "needs": [
+     "count-to-10"
+    ],
+    "difficulty": 1
+   },
+   {
+    "id": "take-away-small",
+    "needs": [
+     "count-to-10"
+    ],
+    "difficulty": 2
+   },
+   {
+    "id": "add-tens",
+    "needs": [
+     "add-small"
+    ],
+    "difficulty": 2
+   },
+   {
+    "id": "add-carry",
+    "needs": [
+     "add-tens"
+    ],
+    "difficulty": 3
+   }
+  ],
+  "steps": [
+   {
+    "asked": "add-small",
+    "fit": true,
+    "state": {
+     "count-to-10": "known",
+     "add-small": "known",
+     "take-away-small": "unresolved",
+     "add-tens": "unresolved",
+     "add-carry": "unresolved"
+    }
+   },
+   {
+    "asked": "take-away-small",
+    "fit": false,
+    "state": {
+     "count-to-10": "known",
+     "add-small": "known",
+     "take-away-small": "unknown",
+     "add-tens": "unresolved",
+     "add-carry": "unresolved"
+    }
+   },
+   {
+    "asked": "add-carry",
+    "fit": false,
+    "state": {
+     "count-to-10": "known",
+     "add-small": "known",
+     "take-away-small": "unknown",
+     "add-tens": "unresolved",
+     "add-carry": "unknown"
+    }
+   },
+   {
+    "asked": "add-tens",
+    "fit": false,
+    "state": {
+     "count-to-10": "known",
+     "add-small": "known",
+     "take-away-small": "unknown",
+     "add-tens": "unknown",
+     "add-carry": "unknown"
+    }
+   }
+  ],
+  "asked": 8,
+  "budget": 12,
+  "fringe": [
+   "take-away-small",
+   "add-tens"
+  ]
+ },
+ "code": {
+  "act": {
+   "file": "src/lib/engine/today.ts",
+   "line": 93,
+   "code": "export function act(\n  s: TodayState,\n  action: TodayAction,\n  tasks: readonly Task[],\n  today: string,\n  weights: EaseWeights = EVEN_WEIGHTS,\n  clock: Clock = noon(today),\n): TodayState {"
+  },
+  "choose": {
+   "file": "src/lib/engine/today.ts",
+   "line": 256,
+   "code": "    for (const id of new Frontier(nodes, doneNodes).available()) {\n      const node = nodes.find((n) => n.id === id)!;\n      const key = `${task.id}/${id}`;\n      const { F, dominant } = friction(features(node.ease, s.practice[key] ?? 0), m);\n      const c: Candidate = { key, P: pHat(F, R, H, decayedValue(s.skips[key], clock.now)), F, taskOrder: order };\n      info.set(key, { F, dominant, taskId: task.id, nodeId: id });\n      heap.update(c);"
+  },
+  "lesson": {
+   "file": "src/app/api/lesson/route.ts",
+   "line": 27,
+   "code": "  if (process.env.ANTHROPIC_API_KEY) {\n    try {\n      const lesson = await claudeLesson(topicId, level, format);\n      return Response.json({ lesson, level, format, source: \"claude\" });\n    } catch {\n      // already logged inside claudeLesson; the hand-written lesson below takes over\n    }\n  }\n"
+  },
+  "dag": {
+   "file": "src/core/dag.ts",
+   "line": 21,
+   "code": "export function validate(nodes: readonly DagNode[]): string[] {"
+  },
+  "friction": {
+   "file": "src/core/friction.ts",
+   "line": 34,
+   "code": "export function friction(f: Features, m: Multipliers = NO_MULTIPLIERS, w: Record<FeatureKey, number> = CONFIG.friction.weights): Friction {"
+  },
+  "pHat": {
+   "file": "src/core/scheduler.ts",
+   "line": 49,
+   "code": "export function pHat(F: number, R: number, H: number, K: number): number {\n  return Math.min(1, Math.max(0, 1 - F + S.alpha * R + S.beta * H - S.gamma * K));\n}"
+  },
+  "decay": {
+   "file": "src/core/decay.ts",
+   "line": 13,
+   "code": "export function onFailedStart(s: DecayState, now: number): DecayState {\n  return { D: s.D * Math.exp(-lambda * Math.max(0, now - s.at)) + 1, at: now, wins: 0 };\n}"
+  },
+  "mvt": {
+   "file": "src/core/mvt.ts",
+   "line": 29,
+   "code": "export function mvtSuccess(s: MvtState, day: string, m: number): MvtState {"
+  },
+  "csp": {
+   "file": "src/core/csp.ts",
+   "line": 109,
+   "code": "    // MRV: the unassigned check-in with the fewest values left."
+  },
+  "learning": {
+   "file": "src/core/learning.ts",
+   "line": 37,
+   "code": "export function nextConcept(g: ConceptGraph, k: KnowledgeState): string | undefined {"
+  }
+ }
+}

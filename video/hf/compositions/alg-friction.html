@@ -1,0 +1,66 @@
+<template>
+  <style>
+    @font-face { font-family: "Atkinson Hyperlegible Next"; src: url("assets/fonts/ahn.woff2"); font-weight: 200 800; }
+    #root { position: absolute; inset: 0; background: #fbf8f3; color: #2a2140; font-family: "Atkinson Hyperlegible Next", sans-serif; overflow: hidden; }
+    .hdr { position: absolute; left: 96px; top: 56px; display: flex; align-items: baseline; gap: 26px; }
+    .hdr .num { font-size: 100px; font-weight: 700; color: #5b3fa8; line-height: 1; }
+    .hdr .name { font-size: 64px; font-weight: 700; }
+    .hdr .q { font-size: 40px; color: #4a4060; }
+    .file { position: absolute; right: 96px; top: 70px; font-family: "JetBrains Mono", monospace; font-size: 28px; color: #5b3fa8; background: #f3eefc; padding: 6px 14px; border-radius: 10px; }
+    .pips { position: absolute; right: 96px; top: 124px; display: flex; gap: 12px; }
+    .pips i { display: block; width: 18px; height: 18px; border-radius: 50%; background: #e4dcf5; }
+    .pips i.done { background: #c9b6f2; } .pips i.now { background: #5b3fa8; }
+    .card { position: absolute; background: #fff; border-radius: 24px; box-shadow: 0 8px 24px rgba(42, 33, 64, 0.1); }
+    .mono { font-family: "JetBrains Mono", monospace; }
+
+    #f-task { position: absolute; left: 110px; top: 210px; font-size: 34px; color: #4a4060; }
+    #f-task b { color: #2a2140; }
+    .fr { position: absolute; left: 110px; height: 80px; display: flex; align-items: center; gap: 26px; }
+    .fr .lab { width: 300px; font-size: 40px; font-weight: 700; }
+    .fr .lab i { font-style: normal; font-size: 24px; color: #4a4060; font-weight: 400; }
+    .fr .track { width: 600px; height: 44px; background: #ece6f7; border-radius: 22px; position: relative; overflow: hidden; }
+    .fr .fill { position: absolute; left: 0; top: 0; height: 44px; background: #c9b6f2; border-radius: 22px; transform-origin: left center; }
+    #f-fill-nov { background: #5b3fa8; }
+    .fr .val { font-size: 36px; width: 70px; } .fr .w { font-size: 28px; color: #4a4060; }
+    #f-sum { left: 1300px; top: 300px; width: 520px; padding: 30px 34px; }
+    #f-sum p { font-size: 30px; color: #4a4060; }
+    #f-sum .F { white-space: nowrap; font-size: 96px; font-weight: 700; color: #5b3fa8; line-height: 1.1; }
+    #f-why { position: absolute; left: 1300px; top: 620px; width: 520px; font-size: 34px; }
+    #f-why b { color: #5b3fa8; }
+
+  </style>
+  <div id="root" data-composition-id="alg-friction" data-width="1920" data-height="1080">
+    <div class="hdr" id="f-hdr"><span class="num">2</span><span class="name">Friction</span><span class="q">How hard does it feel?</span></div>
+    <p class="file" id="f-file">src/core/friction.ts:34</p>
+    <div class="pips"><i class="done"></i><i class="now"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+    <p id="f-task">step: <b>Walk to the kitchen</b></p>
+    <div class="fr" id="f-amb" style="top:300px"><span class="lab">vague <i class="mono">amb</i></span><span class="track"><span class="fill" id="f-fill-amb" style="width:120px"></span></span><span class="val mono">0.2</span><span class="w mono">× 0.25</span></div>
+    <div class="fr" id="f-phys" style="top:410px"><span class="lab">physical <i class="mono">phys</i></span><span class="track"><span class="fill" id="f-fill-phys" style="width:240px"></span></span><span class="val mono">0.4</span><span class="w mono">× 0.25</span></div>
+    <div class="fr" id="f-nov" style="top:520px"><span class="lab">new <i class="mono">nov</i></span><span class="track"><span class="fill" id="f-fill-nov" style="width:600px"></span></span><span class="val mono">1.0</span><span class="w mono">× 0.25</span></div>
+    <div class="fr" id="f-sens" style="top:630px"><span class="lab">sensory <i class="mono">sens</i></span><span class="track"><span class="fill" id="f-fill-sens" style="width:120px"></span></span><span class="val mono">0.2</span><span class="w mono">× 0.25</span></div>
+    <div id="f-sum" class="card"><p>weighted average</p><div class="F" id="f-F">F = 0.45</div><p class="mono" style="font-size:24px">0.25 × (0.2 + 0.4 + 1.0 + 0.2)</p></div>
+    <p id="f-why">mostly because it is <b>new</b>: <span class="mono">nov = 1.0</span></p>
+  </div>
+  <script>
+    (function () {
+      const F = window.FILM, S = F.scenes["alg-friction"].start, D = F.data;
+      const at = (n, f = 0) => F.cue[n].s - S + (F.cue[n].e - F.cue[n].s) * f;
+      const tl = gsap.timeline({ paused: true });
+      const IN = { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out" };
+      tl.fromTo("#f-hdr", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 0.1);
+      tl.fromTo("#f-file", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.4);
+
+      tl.fromTo("#f-task", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.6);
+      [["amb", 0.6], ["phys", 0.69], ["nov", 0.79], ["sens", 0.9]].forEach(([k, fr]) => {
+        tl.fromTo("#f-" + k, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, at("friction", fr) - 0.2);
+        tl.fromTo("#f-fill-" + k, { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "expo.out" }, at("friction", fr));
+      });
+      tl.fromTo("#f-sum", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.5, ease: "expo.out" }, at("friction2", 0.1));
+      tl.fromTo("#f-F", { opacity: 0, filter: "blur(8px)" }, IN, at("friction2", 0.4));
+      tl.fromTo("#f-why", { opacity: 0 }, { opacity: 1, duration: 0.4 }, at("friction2", 0.5));
+      tl.to(["#f-amb", "#f-phys", "#f-sens"], { opacity: 0.45, duration: 0.4 }, at("friction2", 0.5));
+
+      window.__timelines["alg-friction"] = tl;
+    })();
+  </script>
+</template>

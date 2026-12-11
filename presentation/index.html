@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>First Step · CSC 301 presentation</title>
+<style>
+  /* Tokens: DESIGN.md section 3 (light) and its dark set for the opening slide. */
+  @font-face { font-family: "Atkinson Hyperlegible Next"; src: url("assets/ahn.woff2") format("woff2"); font-weight: 200 800; }
+  :root {
+    --bg: #FBF8F3; --lavender: #C9B6F2; --peach: #F8D9BE; --mint: #CDEBC8; --blush: #F6C9D6; --sky: #CFE3F5; --card: #FFFFFF;
+    --ink: #2A2140; --ink-muted: #4A4060; --accent: #5B3FA8; --on-accent: #FFFFFF;
+    --night: #1B1530; --night-card: #2A2145; --night-ink: #F4EFFA; --night-muted: #CFC6E0;
+    --radius-card: 24px; --radius-lg: 28px; --radius-pill: 999px;
+    --ease: cubic-bezier(.4, 0, .2, 1); --spring: cubic-bezier(.34, 1.56, .64, 1);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; background: var(--night); overflow: hidden; }
+  body { font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif; color: var(--ink); }
+
+  /* One 1920x1080 stage, scaled to fit any screen. */
+  #stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center; overflow: hidden; background: var(--bg); transition: background 900ms var(--ease); }
+  #stage.dark { background: var(--night); }
+
+  /* Drifting pastel light behind every slide. */
+  .blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; animation: drift 26s ease-in-out infinite alternate; transition: opacity 900ms var(--ease); }
+  .b1 { width: 820px; height: 820px; background: var(--lavender); left: -220px; top: -260px; }
+  .b2 { width: 700px; height: 700px; background: var(--peach); right: -180px; top: 120px; animation-duration: 31s; animation-delay: -8s; }
+  .b3 { width: 760px; height: 760px; background: var(--mint); left: 520px; bottom: -420px; animation-duration: 35s; animation-delay: -15s; }
+  .b4 { width: 520px; height: 520px; background: var(--sky); left: 1100px; top: -300px; animation-duration: 29s; animation-delay: -4s; }
+  #stage.dark .blob { opacity: .16; }
+  #stage.video .blob { opacity: .25; }
+  @keyframes drift { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(90px, 60px) scale(1.12); } 100% { transform: translate(-60px, 110px) scale(.94); } }
+
+  /* Slides */
+  .slide { position: absolute; inset: 0; padding: 110px 140px 170px; opacity: 0; visibility: hidden; transition: opacity 700ms var(--ease), visibility 0s linear 700ms; }
+  .slide.on { opacity: 1; visibility: visible; transition: opacity 700ms var(--ease), visibility 0s; }
+  .in { opacity: 0; transform: translateY(28px); filter: blur(6px); transition: opacity 800ms var(--ease), transform 900ms var(--ease), filter 800ms var(--ease); transition-delay: calc(var(--d, 0) * 120ms + 200ms); }
+  .slide.on .in, .slide.on .frag.shown .in-f { opacity: 1; transform: none; filter: none; }
+  .frag .in-f { opacity: 0; transform: translateY(28px) scale(.98); filter: blur(6px); transition: opacity 700ms var(--ease), transform 800ms var(--spring), filter 700ms var(--ease); transition-delay: calc(var(--d, 0) * 110ms); }
+  .kicker { font-size: 30px; font-weight: 700; color: var(--accent); letter-spacing: .02em; text-transform: uppercase; }
+  h2 { font-size: 84px; line-height: 1.04; font-weight: 800; letter-spacing: -.02em; }
+  .muted { color: var(--ink-muted); }
+
+  /* 1 · Hook */
+  #s1 { color: var(--night-ink); display: flex; flex-direction: column; justify-content: center; }
+  #s1 .kicker { color: var(--lavender); }
+  #s1 .q { font-size: 112px; font-weight: 800; line-height: 1.06; letter-spacing: -.025em; max-width: 1420px; margin-top: 28px; }
+  #s1 .q .w { display: inline-block; opacity: 0; transform: translateY(40px); filter: blur(10px); transition: opacity 700ms var(--ease), transform 900ms var(--spring), filter 700ms var(--ease); transition-delay: calc(var(--i) * 90ms + 300ms); }
+  #s1.on .q .w { opacity: 1; transform: none; filter: none; }
+  #s1 .q em { font-style: normal; color: var(--peach); }
+  #s1 .follow { margin-top: 56px; font-size: 48px; color: var(--night-muted); }
+  #s1 .follow b { color: var(--night-ink); }
+  #s1 .hand { position: absolute; right: 150px; top: 90px; width: 300px; }
+  #s1 .hand img { width: 300px; animation: breathe 4.5s ease-in-out infinite; }
+  #s1 .zz { position: absolute; right: 150px; top: 170px; font-size: 54px; font-weight: 800; color: var(--lavender); }
+  #s1 .zz span { display: inline-block; animation: zz 3s ease-in-out infinite; }
+  #s1 .zz span:nth-child(2) { animation-delay: .6s; font-size: 40px; }
+  @keyframes breathe { 50% { transform: translateY(-10px) scale(1.02); } }
+  @keyframes zz { 0% { opacity: 0; transform: translate(0, 10px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translate(26px, -40px); } }
+
+  /* 2 · Title */
+  #s2 { display: grid; grid-template-columns: 1fr 520px; align-items: center; gap: 40px; }
+  #s2 h1 { font-size: 210px; line-height: .95; font-weight: 800; letter-spacing: -.045em; }
+  #s2 h1 .dot { color: var(--accent); }
+  #s2 .tag { font-size: 46px; margin-top: 26px; max-width: 1050px; line-height: 1.2; }
+  #s2 .tag u { text-decoration: none; background: linear-gradient(transparent 62%, var(--peach) 62%); }
+  #s2 .course { margin-top: 44px; font-size: 28px; }
+  .people { display: flex; gap: 24px; margin-top: 54px; }
+  .person { display: flex; align-items: center; gap: 18px; background: var(--card); border-radius: var(--radius-pill); padding: 14px 34px 14px 14px; box-shadow: 0 10px 30px rgba(42,33,64,.10); font-size: 36px; font-weight: 700; }
+  .person i { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 28px; font-weight: 800; }
+  #s2 .hero { position: relative; height: 640px; }
+  #s2 .hero img { position: absolute; width: 470px; left: 25px; top: 60px; animation: bob 3.6s ease-in-out infinite; }
+  #s2 .hero .ring { position: absolute; left: 30px; top: 70px; width: 460px; height: 460px; border-radius: 50%; border: 3px dashed var(--lavender); animation: spin 40s linear infinite; }
+  #s2 .hero .spark { position: absolute; width: 22px; height: 22px; border-radius: 50%; animation: twinkle 2.8s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-16px) rotate(-2deg); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes twinkle { 0%, 100% { transform: scale(.4); opacity: .3; } 50% { transform: scale(1); opacity: 1; } }
+
+  /* 3 · Problem, people, idea */
+  #s3 h2 { font-size: 72px; margin: 14px 0 44px; }
+  #s3 .grid { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 28px; height: 640px; }
+  .card { background: var(--card); border-radius: var(--radius-lg); padding: 38px 40px; box-shadow: 0 14px 40px rgba(42,33,64,.09); position: relative; overflow: hidden; }
+  .card .badge { display: inline-block; font-size: 22px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 8px 18px; border-radius: var(--radius-pill); margin-bottom: 22px; }
+  .card h3 { font-size: 42px; line-height: 1.12; margin-bottom: 18px; }
+  .card p, .card li { font-size: 28px; line-height: 1.4; color: var(--ink-muted); }
+  .card ul { list-style: none; display: grid; gap: 14px; }
+  .card li { display: flex; gap: 14px; }
+  .card li::before { content: ""; flex: 0 0 14px; height: 14px; margin-top: 12px; border-radius: 50%; background: var(--accent); }
+  .ccp li b { color: var(--ink); }
+
+  /* 4 · Video */
+  #s4 { padding: 64px 140px 150px; display: flex; flex-direction: column; align-items: center; }
+  #s4 .head { width: 100%; display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 26px; }
+  #s4 h2 { font-size: 58px; }
+  #s4 .hint { font-size: 24px; color: var(--ink-muted); }
+  #s4 .frame { position: relative; width: 1460px; height: 821px; border-radius: 32px; overflow: hidden; background: var(--night); box-shadow: 0 30px 80px rgba(42,33,64,.28); }
+  #s4 video { width: 100%; height: 100%; display: block; object-fit: cover; background: var(--night); }
+  #s4 .play { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(27,21,48,.35); border: 0; cursor: pointer; transition: opacity 400ms var(--ease); }
+  #s4 .play span { width: 150px; height: 150px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; animation: pulse 2.2s ease-in-out infinite; }
+  #s4 .play svg { margin-left: 10px; }
+  #s4 .frame.playing .play { opacity: 0; pointer-events: none; }
+  #s4 .missing { position: absolute; inset: 0; display: none; place-items: center; text-align: center; color: var(--night-ink); font-size: 32px; padding: 80px; }
+  #s4 .frame.nofile .missing { display: grid; }
+  #s4 .frame.nofile .play { display: none; }
+  @keyframes pulse { 50% { transform: scale(1.08); } }
+
+  /* 5 · Why we chose these */
+  #s5 { padding-top: 80px; }
+  #s5 h2 { margin: 10px 0 34px; font-size: 72px; }
+  #s5 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  #s5 .card { padding: 28px 34px 30px; }
+  #s5 .card .ico { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 26px; font-weight: 800; margin-bottom: 16px; }
+  #s5 .card h3 { font-size: 34px; line-height: 1.12; margin-bottom: 10px; }
+  #s5 .card p { font-size: 25px; line-height: 1.38; }
+
+  /* 6 · How we built it */
+  #s6 h2 { margin: 14px 0 54px; font-size: 76px; }
+  .path { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; }
+  .path svg.line { position: absolute; left: 0; top: 34px; width: 100%; height: 40px; overflow: visible; }
+  .path svg.line path { stroke: var(--lavender); stroke-width: 6; fill: none; stroke-linecap: round; stroke-dasharray: 1700; stroke-dashoffset: 1700; transition: stroke-dashoffset 2.4s var(--ease) .5s; }
+  #s6.on .path svg.line path { stroke-dashoffset: 0; }
+  .step { position: relative; }
+  .step .stone { width: 78px; height: 78px; border-radius: 50% 50% 46% 54%; display: grid; place-items: center; font-size: 34px; font-weight: 800; color: var(--ink); margin: 0 0 26px 6px; box-shadow: 0 8px 20px rgba(42,33,64,.12); position: relative; z-index: 1; }
+  .step h3 { font-size: 36px; margin-bottom: 12px; }
+  .step p { font-size: 25px; line-height: 1.42; color: var(--ink-muted); }
+  .step code { font-family: "Cascadia Mono", Consolas, monospace; font-size: 22px; background: #F3EEFC; color: var(--accent); padding: 2px 8px; border-radius: 8px; }
+  .proof { margin-top: 56px; display: flex; gap: 22px; }
+  .proof div { flex: 1; background: var(--card); border-radius: var(--radius-card); padding: 26px 32px; box-shadow: 0 10px 30px rgba(42,33,64,.08); }
+  .proof b { display: block; font-size: 64px; line-height: 1; font-weight: 800; color: var(--accent); letter-spacing: -.02em; }
+  .proof span { font-size: 25px; color: var(--ink-muted); }
+
+  /* 7 · Thank you */
+  #s7 { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-bottom: 200px; }
+  #s7 h2 { font-size: 200px; letter-spacing: -.04em; }
+  #s7 h2 .l { display: inline-block; opacity: 0; transform: translateY(60px) rotate(-8deg); transition: opacity 600ms var(--ease), transform 900ms var(--spring); transition-delay: calc(var(--i) * 70ms + 450ms); }
+  #s7.on h2 .l { opacity: 1; transform: none; }
+  #s7 > *:not(.confetti) { position: relative; z-index: 1; }
+  #s7 .sub { font-size: 46px; margin-top: 20px; }
+  #s7 .names { font-size: 32px; margin-top: 26px; color: var(--ink-muted); }
+  #s7 .wren { width: 300px; margin-bottom: 4px; animation: hop 1.6s var(--ease) infinite; }
+  @keyframes hop { 0%, 100% { transform: translateY(0) scale(1, 1); } 15% { transform: translateY(6px) scale(1.06, .94); } 45% { transform: translateY(-70px) scale(.96, 1.05); } 75% { transform: translateY(0) scale(1.04, .96); } }
+  .confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .confetti i { position: absolute; top: -40px; width: 18px; height: 26px; border-radius: 6px; opacity: 0; }
+  #s7.on .confetti i { animation: fall var(--t) linear var(--dl) infinite; }
+  @keyframes fall { 0% { opacity: 1; transform: translate(0, 0) rotate(0); } 100% { opacity: 1; transform: translate(var(--x), 1180px) rotate(720deg); } }
+
+  /* Stepping-stone progress with Wren hopping along it. */
+  #stones { position: absolute; left: 50%; bottom: 46px; transform: translateX(-50%); display: flex; gap: 56px; align-items: flex-end; z-index: 5; }
+  #stones button { width: 46px; height: 22px; border-radius: 50%; border: 0; background: var(--lavender); opacity: .45; cursor: pointer; transition: opacity 400ms var(--ease), background 400ms var(--ease); }
+  #stones button.done { opacity: .9; }
+  #stones button.cur { opacity: 1; background: var(--accent); }
+  #stage.dark #stones button { background: var(--night-muted); opacity: .25; }
+  #stage.dark #stones button.cur { background: var(--lavender); opacity: 1; }
+  #hopper { position: absolute; bottom: 58px; left: 0; width: 70px; height: 70px; z-index: 6; transition: transform 650ms var(--ease); pointer-events: none; }
+  #hopper img { width: 70px; display: block; }
+  #hopper.hop img { animation: hopOnce 650ms var(--ease); }
+  @keyframes hopOnce { 0% { transform: translateY(0); } 50% { transform: translateY(-46px) rotate(-6deg); } 100% { transform: translateY(0); } }
+  #count { position: absolute; right: 60px; bottom: 44px; font-size: 22px; color: var(--ink-muted); z-index: 5; }
+  #stage.dark #count { color: var(--night-muted); }
+
+  /* Presenter notes: press N. */
+  #notes { position: absolute; left: 60px; right: 60px; bottom: 120px; background: rgba(27,21,48,.94); color: var(--night-ink); font-size: 28px; line-height: 1.45; padding: 26px 34px; border-radius: var(--radius-card); z-index: 20; display: none; }
+  #notes.show { display: block; }
+  .note { display: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition-duration: 1ms !important; transition-delay: 0ms !important; }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+
+  <!-- 1 · Hook -->
+  <section class="slide" id="s1" data-dark>
+    <p class="kicker in">Quick question</p>
+    <p class="q">
+      <span class="w" style="--i:0">Raise</span> <span class="w" style="--i:1">your</span> <span class="w" style="--i:2">hand</span> <span class="w" style="--i:3">if</span> <span class="w" style="--i:4">something</span> <span class="w" style="--i:5">has</span> <span class="w" style="--i:6">been</span> <span class="w" style="--i:7">on</span> <span class="w" style="--i:8">your</span> <span class="w" style="--i:9">list</span> <span class="w" style="--i:10">for</span> <span class="w" style="--i:11"><em>over</em></span> <span class="w" style="--i:12"><em>a</em></span> <span class="w" style="--i:13"><em>week.</em></span>
+    </p>
+    <div class="frag"><p class="follow in-f">Keep it up if you <b>know exactly how to do it</b>, and still haven't started.</p></div>
+    <div class="hand in" style="--d:6"><img src="assets/wren-sleepy.svg" alt="Wren, the app's bird, dozing"></div>
+    <div class="note">Wait for hands. Then reveal the second line. Point out that most hands stay up: remembering the task was never the hard part. Starting is. That gap is what our project works on.</div>
+  </section>
+
+  <!-- 2 · Title -->
+  <section class="slide" id="s2">
+    <div>
+      <p class="kicker in">CSC 301 · Design and Analysis of Algorithms</p>
+      <h1 class="in" style="--d:1">First Step<span class="dot">.</span></h1>
+      <p class="tag in" style="--d:2">An audio-first assistant that turns a task into tiny steps and <u>offers the easiest one first.</u></p>
+      <div class="people">
+        <div class="person in" style="--d:4"><i style="background: var(--lavender)">S</i>Sarah Shad</div>
+        <div class="person in" style="--d:5"><i style="background: var(--peach)">F</i>Fizza Ahmed</div>
+      </div>
+      <p class="course muted in" style="--d:6">BCS-5A · Instructor: Dr. Kashif Ayyub</p>
+    </div>
+    <div class="hero in" style="--d:3">
+      <div class="ring"></div>
+      <img src="assets/wren-cheering.svg" alt="Wren, the app's bird, cheering">
+      <span class="spark" style="left: 20px; top: 40px; background: var(--peach)"></span>
+      <span class="spark" style="left: 470px; top: 120px; background: var(--mint); animation-delay: -1s"></span>
+      <span class="spark" style="left: 440px; top: 500px; background: var(--blush); animation-delay: -2s"></span>
+      <span class="spark" style="left: 40px; top: 470px; background: var(--sky); animation-delay: -.5s"></span>
+    </div>
+    <div class="note">Introduce yourselves. Wren is the app's guide character; you will see her in the video.</div>
+  </section>
+
+  <!-- 3 · Idea, people, CCP -->
+  <section class="slide" id="s3">
+    <p class="kicker in">The project</p>
+    <h2 class="in" style="--d:1">Apps help you remember. Ours helps you <span style="color: var(--accent)">start.</span></h2>
+    <div class="grid">
+      <div class="frag"><div class="card in-f" style="height: 100%">
+        <span class="badge" style="background: var(--lavender)">The idea</span>
+        <h3>Never hand over the whole task.</h3>
+        <p>"Make breakfast" gives no way in. First Step breaks it into micro-steps, offers the one with the least friction that is ready now, and re-plans the day around what the person can start, not a fixed priority.</p>
+      </div></div>
+      <div class="frag"><div class="card in-f" style="height: 100%">
+        <span class="badge" style="background: var(--peach)">Who it is for</span>
+        <ul>
+          <li>Blind users, because most task apps are visual first.</li>
+          <li>People with ADHD, intellectual or learning disabilities and some autism profiles.</li>
+          <li>Their caregivers and support workers.</li>
+          <li>Students, through a learning add-on.</li>
+        </ul>
+      </div></div>
+      <div class="frag"><div class="card ccp in-f" style="height: 100%">
+        <span class="badge" style="background: var(--mint)">Why it is a complex computing problem</span>
+        <ul>
+          <li><span><b>No single right answer.</b> Each person freezes on different steps, and every day is different.</span></li>
+          <li><span><b>Requirements that pull apart.</b> Adapt, yet stay predictable. Keep helpers informed, without over-notifying.</span></li>
+          <li><span><b>Depth of algorithms.</b> Graphs, heaps, decay, a constraint solver and adaptive testing, working together.</span></li>
+          <li><span><b>Unusual constraints.</b> It has to work for blind users and for people who struggle to start, both at once.</span></li>
+        </ul>
+      </div></div>
+    </div>
+    <div class="note">Each click shows one card. The proposal's problem: the gap between wanting to do something and starting it. The design challenge is deciding which piece to surface first, and changing that decision as the user changes.</div>
+  </section>
+
+  <!-- 4 · Video -->
+  <section class="slide" id="s4" data-video>
+    <div class="head in"><h2>Project walkthrough</h2><span class="hint">K or click to play / pause · F for full screen</span></div>
+    <div class="frame in" style="--d:1" id="frame">
+      <video id="vid" src="walkthrough.mp4" preload="auto" playsinline></video>
+      <button class="play" id="playBtn" aria-label="Play the walkthrough"><span><svg width="56" height="64" viewBox="0 0 56 64"><path d="M0 0 L56 32 L0 64 Z" fill="#fff"/></svg></span></button>
+      <div class="missing"><p>Put <b>walkthrough.mp4</b> in this folder, next to index.html.</p></div>
+    </div>
+    <div class="note">The video is about 4 minutes 40 seconds. It covers the architecture, a live run of the app and all seven algorithms.</div>
+  </section>
+
+  <!-- 5 · Why we chose these -->
+  <section class="slide" id="s5">
+    <p class="kicker in">Decisions</p>
+    <h2 class="in" style="--d:1">Why we chose these</h2>
+    <div class="grid">
+      <div class="card in" style="--d:2"><div class="ico" style="background: var(--lavender)">1</div><h3>Rules, not machine learning</h3><p>Every choice can be explained, tested and analysed for complexity, within the course's scope.</p></div>
+      <div class="card in" style="--d:3"><div class="ico" style="background: var(--peach)">2</div><h3>A graph of tiny steps</h3><p>Real tasks have order: the bowl comes before the cereal. A DAG captures that, and Kahn's algorithm rejects impossible orders.</p></div>
+      <div class="card in" style="--d:4"><div class="ico" style="background: var(--mint)">3</div><h3>Start-likelihood over importance</h3><p>A max-heap on the chance of starting offers what the person can do now. An unstarted "important" task helps nobody.</p></div>
+      <div class="card in" style="--d:5"><div class="ico" style="background: var(--sky)">4</div><h3>Adapt kindly</h3><p>Stuck steps split smaller on their own. Good days raise the starting rung; a quiet spell lowers it, never as a loss.</p></div>
+      <div class="card in" style="--d:6"><div class="ico" style="background: var(--blush)">5</div><h3>Voice first, never voice only</h3><p>Voice gives blind users a way in. Touch, keyboard and screen readers always work too.</p></div>
+      <div class="card in" style="--d:7"><div class="ico" style="background: var(--lavender)">6</div><h3>Data stays on the device</h3><p>No database and no account. Everything is saved in the browser, so personal routines stay private.</p></div>
+    </div>
+    <div class="note">Tie each card to the algorithm in the video: DAG, friction and scheduler, decay and the entry ladder.</div>
+  </section>
+
+  <!-- 6 · How we built it -->
+  <section class="slide" id="s6">
+    <p class="kicker in">Process</p>
+    <h2 class="in" style="--d:1">How we built it</h2>
+    <div class="path">
+      <svg class="line" viewBox="0 0 1640 40" preserveAspectRatio="none"><path d="M40 20 C 300 -10, 420 50, 700 20 S 1200 -10, 1600 20"/></svg>
+      <div class="step in" style="--d:2"><div class="stone" style="background: var(--lavender)">1</div><h3>Specs first</h3><p>The proposal became three spec files. Each algorithm was written down with its complexity before any code.</p></div>
+      <div class="step in" style="--d:3"><div class="stone" style="background: var(--peach)">2</div><h3>A pure core</h3><p>Seven algorithms in <code>src/core</code>: TypeScript, no interface code, every tuning number in one config file.</p></div>
+      <div class="step in" style="--d:4"><div class="stone" style="background: var(--mint)">3</div><h3>The engine</h3><p>A reducer, <code>act(state, action)</code>, returns the next state and saves it to local storage.</p></div>
+      <div class="step in" style="--d:5"><div class="stone" style="background: var(--sky)">4</div><h3>The interface</h3><p>Next.js 16 and React 19. The Web Speech API for voice, plus touch, keyboard and screen-reader support.</p></div>
+      <div class="step in" style="--d:6"><div class="stone" style="background: var(--blush)">5</div><h3>Evidence</h3><p>Unit tests for each algorithm, browser tests with accessibility checks, and benchmarks from 10² to 10⁵ steps.</p></div>
+    </div>
+    <div class="proof">
+      <div class="in" style="--d:7"><b>754</b><span>unit tests (Vitest), all passing</span></div>
+      <div class="in" style="--d:8"><b>≈ 400</b><span>browser tests (Playwright) at 390 and 1280 px</span></div>
+      <div class="in" style="--d:9"><b>0.48 s</b><span>Kahn's check on 100,000 steps; cost per step stays flat</span></div>
+    </div>
+    <div class="note">Benchmarks: npm run core:bench, median of 7 runs. The flat cost per item fits O(V + E) for Kahn and O(n log n) for the heap.</div>
+  </section>
+
+  <!-- 7 · Thank you -->
+  <section class="slide" id="s7">
+    <div class="confetti" id="confetti"></div>
+    <img class="wren in" src="assets/wren-cheering.svg" alt="Wren, the app's bird, hopping for joy">
+    <h2><span class="l" style="--i:0">T</span><span class="l" style="--i:1">h</span><span class="l" style="--i:2">a</span><span class="l" style="--i:3">n</span><span class="l" style="--i:4">k</span>&nbsp;<span class="l" style="--i:5">y</span><span class="l" style="--i:6">o</span><span class="l" style="--i:7">u</span><span class="l" style="--i:8; color: var(--accent)">!</span></h2>
+    <p class="sub in" style="--d:8">Questions? Start with the smallest one.</p>
+    <p class="names in" style="--d:9">Sarah Shad · Fizza Ahmed</p>
+    <div class="note">Open the floor for questions.</div>
+  </section>
+
+  <nav id="stones" aria-label="Slides"></nav>
+  <div id="hopper"><img src="assets/wren-calm.svg" alt=""></div>
+  <div id="count"></div>
+  <div id="notes"></div>
+</div>
+
+<script>
+  const stage = document.getElementById("stage");
+  const slides = [...document.querySelectorAll(".slide")];
+  const stones = document.getElementById("stones");
+  const hopper = document.getElementById("hopper");
+  const notes = document.getElementById("notes");
+  const vid = document.getElementById("vid");
+  const frame = document.getElementById("frame");
+  let cur = 0;
+
+  function fit() {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+  addEventListener("resize", fit); fit();
+
+  slides.forEach((_, i) => {
+    const b = document.createElement("button");
+    b.setAttribute("aria-label", `Slide ${i + 1}`);
+    b.onclick = () => go(i);
+    stones.appendChild(b);
+  });
+
+  // Confetti in the app's pastels for the last slide (fixed pattern, no randomness needed).
+  const conf = document.getElementById("confetti");
+  const cols = ["--lavender", "--peach", "--mint", "--sky", "--blush"];
+  for (let i = 0; i < 46; i++) {
+    const c = document.createElement("i");
+    c.style.left = ((i * 41.3) % 100) + "%";
+    c.style.background = `var(${cols[i % 5]})`;
+    c.style.setProperty("--t", 5 + (i % 7) * 0.8 + "s");
+    c.style.setProperty("--dl", -((i * 0.37) % 6) + "s");
+    c.style.setProperty("--x", ((i % 9) - 4) * 30 + "px");
+    conf.appendChild(c);
+  }
+
+  const frags = (i) => [...slides[i].querySelectorAll(".frag")];
+  function go(i) {
+    if (i < 0 || i >= slides.length) return;
+    if (i !== cur && !vid.paused) vid.pause();
+    slides[cur].classList.remove("on");
+    cur = i;
+    slides[cur].classList.add("on");
+    stage.classList.toggle("dark", slides[cur].hasAttribute("data-dark"));
+    stage.classList.toggle("video", slides[cur].hasAttribute("data-video"));
+    [...stones.children].forEach((b, k) => { b.className = k === cur ? "cur" : k < cur ? "done" : ""; });
+    const b = stones.children[cur];
+    const x = b.offsetLeft + stones.offsetLeft - stones.offsetWidth / 2 + b.offsetWidth / 2 - 35;
+    hopper.style.transform = `translateX(${x}px)`;
+    hopper.classList.remove("hop"); void hopper.offsetWidth; hopper.classList.add("hop");
+    document.getElementById("count").textContent = `${cur + 1} / ${slides.length}`;
+    notes.textContent = slides[cur].querySelector(".note")?.textContent ?? "";
+    history.replaceState(null, "", "#" + (cur + 1));
+  }
+  function next() {
+    const hidden = frags(cur).find((f) => !f.classList.contains("shown"));
+    if (hidden) return hidden.classList.add("shown");
+    go(cur + 1);
+  }
+  function prev() {
+    const shown = frags(cur).filter((f) => f.classList.contains("shown"));
+    if (shown.length) return shown.at(-1).classList.remove("shown");
+    go(cur - 1);
+  }
+  function toggleVideo() { vid.paused ? vid.play() : vid.pause(); }
+
+  vid.addEventListener("play", () => frame.classList.add("playing"));
+  vid.addEventListener("pause", () => frame.classList.remove("playing"));
+  vid.addEventListener("error", () => frame.classList.add("nofile"));
+  vid.addEventListener("click", toggleVideo);
+  document.getElementById("playBtn").onclick = () => vid.play();
+
+  addEventListener("keydown", (e) => {
+    const k = e.key;
+    if (["ArrowRight", "PageDown", "Enter"].includes(k) || (k === " " && cur !== 3)) { e.preventDefault(); next(); }
+    else if (["ArrowLeft", "PageUp", "Backspace"].includes(k)) { e.preventDefault(); prev(); }
+    else if (k === " " || k === "k" || k === "K") { if (cur === 3) { e.preventDefault(); toggleVideo(); } }
+    else if (k === "f" || k === "F") { document.fullscreenElement ? document.exitFullscreen() : (cur === 3 ? vid : document.documentElement).requestFullscreen(); }
+    else if (k === "n" || k === "N") notes.classList.toggle("show");
+    else if (k === "Home") go(0);
+    else if (k === "End") go(slides.length - 1);
+  });
+  stage.addEventListener("click", (e) => { if (!e.target.closest("button, video, #frame")) next(); });
+
+  const start = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+  slides[start].classList.add("on"); cur = start; go(start);
+</script>
+</body>
+</html>

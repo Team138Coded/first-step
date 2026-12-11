@@ -1,0 +1,9 @@
+{
+ "url": "/api/lesson?topic=animal-names&level=1&format=story",
+ "status": 200,
+ "ms": 252,
+ "source": "fallback",
+ "level": 1,
+ "format": "story",
+ "firstIdea": "Rosa walks to the park. A dog runs past with a stick. A cat watches from a wall. Every animal has a name, and dog and cat are two of them."
+}

@@ -21,6 +21,18 @@
         "3001"
       ],
       "port": 3001
+    },
+    {
+      "name": "presentation",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4200",
+        "--directory",
+        "presentation"
+      ],
+      "port": 4200
     }
   ]
 }

@@ -1,0 +1,49 @@
+<template>
+  <style>
+    @font-face { font-family: "Atkinson Hyperlegible Next"; src: url("assets/fonts/ahn.woff2"); font-weight: 200 800; }
+    #root { position: absolute; inset: 0; background: #fbf8f3; color: #2a2140; font-family: "Atkinson Hyperlegible Next", sans-serif; overflow: hidden; }
+    .hdr { position: absolute; left: 96px; top: 56px; display: flex; align-items: baseline; gap: 26px; }
+    .hdr .num { font-size: 100px; font-weight: 700; color: #5b3fa8; line-height: 1; }
+    .hdr .name { font-size: 64px; font-weight: 700; }
+    .hdr .q { font-size: 40px; color: #4a4060; }
+    .file { position: absolute; right: 96px; top: 70px; font-family: "JetBrains Mono", monospace; font-size: 28px; color: #5b3fa8; background: #f3eefc; padding: 6px 14px; border-radius: 10px; }
+    .pips { position: absolute; right: 96px; top: 124px; display: flex; gap: 12px; }
+    .pips i { display: block; width: 18px; height: 18px; border-radius: 50%; background: #e4dcf5; }
+    .pips i.done { background: #c9b6f2; } .pips i.now { background: #5b3fa8; }
+    .card { position: absolute; background: #fff; border-radius: 24px; box-shadow: 0 8px 24px rgba(42, 33, 64, 0.1); }
+    .mono { font-family: "JetBrains Mono", monospace; }
+
+    #i-big { position: absolute; left: 0; right: 0; top: 230px; text-align: center; }
+    #i-big .n { font-size: 260px; font-weight: 700; color: #5b3fa8; line-height: 1; }
+    #i-big .w { font-size: 84px; font-weight: 700; }
+    #i-tags { position: absolute; left: 0; right: 0; top: 640px; text-align: center; font-size: 44px; color: #4a4060; }
+    #i-tags b { color: #2a2140; }
+    #i-list { position: absolute; left: 0; right: 0; top: 760px; display: flex; justify-content: center; gap: 22px; font-size: 32px; }
+    #i-list span { background: #fff; border-radius: 14px; padding: 8px 18px; box-shadow: 0 4px 12px rgba(42,33,64,.08); }
+    #i-list span em { font-style: normal; color: #5b3fa8; font-weight: 700; margin-right: 8px; }
+
+  </style>
+  <div id="root" data-composition-id="alg-intro" data-width="1920" data-height="1080">
+
+    <div id="i-big"><div class="n" id="i-n">7</div><div class="w" id="i-w">algorithms in <span class="mono" style="font-size:72px">src/core</span></div></div>
+    <p id="i-tags"><b id="i-t1">deterministic</b> · <b id="i-t2">rule-based</b> · <b id="i-t3">no machine learning</b></p>
+    <div id="i-list"><span><em>1</em>DAG</span><span><em>2</em>friction</span><span><em>3</em>scheduler</span><span><em>4</em>decay</span><span><em>5</em>MVT ladder</span><span><em>6</em>CSP</span><span><em>7</em>learning</span></div>
+  </div>
+  <script>
+    (function () {
+      const F = window.FILM, S = F.scenes["alg-intro"].start, D = F.data;
+      const at = (n, f = 0) => F.cue[n].s - S + (F.cue[n].e - F.cue[n].s) * f;
+      const tl = gsap.timeline({ paused: true });
+      const IN = { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out" };
+
+      tl.fromTo("#i-n", { opacity: 0, scale: 0.6, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0.3);
+      tl.fromTo("#i-w", { opacity: 0, filter: "blur(8px)" }, IN, 0.6);
+      tl.fromTo("#i-t1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("intro", 0.55));
+      tl.fromTo("#i-t2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("intro", 0.66));
+      tl.fromTo("#i-t3", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("intro", 0.8));
+      tl.fromTo("#i-list span", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.08, ease: "expo.out" }, 1.4);
+
+      window.__timelines["alg-intro"] = tl;
+    })();
+  </script>
+</template>

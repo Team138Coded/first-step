@@ -1,0 +1,63 @@
+<template>
+  <style>
+    @font-face { font-family: "Atkinson Hyperlegible Next"; src: url("assets/fonts/ahn.woff2"); font-weight: 200 800; }
+    #root { position: absolute; inset: 0; background: #fbf8f3; color: #2a2140; font-family: "Atkinson Hyperlegible Next", sans-serif; overflow: hidden; }
+    .hdr { position: absolute; left: 96px; top: 56px; display: flex; align-items: baseline; gap: 26px; }
+    .hdr .num { font-size: 100px; font-weight: 700; color: #5b3fa8; line-height: 1; }
+    .hdr .name { font-size: 64px; font-weight: 700; }
+    .hdr .q { font-size: 40px; color: #4a4060; }
+    .file { position: absolute; right: 96px; top: 70px; font-family: "JetBrains Mono", monospace; font-size: 28px; color: #5b3fa8; background: #f3eefc; padding: 6px 14px; border-radius: 10px; }
+    .pips { position: absolute; right: 96px; top: 124px; display: flex; gap: 12px; }
+    .pips i { display: block; width: 18px; height: 18px; border-radius: 50%; background: #e4dcf5; }
+    .pips i.done { background: #c9b6f2; } .pips i.now { background: #5b3fa8; }
+    .card { position: absolute; background: #fff; border-radius: 24px; box-shadow: 0 8px 24px rgba(42, 33, 64, 0.1); }
+    .mono { font-family: "JetBrains Mono", monospace; }
+
+    #y-chart { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+    #y-chart text { font-family: "Atkinson Hyperlegible Next", sans-serif; font-size: 26px; fill: #4a4060; }
+    #y-chart .big { font-size: 30px; fill: #2a2140; font-weight: 700; }
+    .res { left: 1330px; width: 490px; padding: 22px 28px; font-size: 32px; }
+    .res b { display: block; font-size: 38px; } .res .mono { font-size: 30px; }
+    #y-a { top: 330px; background: #cdebc8; } #y-b { top: 560px; }
+
+  </style>
+  <div id="root" data-composition-id="alg-decay" data-width="1920" data-height="1080">
+    <div class="hdr" id="y-hdr"><span class="num">4</span><span class="name">Decay</span><span class="q">How stuck is it?</span></div>
+    <p class="file" id="y-file">src/core/decay.ts:13</p>
+    <div class="pips"><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i class=""></i><i class=""></i><i class=""></i></div>
+    <svg id="y-chart" viewBox="0 0 1920 1080">
+      <g stroke="#2a2140" stroke-width="3"><path d="M110 820 L1150 820" /><path d="M110 820 L110 270.0" /></g>
+      <text x="110" y="862" text-anchor="middle">0</text><text x="240" y="862" text-anchor="middle">1</text><text x="370" y="862" text-anchor="middle">2</text><text x="500" y="862" text-anchor="middle">3</text><text x="630" y="862" text-anchor="middle">4</text><text x="760" y="862" text-anchor="middle">5</text><text x="890" y="862" text-anchor="middle">6</text><text x="1020" y="862" text-anchor="middle">7</text><text x="1150" y="862" text-anchor="middle">8</text><text x="1150" y="900" text-anchor="end">days</text>
+      <text class="big" x="124" y="264.0">D, failure score</text>
+      <g id="y-half"><path d="M500 820 L500 695.0 L110 695.0" stroke="#5b3fa8" stroke-width="3" stroke-dasharray="10 8" fill="none" /><text x="514" y="681.0" style="fill:#5b3fa8;font-weight:700">half-life: 3 days</text></g>
+      <g id="y-split"><path d="M110 320 L1150 320" stroke="#2a2140" stroke-width="3" stroke-dasharray="14 10" /><text x="1150" y="306" text-anchor="end" class="big">split line: 2.0</text></g>
+      <path id="y-week" pathLength="100" d="M110 820 L110 570 L123.0 575.7 L136.0 581.3 L149.0 586.7 L162.0 592.1 L175.0 597.3 L188.0 602.4 L201.0 607.3 L214.0 612.2 L227.0 616.9 L240.0 621.6 L253.0 626.1 L266.0 630.5 L279.0 634.9 L292.0 639.1 L305.0 643.2 L318.0 647.3 L331.0 651.2 L344.0 655.1 L357.0 658.8 L370.0 662.5 L383.0 666.1 L396.0 669.6 L409.0 673.1 L422.0 676.4 L435.0 679.7 L448.0 682.9 L461.0 686.0 L474.0 689.1 L487.0 692.1 L500.0 695.0 L513.0 697.9 L526.0 700.6 L539.0 703.4 L552.0 706.0 L565.0 708.6 L578.0 711.2 L591.0 713.7 L604.0 716.1 L617.0 718.5 L630.0 720.8 L643.0 723.1 L656.0 725.3 L669.0 727.4 L682.0 729.5 L695.0 731.6 L708.0 733.6 L721.0 735.6 L734.0 737.5 L747.0 739.4 L760.0 741.3 L773.0 743.1 L786.0 744.8 L799.0 746.5 L812.0 748.2 L825.0 749.8 L838.0 751.4 L851.0 753.0 L864.0 754.5 L877.0 756.0 L890.0 757.5 L903.0 758.9 L916.0 760.3 L929.0 761.7 L942.0 763.0 L955.0 764.3 L968.0 765.6 L981.0 766.8 L994.0 768.0 L1007.0 769.2 L1020.0 770.4 L1020 520.4 L1033.0 527.2 L1046.0 533.9 L1059.0 540.5 L1072.0 546.8 L1085.0 553.1 L1098.0 559.2 L1111.0 565.1 L1124.0 571.0 L1137.0 576.6 L1150.0 582.2" fill="none" stroke="#c9b6f2" stroke-width="6" stroke-linejoin="round" />
+      <path id="y-morn" pathLength="100" d="M110 820 L110 570 L120.4 574.6 L120.4 325.0 L133.4 336.3 L146.4 347.4 L159.4 358.1 L172.4 368.7 L185.4 379.0 L198.4 389.1 L211.4 398.9 L224.4 408.5 L237.4 417.9 L250.4 427.1 L263.4 436.1 L276.4 444.9 L289.4 453.4 L302.4 461.8 L315.4 470.0 L328.4 478.0 L341.4 485.8 L354.4 493.4 L367.4 500.9 L380.4 508.2 L393.4 515.3 L406.4 522.3 L419.4 529.1 L432.4 535.7 L445.4 542.2 L458.4 548.5 L471.4 554.7 L484.4 560.8 L497.4 566.7 L510.4 572.5 L523.4 578.2 L536.4 583.7 L549.4 589.1 L562.4 594.3 L575.4 599.5 L588.4 604.5 L601.4 609.5 L614.4 614.3 L627.4 619.0 L640.4 623.6 L653.4 628.0 L666.4 632.4 L679.4 636.7 L692.4 640.9 L705.4 645.0 L718.4 649.0 L731.4 652.9 L744.4 656.7 L757.4 660.4 L770.4 664.1 L783.4 667.6 L796.4 671.1 L809.4 674.5 L822.4 677.8 L835.4 681.1 L848.4 684.3 L861.4 687.4 L874.4 690.4 L887.4 693.4 L900.4 696.2 L913.4 699.1 L926.4 701.8 L939.4 704.5 L952.4 707.2 L965.4 709.8 L978.4 712.3 L991.4 714.7 L1004.4 717.1 L1017.4 719.5 L1030.4 721.8" fill="none" stroke="#5b3fa8" stroke-width="6" stroke-linejoin="round" />
+    </svg>
+    <div id="y-a" class="card res"><b>One morning</b>two not nows: <span class="mono">1 → 1.98</span><br />within 12 hours counts as back to back: <b style="display:inline;font-size:32px">split</b></div>
+    <div id="y-b" class="card res"><b>A week apart</b>two not nows: <span class="mono">1 → 1.20</span><br />no split</div>
+  </div>
+  <script>
+    (function () {
+      const F = window.FILM, S = F.scenes["alg-decay"].start, D = F.data;
+      const at = (n, f = 0) => F.cue[n].s - S + (F.cue[n].e - F.cue[n].s) * f;
+      const tl = gsap.timeline({ paused: true });
+      const IN = { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out" };
+      tl.fromTo("#y-hdr", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 0.1);
+      tl.fromTo("#y-file", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.4);
+
+      tl.set(["#y-week", "#y-morn"], { strokeDasharray: "100 120", strokeDashoffset: 110 }, 0);
+      tl.set(["#y-half", "#y-split", "#y-a", "#y-b", "#y-morn"], { opacity: 0 }, 0);
+      tl.to("#y-week", { strokeDashoffset: 38, duration: 2.4, ease: "power1.inOut" }, at("decay", 0.4));
+      tl.fromTo("#y-half", { opacity: 0 }, { opacity: 1, duration: 0.4 }, at("decay", 0.72));
+      tl.fromTo("#y-split", { opacity: 0 }, { opacity: 1, duration: 0.4 }, at("decay2", 0.05));
+      tl.set("#y-morn", { opacity: 1 }, at("decay2", 0.12));
+      tl.to("#y-morn", { strokeDashoffset: 0, duration: 0.9, ease: "power2.out" }, at("decay2", 0.12));
+      tl.fromTo("#y-a", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, at("decay2", 0.22));
+      tl.to("#y-week", { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, at("decay2", 0.42));
+      tl.fromTo("#y-b", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, at("decay2", 0.58));
+
+      window.__timelines["alg-decay"] = tl;
+    })();
+  </script>
+</template>

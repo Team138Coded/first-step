@@ -1,0 +1,74 @@
+<template>
+  <style>
+    @font-face { font-family: "Atkinson Hyperlegible Next"; src: url("assets/fonts/ahn.woff2"); font-weight: 200 800; }
+    #root { position: absolute; inset: 0; background: #fbf8f3; color: #2a2140; font-family: "Atkinson Hyperlegible Next", sans-serif; overflow: hidden; }
+    .hdr { position: absolute; left: 96px; top: 56px; display: flex; align-items: baseline; gap: 26px; }
+    .hdr .num { font-size: 100px; font-weight: 700; color: #5b3fa8; line-height: 1; }
+    .hdr .name { font-size: 64px; font-weight: 700; }
+    .hdr .q { font-size: 40px; color: #4a4060; }
+    .file { position: absolute; right: 96px; top: 70px; font-family: "JetBrains Mono", monospace; font-size: 28px; color: #5b3fa8; background: #f3eefc; padding: 6px 14px; border-radius: 10px; }
+    .pips { position: absolute; right: 96px; top: 124px; display: flex; gap: 12px; }
+    .pips i { display: block; width: 18px; height: 18px; border-radius: 50%; background: #e4dcf5; }
+    .pips i.done { background: #c9b6f2; } .pips i.now { background: #5b3fa8; }
+    .card { position: absolute; background: #fff; border-radius: 24px; box-shadow: 0 8px 24px rgba(42, 33, 64, 0.1); }
+    .mono { font-family: "JetBrains Mono", monospace; }
+
+    .day { position: absolute; top: 220px; width: 420px; }
+    .dh { font-size: 34px; font-weight: 700; }
+    .tl { position: absolute; left: 180px; font-size: 26px; color: #4a4060; }
+    .free { position: absolute; width: 420px; background: #cdebc8; border-radius: 14px; }
+    .busy { position: absolute; width: 420px; background: repeating-linear-gradient(135deg, #f8d9be 0 14px, #f3c9a6 14px 28px); border-radius: 14px 14px 0 0; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+    .pin { position: absolute; width: 420px; height: 6px; background: #5b3fa8; }
+    .pin b, .pin { font-size: 26px; }
+    .pin b { position: relative; top: 12px; left: 14px; color: #5b3fa8; margin-right: 10px; }
+    #c-key { position: absolute; left: 180px; top: 740px; font-size: 28px; color: #4a4060; }
+    #c-key b { color: #2a2140; }
+    #c-ac3, #c-bt { position: absolute; left: 180px; font-size: 32px; }
+    #c-ac3 { top: 790px; } #c-bt { top: 836px; }
+    #c-ac3 b, #c-bt b { color: #5b3fa8; }
+
+  </style>
+  <div id="root" data-composition-id="alg-csp" data-width="1920" data-height="1080">
+    <div class="hdr" id="c-hdr"><span class="num">6</span><span class="name">Check-ins</span><span class="q">When should a helper check in?</span></div>
+    <p class="file" id="c-file">src/core/csp.ts:109</p>
+    <div class="pips"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i class=""></i></div>
+<p class="tl" style="top:274.0px">7:00</p><p class="tl" style="top:376.0px">7:30</p><p class="tl" style="top:478.0px">8:00</p><p class="tl" style="top:580.0px">8:30</p><p class="tl" style="top:682.0px">9:00</p>
+    <div class="day" style="left:330px"><p class="dh">Day 1</p></div>
+    <div class="free" id="c-free0" style="left:330px;top:290.0px;height:408.0px"></div>
+    <div class="busy" id="c-busy0" style="left:330px;top:290.0px;height:102.0px"><span>you are busy</span></div>
+    <div class="pin" id="c-pin0" style="left:330px;top:390.0px"><b>morning hello</b> 7:30</div>
+    <div class="day" style="left:830px"><p class="dh">Day 2</p></div>
+    <div class="free" id="c-free1" style="left:830px;top:290.0px;height:408.0px"></div>
+    <div class="busy" id="c-busy1" style="left:830px;top:290.0px;height:102.0px"><span>you are busy</span></div>
+    <div class="pin" id="c-pin1" style="left:830px;top:390.0px"><b>breakfast follow-up</b> 7:30</div>
+    <div class="day" style="left:1330px"><p class="dh">Day 3</p></div>
+    <div class="free" id="c-free2" style="left:1330px;top:290.0px;height:408.0px"></div>
+    <div class="busy" id="c-busy2" style="left:1330px;top:290.0px;height:102.0px"><span>you are busy</span></div>
+    <div class="pin" id="c-pin2" style="left:1330px;top:390.0px"><b>tidy follow-up</b> 7:30</div>
+    <p id="c-key"><b>3 check-ins</b> · values: 15-minute slots when the helper is free · rules: you are free, a gap between them, a daily limit, their order</p>
+    <p id="c-ac3"><b>Arc consistency</b> removes the slots that can never work</p>
+    <p id="c-bt"><b>Backtracking</b>, fewest values left first, places each check-in</p>
+  </div>
+  <script>
+    (function () {
+      const F = window.FILM, S = F.scenes["alg-csp"].start, D = F.data;
+      const at = (n, f = 0) => F.cue[n].s - S + (F.cue[n].e - F.cue[n].s) * f;
+      const tl = gsap.timeline({ paused: true });
+      const IN = { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out" };
+      tl.fromTo("#c-hdr", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 0.1);
+      tl.fromTo("#c-file", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.4);
+
+      tl.set([".busy", ".pin", "#c-ac3", "#c-bt", "#c-key"], { opacity: 0 }, 0);
+      tl.fromTo([".day", ".tl"], { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.05 }, 0.5);
+      tl.fromTo(".free", { opacity: 0, scaleY: 0, transformOrigin: "top center" }, { opacity: 1, scaleY: 1, duration: 0.6, stagger: 0.1, ease: "expo.out" }, at("csp", 0.25));
+      tl.fromTo(".busy", { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.08 }, at("csp", 0.4));
+      tl.fromTo("#c-key", { opacity: 0 }, { opacity: 1, duration: 0.4 }, at("csp", 0.3));
+      tl.fromTo("#c-ac3", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("csp", 0.5));
+      tl.to(".busy", { opacity: 0.25, duration: 0.4 }, at("csp", 0.54));
+      tl.fromTo("#c-bt", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("csp", 0.64));
+      [0, 1, 2].forEach((d) => tl.fromTo("#c-pin" + d, { opacity: 0, scaleX: 0, transformOrigin: "left center" }, { opacity: 1, scaleX: 1, duration: 0.4, ease: "expo.out" }, at("csp", 0.66) + d * 0.2));
+
+      window.__timelines["alg-csp"] = tl;
+    })();
+  </script>
+</template>

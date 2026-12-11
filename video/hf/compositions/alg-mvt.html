@@ -1,0 +1,84 @@
+<template>
+  <style>
+    @font-face { font-family: "Atkinson Hyperlegible Next"; src: url("assets/fonts/ahn.woff2"); font-weight: 200 800; }
+    #root { position: absolute; inset: 0; background: #fbf8f3; color: #2a2140; font-family: "Atkinson Hyperlegible Next", sans-serif; overflow: hidden; }
+    .hdr { position: absolute; left: 96px; top: 56px; display: flex; align-items: baseline; gap: 26px; }
+    .hdr .num { font-size: 100px; font-weight: 700; color: #5b3fa8; line-height: 1; }
+    .hdr .name { font-size: 64px; font-weight: 700; }
+    .hdr .q { font-size: 40px; color: #4a4060; }
+    .file { position: absolute; right: 96px; top: 70px; font-family: "JetBrains Mono", monospace; font-size: 28px; color: #5b3fa8; background: #f3eefc; padding: 6px 14px; border-radius: 10px; }
+    .pips { position: absolute; right: 96px; top: 124px; display: flex; gap: 12px; }
+    .pips i { display: block; width: 18px; height: 18px; border-radius: 50%; background: #e4dcf5; }
+    .pips i.done { background: #c9b6f2; } .pips i.now { background: #5b3fa8; }
+    .card { position: absolute; background: #fff; border-radius: 24px; box-shadow: 0 8px 24px rgba(42, 33, 64, 0.1); }
+    .mono { font-family: "JetBrains Mono", monospace; }
+
+    .rail { position: absolute; top: 348px; width: 10px; height: 512px; background: #2a2140; border-radius: 5px; }
+    .rung { position: absolute; left: 520px; width: 230px; height: 12px; background: #2a2140; border-radius: 6px; }
+    .rl { position: absolute; left: 790px; font-size: 30px; color: #4a4060; white-space: nowrap; }
+    .rl span { display: inline-block; width: 40px; color: #5b3fa8; font-weight: 700; }
+    #m-wren { position: absolute; left: 330px; width: 170px; height: 170px; }
+    #m-days { left: 1360px; top: 260px; width: 460px; padding: 24px 28px; }
+    #m-days p { font-size: 32px; margin: 6px 0; }
+    #m-days .d b { display: inline-block; width: 160px; }
+    #m-start { position: absolute; left: 1360px; top: 600px; width: 460px; font-size: 34px; }
+    #m-start b { color: #5b3fa8; }
+    #m-floor { position: absolute; left: 330px; top: 868px; font-size: 26px; color: #4a4060; }
+
+  </style>
+  <div id="root" data-composition-id="alg-mvt" data-width="1920" data-height="1080">
+    <div class="hdr" id="m-hdr"><span class="num">5</span><span class="name">Entry ladder</span><span class="q">Where should tomorrow start?</span></div>
+    <p class="file" id="m-file">src/core/mvt.ts:29</p>
+    <div class="pips"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i class=""></i><i class=""></i></div>
+    <div class="rail" style="left:510px"></div><div class="rail" style="left:750px"></div>
+    <div class="rung" id="m-r0" style="top:830px"></div><p class="rl" id="m-l0" style="top:810px"><span>1</span>Walk to the kitchen</p>
+    <div class="rung" id="m-r1" style="top:764px"></div><p class="rl" id="m-l1" style="top:744px"><span>2</span>Open the fridge</p>
+    <div class="rung" id="m-r2" style="top:698px"></div><p class="rl" id="m-l2" style="top:678px"><span>3</span>Take out the milk</p>
+    <div class="rung" id="m-r3" style="top:632px"></div><p class="rl" id="m-l3" style="top:612px"><span>4</span>Get a bowl</p>
+    <div class="rung" id="m-r4" style="top:566px"></div><p class="rl" id="m-l4" style="top:546px"><span>5</span>Pour cereal into the bowl</p>
+    <div class="rung" id="m-r5" style="top:500px"></div><p class="rl" id="m-l5" style="top:480px"><span>6</span>Pour in the milk</p>
+    <div class="rung" id="m-r6" style="top:434px"></div><p class="rl" id="m-l6" style="top:414px"><span>7</span>Sit down and eat</p>
+    <div class="rung" id="m-r7" style="top:368px"></div><p class="rl" id="m-l7" style="top:348px"><span>8</span>Put the bowl in the sink</p>
+    <img id="m-wren" src="assets/wren-calm.svg" alt="" />
+    <div id="m-days" class="card"><p class="d" id="m-d1"><b>Mon</b>entry step done</p><p class="d" id="m-d2"><b>Tue</b>entry step done</p><p class="d" id="m-d3"><b>Wed</b>entry step done</p><p class="d" id="m-d4"><b>Next Mon</b>after a quiet spell</p></div>
+    <p id="m-start">starts at: <b id="m-s1">Walk to the kitchen</b><b id="m-s2" style="position:absolute;left:150px">Open the fridge</b><b id="m-s3" style="position:absolute;left:150px">Walk to the kitchen</b></p>
+    <p id="m-floor">never below rung 1</p>
+  </div>
+  <script>
+    (function () {
+      const F = window.FILM, S = F.scenes["alg-mvt"].start, D = F.data;
+      const at = (n, f = 0) => F.cue[n].s - S + (F.cue[n].e - F.cue[n].s) * f;
+      const tl = gsap.timeline({ paused: true });
+      const IN = { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out" };
+      tl.fromTo("#m-hdr", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 0.1);
+      tl.fromTo("#m-file", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.4);
+
+      const ry = (i) => 830 - i * 66;
+      tl.set(["#m-d1", "#m-d2", "#m-d3", "#m-d4", "#m-s2", "#m-s3", "#m-floor"], { opacity: 0 }, 0);
+      tl.fromTo(".rung", { scaleX: 0 }, { scaleX: 1, duration: 0.35, stagger: 0.06, ease: "expo.out" }, 0.5);
+      tl.fromTo(".rl", { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.06 }, 0.6);
+      tl.fromTo("#m-wren", { opacity: 0, y: ry(0) - 158 - 40 }, { opacity: 1, y: ry(0) - 158, duration: 0.5, ease: "back.out(1.6)" }, 1.0);
+      tl.fromTo("#m-days", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("mvt", 0.5));
+      tl.fromTo("#m-start", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("mvt", 0.5));
+      tl.to("#m-l0", { color: "#2a2140", fontWeight: 700, duration: 0.2 }, at("mvt", 0.5));
+      ["#m-d1", "#m-d2", "#m-d3"].forEach((id, i) => tl.fromTo(id, { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, at("mvt", 0.58 + i * 0.09)));
+      // up one rung
+      tl.to("#m-wren", { keyframes: [{ y: ry(1) - 158 - 70, duration: 0.25, ease: "power2.out" }, { y: ry(1) - 158, duration: 0.25, ease: "power2.in" }] }, at("mvt", 0.88));
+      tl.to("#m-l0", { color: "#4a4060", fontWeight: 400, duration: 0.2 }, at("mvt", 0.9));
+      tl.to("#m-l1", { color: "#2a2140", fontWeight: 700, duration: 0.2 }, at("mvt", 0.9));
+      tl.to("#m-s1", { opacity: 0, duration: 0.2 }, at("mvt", 0.9));
+      tl.fromTo("#m-s2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("mvt", 0.92));
+      // a quiet spell: back one, never below the first
+      tl.fromTo("#m-d4", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, at("mvt2", 0.05));
+      tl.to("#m-wren", { keyframes: [{ y: ry(1) - 158 - 40, duration: 0.2, ease: "power2.out" }, { y: ry(0) - 158, duration: 0.3, ease: "power2.in" }] }, at("mvt2", 0.3));
+      tl.to("#m-l1", { color: "#4a4060", fontWeight: 400, duration: 0.2 }, at("mvt2", 0.35));
+      tl.to("#m-l0", { color: "#2a2140", fontWeight: 700, duration: 0.2 }, at("mvt2", 0.35));
+      tl.to("#m-s2", { opacity: 0, duration: 0.2 }, at("mvt2", 0.35));
+      tl.fromTo("#m-s3", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("mvt2", 0.38));
+      tl.fromTo("#m-floor", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("mvt2", 0.55));
+      tl.to("#m-r0", { backgroundColor: "#5b3fa8", duration: 0.3 }, at("mvt2", 0.55));
+
+      window.__timelines["alg-mvt"] = tl;
+    })();
+  </script>
+</template>

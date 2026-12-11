@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "D:/first-step/video/hf/index.html"
+        ],
+        "createdAt": "2026-12-10T20:21:40.187Z",
+        "reason": "Claude: #fbf8f3 is the app's own light background token from DESIGN.md; CLAUDE.md requires DESIGN.md tokens, so the video matches the product"
+      }
+    ]
+  }
+}

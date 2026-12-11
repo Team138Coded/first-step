@@ -1,0 +1,84 @@
+<template>
+  <style>
+    @font-face { font-family: "Atkinson Hyperlegible Next"; src: url("assets/fonts/ahn.woff2"); font-weight: 200 800; }
+    #root { position: absolute; inset: 0; background: #fbf8f3; color: #2a2140; font-family: "Atkinson Hyperlegible Next", sans-serif; overflow: hidden; }
+    .hdr { position: absolute; left: 96px; top: 56px; display: flex; align-items: baseline; gap: 26px; }
+    .hdr .num { font-size: 100px; font-weight: 700; color: #5b3fa8; line-height: 1; }
+    .hdr .name { font-size: 64px; font-weight: 700; }
+    .hdr .q { font-size: 40px; color: #4a4060; }
+    .file { position: absolute; right: 96px; top: 70px; font-family: "JetBrains Mono", monospace; font-size: 28px; color: #5b3fa8; background: #f3eefc; padding: 6px 14px; border-radius: 10px; }
+    .pips { position: absolute; right: 96px; top: 124px; display: flex; gap: 12px; }
+    .pips i { display: block; width: 18px; height: 18px; border-radius: 50%; background: #e4dcf5; }
+    .pips i.done { background: #c9b6f2; } .pips i.now { background: #5b3fa8; }
+    .card { position: absolute; background: #fff; border-radius: 24px; box-shadow: 0 8px 24px rgba(42, 33, 64, 0.1); }
+    .mono { font-family: "JetBrains Mono", monospace; }
+
+    #s-formula { position: absolute; left: 110px; top: 230px; font-size: 64px; font-weight: 700; }
+    #s-formula span { display: inline-block; margin-right: 18px; }
+    #s-formula .acc { color: #5b3fa8; }
+    #s-calc { position: absolute; left: 110px; top: 340px; font-size: 40px; color: #4a4060; }
+    #s-calc b { color: #2a2140; }
+    #s-res { position: absolute; left: 1300px; top: 230px; font-size: 100px; font-weight: 700; color: #5b3fa8; }
+    .race { position: absolute; left: 110px; width: 1400px; height: 104px; display: flex; align-items: center; gap: 24px; }
+    .race .who { width: 520px; font-size: 36px; font-weight: 700; } .race .who i { display: block; font-style: normal; font-size: 26px; font-weight: 400; color: #4a4060; }
+    .race .bar { height: 50px; width: 640px; border-radius: 25px; background: #c9b6f2; transform-origin: left center; }
+    .race .v { font-size: 40px; font-weight: 700; }
+    #s-r1 { top: 500px; } #s-r2 { top: 630px; }
+    #s-r1 .bar { background: #5b3fa8; }
+    #s-tie { position: absolute; left: 1440px; top: 560px; background: #ffc56b; font-size: 34px; font-weight: 700; padding: 8px 20px; border-radius: 14px; }
+    #s-old { position: absolute; left: 1440px; top: 640px; font-size: 32px; width: 380px; }
+    #s-heap { position: absolute; left: 1440px; top: 470px; width: 380px; height: 330px; }
+    #s-heap .hn { position: absolute; background: #fff; border: 3px solid #2a2140; border-radius: 16px; padding: 8px 14px; font-size: 24px; box-shadow: 0 6px 16px rgba(42,33,64,.1); }
+    #s-code { left: 110px; top: 790px; width: 1540px; padding: 14px 22px; background: #1b1530; color: #f4effa; font-size: 26px; line-height: 1.35; white-space: pre; }
+
+  </style>
+  <div id="root" data-composition-id="alg-scheduler" data-width="1920" data-height="1080">
+    <div class="hdr" id="s-hdr"><span class="num">3</span><span class="name">Scheduler</span><span class="q">Which step wins?</span></div>
+    <p class="file" id="s-file">src/core/scheduler.ts:49</p>
+    <div class="pips"><i class="done"></i><i class="done"></i><i class="now"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+    <p id="s-formula"><span>P̂ =</span><span id="s-t1">(1 − F)</span><span id="s-t2" class="acc">+ 0.3R</span><span id="s-t3" class="acc">+ 0.2H</span><span id="s-t4" class="acc">− 0.2K</span></p>
+    <p id="s-calc"><b>Walk to the kitchen:</b> <span id="s-c1">1 − 0.45 = 0.55</span> <span id="s-c2">· recent success and this hour, minus skips: + 0.25</span></p>
+    <p id="s-res">= 0.80</p>
+    <div class="race" id="s-r1"><span class="who">Walk to the kitchen<i>Make breakfast · older task</i></span><span class="bar" id="s-b1"></span><span class="v">0.80</span></div>
+    <div class="race" id="s-r2"><span class="who">Go to the room<i>Tidy a room</i></span><span class="bar" id="s-b2"></span><span class="v">0.80</span></div>
+    <p id="s-tie">a tie</p>
+    <p id="s-old">tie-break: the older task wins</p>
+    <div id="s-heap"><div class="hn" id="s-h1" style="left:60px;top:0">Walk to the kitchen · 0.80</div><svg width="380" height="330" style="position:absolute;left:0;top:0"><path id="s-hl" d="M170 50 L120 120" stroke="#2a2140" stroke-width="4" /></svg><div class="hn" id="s-h2" style="left:0;top:120px">Go to the room · 0.80</div><p style="position:absolute;left:0;top:210px;font-size:28px;color:#4a4060">max-heap: the top is offered</p></div>
+    <pre id="s-code" class="card mono">export function pHat(F: number, R: number, H: number, K: number): number {
+  return Math.min(1, Math.max(0, 1 - F + S.alpha * R + S.beta * H - S.gamma * K));
+}</pre>
+  </div>
+  <script>
+    (function () {
+      const F = window.FILM, S = F.scenes["alg-scheduler"].start, D = F.data;
+      const at = (n, f = 0) => F.cue[n].s - S + (F.cue[n].e - F.cue[n].s) * f;
+      const tl = gsap.timeline({ paused: true });
+      const IN = { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out" };
+      tl.fromTo("#s-hdr", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 0.1);
+      tl.fromTo("#s-file", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.4);
+
+      tl.set(["#s-heap", "#s-tie", "#s-old"], { opacity: 0 }, 0);
+      tl.fromTo("#s-formula > span:first-child", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.6);
+      tl.fromTo("#s-t1", { opacity: 0, filter: "blur(8px)" }, IN, 0.8);
+      tl.fromTo("#s-t2", { opacity: 0, filter: "blur(8px)" }, IN, at("scheduler", 0.36));
+      tl.fromTo("#s-t3", { opacity: 0, filter: "blur(8px)" }, IN, at("scheduler", 0.52));
+      tl.fromTo("#s-t4", { opacity: 0, filter: "blur(8px)" }, IN, at("scheduler", 0.72));
+      tl.fromTo("#s-code", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, at("scheduler", 0.4));
+      tl.fromTo("#s-c1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("scheduler", 0.6));
+      tl.fromTo("#s-c2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("scheduler", 0.8));
+      tl.fromTo("#s-res", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, at("scheduler", 0.9));
+      tl.fromTo(["#s-r1", "#s-r2"], { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("scheduler2") - 0.1);
+      tl.fromTo(["#s-b1", "#s-b2"], { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "power2.inOut" }, at("scheduler2"));
+      tl.fromTo("#s-tie", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, at("scheduler2", 0.15));
+      tl.fromTo("#s-old", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("scheduler2", 0.3));
+      tl.to("#s-r2", { opacity: 0.45, duration: 0.4 }, at("scheduler2", 0.38));
+      tl.to(["#s-tie", "#s-old"], { opacity: 0, duration: 0.25 }, at("scheduler2", 0.55));
+      tl.fromTo("#s-heap", { opacity: 0 }, { opacity: 1, duration: 0.2 }, at("scheduler2", 0.56));
+      tl.fromTo("#s-h1", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, at("scheduler2", 0.58));
+      tl.fromTo("#s-h2", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, at("scheduler2", 0.63));
+      tl.to("#s-h1", { borderColor: "#5b3fa8", backgroundColor: "#f3eefc", duration: 0.3 }, at("scheduler2", 0.7));
+
+      window.__timelines["alg-scheduler"] = tl;
+    })();
+  </script>
+</template>
