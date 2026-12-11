@@ -65,5 +65,4 @@ video/hf/.thumbnails/
 video/hf/.waveform-cache/
 
 # Presentation: the video is copied in from output/, screenshots are local checks
-presentation/walkthrough.mp4
 presentation/.shots/
